@@ -127,7 +127,7 @@ async Task<string> GetDataAsync()
 }
 ```
 
-**Fix:** "async all the way" — `await` instead of blocking — or use `ConfigureAwait(false)` inside the async method if it must be called from sync code. Full detail in [[deadlock-qa]].
+**Fix:** "async all the way" — `await` instead of blocking — or use `ConfigureAwait(false)` inside the async method if it must be called from sync code. Full detail in the [deadlock interview guide](../CSharp/deadlocks-interview.md).
 
 ---
 
