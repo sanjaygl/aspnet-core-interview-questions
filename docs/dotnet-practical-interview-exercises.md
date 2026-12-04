@@ -111,7 +111,7 @@
 
 ---
 
-This workbook focuses on implementation exercises, coding problems, production scenarios, and system-design discussions. For concept-first explanations, use the [C# fundamentals guide](CSharp/c-sharp-interview-questions-complete.md), [ASP.NET Core senior Q&A](ASP.NETCore/aspnet-core-qa-index.md), and [LINQ/EF Core senior Q&A](LINQ/linq-ef-core-qa-index.md).
+This workbook focuses on implementation exercises, coding problems, production scenarios, and system-design discussions. For reusable C# algorithm and coding solutions, use the [C# coding questions guide](CSharp/c-sharp-coding-questions-complete-guide.md). For concept-first explanations, use the [C# fundamentals guide](CSharp/c-sharp-interview-questions-complete.md), [ASP.NET Core senior Q&A](ASP.NETCore/aspnet-core-qa-index.md), and [LINQ/EF Core senior Q&A](LINQ/linq-ef-core-qa-index.md).
 
 ---
 
@@ -119,48 +119,7 @@ This workbook focuses on implementation exercises, coding problems, production s
 
 ### 1.1 Remove duplicates from a list
 
-**Answer:**  
-Use `Distinct()` for a concise solution. A `HashSet` is useful for efficient membership checks; its enumeration order is not a contractual guarantee. If you build a result list while iterating the source and add only when `HashSet.Add()` returns `true`, the list preserves the first-occurrence order.
-
-**Real-time Example:**
-
-```csharp
-// Method 1: Using LINQ Distinct()
-List<string> emails = new List<string> { "a@test.com", "b@test.com", "a@test.com" };
-var uniqueEmails = emails.Distinct().ToList();
-
-// Method 2: Using HashSet (better performance, preserves order)
-public List<int> RemoveDuplicatesWithHashSet(List<int> numbers) {
-    HashSet<int> seen = new HashSet<int>();
-    List<int> result = new List<int>();
-    
-    foreach (var num in numbers) {
-        if (seen.Add(num)) { // Add returns false if already exists
-            result.Add(num);
-        }
-    }
-    return result;
-}
-
-// Method 3: Without LINQ or HashSet (Manual logic)
-public List<int> RemoveDuplicatesManual(List<int> numbers) {
-    List<int> result = new List<int>();
-    
-    foreach (var num in numbers) {
-        bool isDuplicate = false;
-        foreach (var existing in result) {
-            if (existing == num) {
-                isDuplicate = true;
-                break;
-            }
-        }
-        if (!isDuplicate) {
-            result.Add(num);
-        }
-    }
-    return result;
-}
-```
+**Canonical solution:** The optimized `Distinct`/`HashSet` approaches and complexity discussion are maintained in [Find Duplicate Elements](CSharp/c-sharp-coding-questions-complete-guide.md#12-find-duplicate-elements). Use that guide for the implementation rather than maintaining a second copy here.
 
 ---
 
@@ -256,51 +215,7 @@ public class CustomerOrderSummary {
 
 ### 1.4 Flatten nested collections
 
-**Answer:**  
-Use `SelectMany()` to flatten nested collections into a single collection. It projects each element to an `IEnumerable<T>` and flattens the results.
-
-**Real-time Example:**
-
-```csharp
-// Method 1: Using LINQ SelectMany
-var allItems = orders.SelectMany(o => o.Items).ToList();
-
-// Method 2: Without LINQ (Manual flattening logic)
-public List<OrderItem> FlattenOrderItems(List<Order> orders) {
-    List<OrderItem> result = new List<OrderItem>();
-    
-    foreach (var order in orders) {
-        foreach (var item in order.Items) {
-            result.Add(item);
-        }
-    }
-    
-    return result;
-}
-
-// Method 3: Flatten with transformation using LINQ
-var allProducts = orders
-    .SelectMany(o => o.Items)
-    .Select(item => item.ProductName)
-    .Distinct()
-    .ToList();
-
-// Method 4: Manual flatten with transformation
-public List<string> FlattenAndGetProductNames(List<Order> orders) {
-    List<string> products = new List<string>();
-    HashSet<string> seen = new HashSet<string>();
-    
-    foreach (var order in orders) {
-        foreach (var item in order.Items) {
-            if (seen.Add(item.ProductName)) {
-                products.Add(item.ProductName);
-            }
-        }
-    }
-    
-    return products;
-}
-```
+**Canonical solution:** See [Flatten Nested Collections](CSharp/c-sharp-coding-questions-complete-guide.md#22-flatten-nested-collections) for `SelectMany`, manual iteration, and transformation examples.
 
 ---
 
@@ -381,53 +296,13 @@ public string ReverseTwoPointer(string s) {
 
 ### 2.2 Check palindrome
 
-**Answer:**  
-Use two-pointer technique comparing characters from both ends. For case-insensitive or alphanumeric-only checks, normalize the string first.
-
-**Real-time Example:**
-
-```csharp
-// Validating palindrome for promo codes
-public bool IsPalindrome(string s) {
-    int left = 0, right = s.Length - 1;
-    while (left < right) {
-        if (s[left] != s[right]) return false;
-        left++; right--;
-    }
-    return true;
-}
-
-// Alphanumeric only (like "A man, a plan, a canal: Panama")
-public bool IsValidPalindrome(string s) {
-    s = new string(s.Where(char.IsLetterOrDigit).ToArray()).ToLower();
-    return IsPalindrome(s);
-}
-```
+**Canonical solution:** See [Check Palindrome (Without Reverse)](CSharp/c-sharp-coding-questions-complete-guide.md#51-check-palindrome-without-reverse) for the two-pointer implementation and normalization considerations.
 
 ---
 
 ### 2.3 Find first non-repeating character
 
-**Answer:**  
-Use a Dictionary to count character frequencies in first pass, then iterate again to find the first character with count 1. Time complexity: O(n).
-
-**Real-time Example:**
-
-```csharp
-// Finding first unique character in log messages
-public char? FindFirstNonRepeating(string s) {
-    var freq = new Dictionary<char, int>();
-    foreach (char c in s)
-        freq[c] = freq.GetValueOrDefault(c) + 1;
-    
-    foreach (char c in s)
-        if (freq[c] == 1) return c;
-    
-    return null;
-}
-
-// Usage: "leetcode" returns 'l', "loveleetcode" returns 'v'
-```
+**Canonical solution:** See [Find First Non-Repeating Character](CSharp/c-sharp-coding-questions-complete-guide.md#14-find-first-non-repeating-character) for the frequency-map implementation and O(n) analysis.
 
 ---
 
@@ -671,29 +546,7 @@ public void SendNotification(string message) {
 
 ### 5.1 Thread-safe Singleton
 
-**Answer:**  
-Use `Lazy<T>` for simple thread-safe lazy initialization. It's thread-safe by default, simple, and recommended for modern C#. Alternative: double-check locking or static constructor.
-
-**Real-time Example:**
-
-```csharp
-// Recommended: Lazy<T> approach
-public sealed class ConfigurationManager {
-    private static readonly Lazy<ConfigurationManager> _instance =
-        new Lazy<ConfigurationManager>(() => new ConfigurationManager());
-    
-    public static ConfigurationManager Instance => _instance.Value;
-    
-    private ConfigurationManager() {
-        // Load configuration
-    }
-}
-
-// With Dependency Injection (Modern approach)
-public void ConfigureServices(IServiceCollection services) {
-    services.AddSingleton<IConfigService, ConfigService>();
-}
-```
+**Canonical solution:** See [Thread-Safe Singleton](CSharp/c-sharp-coding-questions-complete-guide.md#34-thread-safe-singleton) for implementation approaches and concurrency considerations.
 
 ---
 
@@ -908,41 +761,7 @@ public int FindMissingXOR(int[] nums) {
 
 ### 7.2 Two-Sum problem
 
-**Answer:**  
-Find two numbers in array that add up to target. Use HashMap to store complement (target - num) while iterating. O(n) time, O(n) space solution.
-
-**Real-time Example:**
-
-```csharp
-// Method 1: Using Dictionary
-public int[] TwoSum(int[] nums, int target) {
-    var map = new Dictionary<int, int>();
-    
-    for (int i = 0; i < nums.Length; i++) {
-        int complement = target - nums[i];
-        if (map.ContainsKey(complement))
-            return new[] { map[complement], i };
-        map[nums[i]] = i;
-    }
-    
-    return null;
-}
-
-// Method 2: Without Dictionary (Brute force O(n²))
-public int[] TwoSumBruteForce(int[] nums, int target) {
-    for (int i = 0; i < nums.Length; i++) {
-        for (int j = i + 1; j < nums.Length; j++) {
-            if (nums[i] + nums[j] == target) {
-                return new[] { i, j };
-            }
-        }
-    }
-    
-    return null;
-}
-
-// Example: nums=[2,7,11,15], target=9 → returns [0,1]
-```
+**Canonical solution:** See [Two Sum (Optimized)](CSharp/c-sharp-coding-questions-complete-guide.md#11-two-sum-optimized) for the dictionary-based O(n) solution and comparison with brute force.
 
 ---
 
@@ -980,57 +799,7 @@ public bool IsValid(string s) {
 
 ### 7.4 LRU Cache implementation
 
-**Answer:**  
-Least Recently Used Cache evicts least recently used item when full. Implement using Dictionary for O(1) lookup and LinkedList for O(1) reordering. Move accessed items to front.
-
-**Real-time Example:**
-
-```csharp
-// API response caching with size limit
-public class LRUCache<TKey, TValue> {
-    private readonly int _capacity;
-    private readonly Dictionary<TKey, LinkedListNode<CacheItem>> _cache;
-    private readonly LinkedList<CacheItem> _list;
-    
-    public LRUCache(int capacity) {
-        _capacity = capacity;
-        _cache = new Dictionary<TKey, LinkedListNode<CacheItem>>();
-        _list = new LinkedList<CacheItem>();
-    }
-    
-    public TValue Get(TKey key) {
-        if (!_cache.TryGetValue(key, out var node))
-            return default;
-        
-        _list.Remove(node);
-        _list.AddFirst(node);
-        return node.Value.Value;
-    }
-    
-    public void Put(TKey key, TValue value) {
-        if (_cache.TryGetValue(key, out var node)) {
-            _list.Remove(node);
-            _cache.Remove(key);
-        }
-        
-        if (_cache.Count >= _capacity) {
-            var last = _list.Last;
-            _cache.Remove(last.Value.Key);
-            _list.RemoveLast();
-        }
-        
-        var newNode = new LinkedListNode<CacheItem>(new CacheItem(key, value));
-        _list.AddFirst(newNode);
-        _cache[key] = newNode;
-    }
-    
-    private class CacheItem {
-        public TKey Key { get; }
-        public TValue Value { get; }
-        public CacheItem(TKey k, TValue v) { Key = k; Value = v; }
-    }
-}
-```
+**Canonical solution:** See [Implement LRU Cache](CSharp/c-sharp-coding-questions-complete-guide.md#71-implement-lru-cache) for the dictionary-plus-linked-list implementation and O(1) operations.
 
 ---
 
