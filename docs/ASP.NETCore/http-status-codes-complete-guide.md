@@ -1692,10 +1692,10 @@ By following the guidelines and examples in this guide, you'll create APIs that 
 ---
 
 **Related Topics**:
-- [REST API Best Practices](REST-API-Interview-Questions-Guide.md)
+- [REST API Best Practices](rest-api-interview-questions-guide.md)
 - [ASP.NET Core Web API](ASP.NET%20CORE%20QA.md)
-- [Authentication & Authorization](Authentication-Authorization-Guide.md)
-- [API Versioning](API-Versioning-Guide.md)
+- [Authentication & Authorization](authentication-authorization-guide.md)
+- [API Versioning](api-versioning-guide.md)
 
 ---
 
