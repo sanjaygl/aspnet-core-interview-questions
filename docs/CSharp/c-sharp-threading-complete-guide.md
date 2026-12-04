@@ -245,14 +245,11 @@ Non-blocking operations for I/O-bound work.
 **Example:**
 
 ```csharp
-public async Task<string> FetchDataAsync()
+public async Task<string> FetchDataAsync(HttpClient client)
 {
-    using HttpClient client = new HttpClient();
-    
-    // Non-blocking call
-    string result = await client.GetStringAsync("https://api.example.com/data");
-    
-    return result;
+    // In an ASP.NET Core app, obtain HttpClient through IHttpClientFactory
+    // (or a typed client) rather than creating a new instance per request.
+    return await client.GetStringAsync("https://api.example.com/data");
 }
 
 // Usage
@@ -260,9 +257,9 @@ var data = await FetchDataAsync(); // Doesn't block thread
 ```
 
 **Key Points:**
-- Doesn't create new threads for I/O
-- Frees thread while waiting
-- More efficient than blocking
+- Properly asynchronous I/O APIs generally do not need a dedicated thread to remain blocked while the I/O is pending.
+- The calling thread can return to the scheduler while an incomplete I/O operation is pending.
+- Async improves scalability for I/O-heavy workloads; it does not make the I/O itself faster or create extra CPU capacity.
 
 ---
 
@@ -367,20 +364,20 @@ finally
 
 ### 3. Semaphore / SemaphoreSlim
 
-Limits number of concurrent threads.
+Limits the number of concurrent operations that can enter a protected section. With `WaitAsync`, callers can wait asynchronously without occupying a thread just to wait for a permit.
 
 **Example:**
 
 ```csharp
-// Allow max 3 threads simultaneously
-private static SemaphoreSlim _semaphore = new SemaphoreSlim(3, 3);
+// Allow at most 3 operations into the protected section concurrently.
+private static readonly SemaphoreSlim _semaphore = new(3, 3);
 
 public async Task ProcessAsync()
 {
     await _semaphore.WaitAsync();
     try
     {
-        // Max 3 threads can be here
+        // At most 3 operations can be in this section at once.
         await Task.Delay(1000);
     }
     finally
