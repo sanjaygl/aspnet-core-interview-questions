@@ -4,14 +4,14 @@ A focused question-and-answer series for mid-level and senior .NET developers. I
 
 ## Study map
 
-1. [Middleware and request pipeline](aspnetcore-01-middleware-pipeline-qa.md) — middleware execution, routing, ordering, custom middleware, exception handling, and short-circuiting.
-2. [Dependency Injection and configuration](aspnetcore-02-dependency-injection-configuration-qa.md) — service lifetimes, captive dependencies, scopes, options, and configuration precedence.
-3. [Authentication and authorization](aspnetcore-03-authentication-authorization-qa.md) — JWT, cookies, claims, policies, authorization handlers, and OpenID Connect.
-4. [Web API and MVC](aspnetcore-04-web-api-mvc-qa.md) — Minimal APIs, controllers, binding, validation, filters, Problem Details, versioning, and content negotiation.
-5. [Performance and caching](aspnetcore-05-performance-caching-qa.md) — distributed caching, output caching, HttpClientFactory, resilience, rate limiting, and diagnostics.
-6. [Hosting, background services, and real-time](aspnetcore-06-hosting-background-realtime-qa.md) — hosting model, hosted services, background work, and real-time communication.
-7. [Testing, observability, and scenarios](aspnetcore-07-testing-observability-scenarios-qa.md) — automated tests, logging, tracing, and production troubleshooting.
-8. [Coding practice](aspnetcore-08-coding-practice-qa.md) — practical exercises and implementation tasks.
+1. [Middleware and request pipeline](aspnet-core-01-middleware-pipeline-qa.md) — middleware execution, routing, ordering, custom middleware, exception handling, and short-circuiting.
+2. [Dependency Injection and configuration](aspnet-core-02-dependency-injection-configuration-qa.md) — service lifetimes, captive dependencies, scopes, options, and configuration precedence.
+3. [Authentication and authorization](aspnet-core-03-authentication-authorization-qa.md) — JWT, cookies, claims, policies, authorization handlers, and OpenID Connect.
+4. [Web API and MVC](aspnet-core-04-web-api-mvc-qa.md) — Minimal APIs, controllers, binding, validation, filters, Problem Details, versioning, and content negotiation.
+5. [Performance and caching](aspnet-core-05-performance-caching-qa.md) — distributed caching, output caching, HttpClientFactory, resilience, rate limiting, and diagnostics.
+6. [Hosting, background services, and real-time](aspnet-core-06-hosting-background-realtime-qa.md) — hosting model, hosted services, background work, and real-time communication.
+7. [Testing, observability, and scenarios](aspnet-core-07-testing-observability-scenarios-qa.md) — automated tests, logging, tracing, and production troubleshooting.
+8. [Coding practice](aspnet-core-08-coding-practice-qa.md) — practical exercises and implementation tasks.
 
 ## How to prepare
 

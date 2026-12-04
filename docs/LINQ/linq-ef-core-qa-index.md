@@ -36,7 +36,7 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
 10. `Union`/`Intersect`/`Except`/`Distinct` — how do they determine whether two elements are "equal"?
     - *Cross-question:* What happens if you call `.Distinct()` on a list of a custom class that hasn't overridden `Equals`/`GetHashCode`? *(cross-reference: [[equality-operator-vs-equals-qa]])*
 
-## File 3 — `linq-03-efcore-core-concepts-qa.md`
+## File 3 — `linq-03-ef-core-core-concepts-qa.md`
 **EF Core Core Concepts (senior-level depth)**
 1. What is Change Tracking in EF Core, and how does `SaveChanges()` know what to update?
    - *Cross-question:* What does `AsNoTracking()` actually save you, and when could using it break something?
@@ -50,7 +50,7 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
 6. How do EF Core Migrations work, and what's the danger of running `Database.EnsureCreated()` in production instead?
 7. What's a Shadow Property, and why would you use one instead of a real property on the entity class?
 
-## File 4 — `linq-04-efcore-performance-production-qa.md`
+## File 4 — `linq-04-ef-core-performance-production-qa.md`
 **EF Core Performance & Production Concerns**
 1. How do you diagnose a slow EF Core query in production — what's your actual process?
    - *Cross-question:* How do you get EF Core to log the generated SQL, and why might the generated SQL differ from what you expected?
@@ -88,7 +88,7 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
     - *Cross-question:* If this were an `IQueryable` against EF Core instead of an in-memory `List<T>`, which parts (if any) would risk not translating to SQL?
 13. What's the bug in calling `.Skip(n).Take(m)` without an `OrderBy` first? *(new — classic pagination gotcha)*
 
-## File 5 — `linq-05-efcore-advanced-scenarios-qa.md`
+## File 5 — `linq-05-ef-core-advanced-scenarios-qa.md`
 **EF Core Advanced / Scenario-Based**
 1. What is a Global Query Filter, and what's a realistic use case (soft delete, multi-tenancy)?
    - *Cross-question:* How do you bypass a global query filter for one specific query when you legitimately need to?
