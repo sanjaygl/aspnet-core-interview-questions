@@ -1160,20 +1160,7 @@ set.UnionWith(otherSet); // O(n+m)
 ### 54. When to use List vs LinkedList?
 
 **Answer:**  
-Use List<T> for random access, frequent searching, and end additions. Use LinkedList<T> for frequent insertions/deletions in middle, no need for indexing, or implementing queue/deque structures.
-
-**Example:**
-
-```csharp
-// Use List for random access
-List<int> list = new List<int>();
-int value = list[index]; // O(1)
-
-// Use LinkedList for frequent insertions
-LinkedList<int> linked = new LinkedList<int>();
-var node = linked.Find(value);
-linked.AddAfter(node, newValue); // O(1) if node is known
-```
+This comparison is already covered in [Q29: Difference between List and LinkedList](#29-difference-between-list-and-linkedlist), with the practical insertion/access trade-offs and examples. For a focused LinkedList use case such as LRU cache node reordering, see [Q30: When to use LinkedList](#30-when-to-use-linkedlist). Keep those answers as the canonical explanations rather than repeating the same comparison here.
 
 ---
 
