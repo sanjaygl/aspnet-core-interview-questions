@@ -8,7 +8,7 @@ Use the learning paths below to move from fundamentals to senior-level design di
 
 - **New to .NET interviews?** Start with [C# fundamentals](docs/CSharp/c-sharp-interview-questions-complete.md), then [CLR and runtime](docs/CSharp/clr-complete-guide.md).
 - **Preparing for a senior role?** Use [100 senior C# questions](docs/c-sharp-100-senior-interview-questions.md) and the [senior .NET interview guide](docs/c-sharp-dot-net-core-complete-interview-guide.md).
-- **Building APIs?** Follow the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore-qa-index.md) and [REST API guide](docs/ASP.NETCore/rest-api-interview-questions-guide.md).
+- **Building APIs?** Follow the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnet-core-qa-index.md) and [REST API guide](docs/ASP.NETCore/rest-api-interview-questions-guide.md).
 - **Practising coding?** Work through the [C# coding questions](docs/CSharp/c-sharp-coding-questions-complete-guide.md) and [coding problem project](src/CodingProblem/Coding-Problems-Interview-Set.md).
 
 ## Learning paths
@@ -37,12 +37,12 @@ Use the learning paths below to move from fundamentals to senior-level design di
 
 ### 3. LINQ and Entity Framework Core
 
-- [LINQ and EF Core senior-level index](docs/LINQ/linq-efcore-qa-index.md)
+- [LINQ and EF Core senior-level index](docs/LINQ/linq-ef-core-qa-index.md)
 - [Deferred execution and LINQ fundamentals](docs/LINQ/linq-01-fundamentals-deferred-execution-qa.md)
 - [Advanced LINQ operators](docs/LINQ/linq-02-advanced-operators-qa.md)
-- [EF Core core concepts](docs/LINQ/linq-03-efcore-core-concepts-qa.md)
-- [EF Core production performance](docs/LINQ/linq-04-efcore-performance-production-qa.md)
-- [EF Core advanced scenarios](docs/LINQ/linq-05-efcore-advanced-scenarios-qa.md)
+- [EF Core core concepts](docs/LINQ/linq-03-ef-core-core-concepts-qa.md)
+- [EF Core production performance](docs/LINQ/linq-04-ef-core-performance-production-qa.md)
+- [EF Core advanced scenarios](docs/LINQ/linq-05-ef-core-advanced-scenarios-qa.md)
 - [EF Core coding practice](docs/LINQ/linq-06-coding-practice-joins-groupby-qa.md)
 - [Complete EF Core interview guide](docs/ASP.NETCore/ef-core-interview-questions-guide.md)
 
@@ -51,20 +51,20 @@ Use the learning paths below to move from fundamentals to senior-level design di
 - [C# threading guide](docs/CSharp/c-sharp-threading-complete-guide.md)
 - [Async and await interview notes](docs/ASP.NETCore/async-await-interview.md)
 - [Deadlocks](docs/CSharp/deadlocks-interview.md)
-- [ASP.NET Core performance and caching Q&A](docs/ASP.NETCore/aspnetcore-05-performance-caching-qa.md)
+- [ASP.NET Core performance and caching Q&A](docs/ASP.NETCore/aspnet-core-05-performance-caching-qa.md)
 - [Caching guide](docs/ASP.NETCore/caching-guide.md)
 - [Rate limiting guide](docs/ASP.NETCore/rate-limiting-guide.md)
 
 ### 5. ASP.NET Core and Web API
 
-Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore-qa-index.md).
+Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnet-core-qa-index.md).
 
 | Topic | Study material |
 |---|---|
-| Middleware and request pipeline | [Middleware Q&A](docs/ASP.NETCore/aspnetcore-01-middleware-pipeline-qa.md), [complete guide](docs/ASP.NETCore/middleware-complete-guide.md) |
-| Dependency Injection and options | [DI Q&A](docs/ASP.NETCore/aspnetcore-02-dependency-injection-configuration-qa.md), [complete DI guide](docs/ASP.NETCore/dependency-injection-complete-guide.md), [Options pattern](docs/ASP.NETCore/configuration-options-pattern-guide.md) |
-| Authentication and authorization | [Senior Q&A](docs/ASP.NETCore/aspnetcore-03-authentication-authorization-qa.md), [authentication guide](docs/ASP.NETCore/authentication-authorization-guide.md), [JWT and refresh tokens](docs/ASP.NETCore/jwt-authentication-refresh-token-guide.md) |
-| Controllers, Minimal APIs and MVC | [Web API and MVC Q&A](docs/ASP.NETCore/aspnetcore-04-web-api-mvc-qa.md), [REST API guide](docs/ASP.NETCore/rest-api-interview-questions-guide.md) |
+| Middleware and request pipeline | [Middleware Q&A](docs/ASP.NETCore/aspnet-core-01-middleware-pipeline-qa.md), [complete guide](docs/ASP.NETCore/middleware-complete-guide.md) |
+| Dependency Injection and options | [DI Q&A](docs/ASP.NETCore/aspnet-core-02-dependency-injection-configuration-qa.md), [complete DI guide](docs/ASP.NETCore/dependency-injection-complete-guide.md), [Options pattern](docs/ASP.NETCore/configuration-options-pattern-guide.md) |
+| Authentication and authorization | [Senior Q&A](docs/ASP.NETCore/aspnet-core-03-authentication-authorization-qa.md), [authentication guide](docs/ASP.NETCore/authentication-authorization-guide.md), [JWT and refresh tokens](docs/ASP.NETCore/jwt-authentication-refresh-token-guide.md) |
+| Controllers, Minimal APIs and MVC | [Web API and MVC Q&A](docs/ASP.NETCore/aspnet-core-04-web-api-mvc-qa.md), [REST API guide](docs/ASP.NETCore/rest-api-interview-questions-guide.md) |
 | Model binding and validation | [Model Binding and Validation](docs/ASP.NETCore/model-binding-validation-guide.md) |
 | CORS and HTTP | [CORS](docs/ASP.NETCore/cors-guide.md), [HTTP Status Codes](docs/ASP.NETCore/http-status-codes-complete-guide.md) |
 | Hosting and deployment | [Kestrel](docs/ASP.NETCore/kestrel-web-server-guide.md), [Deployment and Hosting](docs/ASP.NETCore/deployment-hosting-guide.md), [Environment Management](docs/ASP.NETCore/environment-management-guide.md) |
