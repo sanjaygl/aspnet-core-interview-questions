@@ -3,11 +3,11 @@
     <File Path="docs/angular-interview-questions-guide.md" />
     <File Path="docs/copilot-interview-questions-guide.md" />
     <File Path="docs/c-sharp-100-senior-interview-questions.md" />
-    <File Path="docs/c-sharp-boxing-unboxing-stack-heap-guide.md" />
-    <File Path="docs/c-sharp-collections-complete-guide.md" />
-    <File Path="docs/c-sharp-extension-methods-guide.md" />
-    <File Path="docs/c-sharp-interface-vs-abstract-class-guide.md" />
-    <File Path="docs/CSharp-Ref-Out-Keywords-Guide.md" />
+    <File Path="docs/CSharp/c-sharp-boxing-unboxing-stack-heap-guide.md" />
+    <File Path="docs/CSharp/c-sharp-collections-complete-guide.md" />
+    <File Path="docs/CSharp/c-sharp-extension-methods-guide.md" />
+    <File Path="docs/CSharp/c-sharp-interface-vs-abstract-class-guide.md" />
+    <File Path="docs/CSharp/ref-vs-out-interview.md" />
     <File Path="docs/sql-interview-questions-guide.md" />
   </Folder>
   <Folder Name="/docs/clean-architecture/">
