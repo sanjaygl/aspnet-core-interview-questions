@@ -142,11 +142,17 @@ await strategy.ExecuteAsync(async () =>
 "`Skip(pageIndex * pageSize).Take(pageSize)` translates to SQL's `OFFSET`/`FETCH NEXT`, which is simple and works fine for shallow pages. The pitfall: the database still has to walk through and discard every row up to the offset before it can return the requested page — so performance degrades as the page number grows, even though each page returns the same small number of rows. On a table with millions of rows, requesting page 10,000 can be dramatically slower than page 1, even though both return the same page size."
 
 ```csharp
-var page = await dbContext.Orders
-    .OrderBy(o => o.OrderId)
+IQueryable<Order> baseQuery = dbContext.Orders.Where(o => o.Status == status);
+
+var totalCount = await baseQuery.CountAsync(); // separate, lean COUNT query
+var page = await baseQuery
+    .OrderBy(o => o.OrderId) // stable ordering is required for reliable paging
     .Skip(pageIndex * pageSize)
     .Take(pageSize)
+    .Select(o => new OrderDto(o.Id, o.Total, o.Status))
     .ToListAsync();
+
+// If an exact total is unnecessary, fetch pageSize + 1 rows and return hasMore instead.
 ```
 
 **Cross-question: How should an endpoint return an exact total count alongside the requested page?**
