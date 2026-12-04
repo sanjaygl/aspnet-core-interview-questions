@@ -6,10 +6,10 @@ Use the learning paths below to move from fundamentals to senior-level design di
 
 ## Start here
 
-- **New to .NET interviews?** Start with [C# fundamentals](docs/CSharp/CSharp-Interview-Questions-Complete.md), then [CLR and runtime](docs/CSharp/CLR-Complete-Guide.md).
-- **Preparing for a senior role?** Use [100 senior C# questions](docs/CSharp-100-Senior-Interview-Questions.md) and the [senior .NET interview guide](docs/CSharp-DotNetCore-Complete-Interview-Guide.md).
-- **Building APIs?** Follow the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore-qa-index.md) and [REST API guide](docs/ASP.NETCore/REST-API-Interview-Questions-Guide.md).
-- **Practising coding?** Work through the [C# coding questions](docs/CSharp/CSharp-Coding-Questions-Complete-Guide.md) and [coding problem project](src/CodingProblem/Coding-Problems-Interview-Set.md).
+- **New to .NET interviews?** Start with [C# fundamentals](docs/CSharp/c-sharp-interview-questions-complete.md), then [CLR and runtime](docs/CSharp/clr-complete-guide.md).
+- **Preparing for a senior role?** Use [100 senior C# questions](docs/c-sharp-100-senior-interview-questions.md) and the [senior .NET interview guide](docs/c-sharp-dot-net-core-complete-interview-guide.md).
+- **Building APIs?** Follow the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore-qa-index.md) and [REST API guide](docs/ASP.NETCore/rest-api-interview-questions-guide.md).
+- **Practising coding?** Work through the [C# coding questions](docs/CSharp/c-sharp-coding-questions-complete-guide.md) and [coding problem project](src/CodingProblem/Coding-Problems-Interview-Set.md).
 
 ## Learning paths
 
@@ -17,23 +17,23 @@ Use the learning paths below to move from fundamentals to senior-level design di
 
 | Topic | Study material |
 |---|---|
-| C# language and core interview questions | [C# Interview Questions](docs/CSharp/CSharp-Interview-Questions-Complete.md) |
-| CLR, JIT, GC, CTS and CLS | [CLR and .NET Runtime](docs/CSharp/CLR-Complete-Guide.md) |
-| Value/reference types, boxing and memory | [Boxing, Unboxing, Stack and Heap](docs/CSharp/CSharp-Boxing-Unboxing-Stack-Heap-Guide.md) |
-| Access modifiers | [Access Modifiers](docs/CSharp/CSharp-Access-Modifiers-Complete-Guide.md) |
-| Records and modern C# | [Records](docs/CSharp/CSharp-Records-Complete-Guide.md) |
-| Strings and equality | [string vs StringBuilder](docs/CSharp/string-vs-StringBuilder—Interview.md), [== vs Equals](docs/CSharp/==Operator-vs-Equals—Interview.md) |
-| Reflection, iterators and extension methods | [Reflection](docs/CSharp/Reflection—Interview.md), [yield](docs/CSharp/yield-keyword-interview.md), [Extension Methods](docs/CSharp/CSharp-Extension-Methods-Guide.md) |
+| C# language and core interview questions | [C# Interview Questions](docs/CSharp/c-sharp-interview-questions-complete.md) |
+| CLR, JIT, GC, CTS and CLS | [CLR and .NET Runtime](docs/CSharp/clr-complete-guide.md) |
+| Value/reference types, boxing and memory | [Boxing, Unboxing, Stack and Heap](docs/CSharp/c-sharp-boxing-unboxing-stack-heap-guide.md) |
+| Access modifiers | [Access Modifiers](docs/CSharp/c-sharp-access-modifiers-complete-guide.md) |
+| Records and modern C# | [Records](docs/CSharp/c-sharp-records-complete-guide.md) |
+| Strings and equality | [string vs StringBuilder](docs/CSharp/string-vs-string-builder-interview.md), [== vs Equals](docs/CSharp/operator-vs-equals-interview.md) |
+| Reflection, iterators and extension methods | [Reflection](docs/CSharp/reflection-interview.md), [yield](docs/CSharp/yield-keyword-interview.md), [Extension Methods](docs/CSharp/c-sharp-extension-methods-guide.md) |
 
 ### 2. Object-oriented programming, collections and language features
 
 | Topic | Study material |
 |---|---|
 | OOP concepts | [OOP examples and explanations](src/OOP-Csharp-Concepts/Abstraction.md) |
-| Interfaces and abstract classes | [Interface vs Abstract Class](docs/CSharp/CSharp-Interface-vs-AbstractClass-Guide.md) |
-| Collections and generics | [C# Collections Guide](docs/CSharp/CSharp-Collections-Complete-Guide.md) |
-| Delegates and events | [Delegates Guide](docs/CSharp/CSharp-Delegates-Complete-Guide.md) |
-| Indexers, ref/out and constants | [Indexers](docs/CSharp/Indexers—Interview.md), [ref vs out](docs/CSharp/ref-vs-out—Interview.md), [const vs readonly vs static](docs/CSharp/const-vs-readonly-vs-static—Interview.md) |
+| Interfaces and abstract classes | [Interface vs Abstract Class](docs/CSharp/c-sharp-interface-vs-abstract-class-guide.md) |
+| Collections and generics | [C# Collections Guide](docs/CSharp/c-sharp-collections-complete-guide.md) |
+| Delegates and events | [Delegates Guide](docs/CSharp/c-sharp-delegates-complete-guide.md) |
+| Indexers, ref/out and constants | [Indexers](docs/CSharp/indexers-interview.md), [ref vs out](docs/CSharp/ref-vs-out-interview.md), [const vs readonly vs static](docs/CSharp/const-vs-readonly-vs-static-interview.md) |
 
 ### 3. LINQ and Entity Framework Core
 
@@ -44,16 +44,16 @@ Use the learning paths below to move from fundamentals to senior-level design di
 - [EF Core production performance](docs/LINQ/linq-04-efcore-performance-production-qa.md)
 - [EF Core advanced scenarios](docs/LINQ/linq-05-efcore-advanced-scenarios-qa.md)
 - [EF Core coding practice](docs/LINQ/linq-06-coding-practice-joins-groupby-qa.md)
-- [Complete EF Core interview guide](docs/ASP.NETCore/EF-Core-Interview-Questions-Guide.md)
+- [Complete EF Core interview guide](docs/ASP.NETCore/ef-core-interview-questions-guide.md)
 
 ### 4. Async programming, threading and performance
 
-- [C# threading guide](docs/CSharp/CSharp-Threading-Complete-Guide.md)
-- [Async and await interview notes](docs/ASP.NETCore/async-await—Interview.md)
-- [Deadlocks](docs/CSharp/Deadlocks—Interview.md)
+- [C# threading guide](docs/CSharp/c-sharp-threading-complete-guide.md)
+- [Async and await interview notes](docs/ASP.NETCore/async-await-interview.md)
+- [Deadlocks](docs/CSharp/deadlocks-interview.md)
 - [ASP.NET Core performance and caching Q&A](docs/ASP.NETCore/aspnetcore-05-performance-caching-qa.md)
-- [Caching guide](docs/ASP.NETCore/Caching-Guide.md)
-- [Rate limiting guide](docs/ASP.NETCore/Rate-Limiting-Guide.md)
+- [Caching guide](docs/ASP.NETCore/caching-guide.md)
+- [Rate limiting guide](docs/ASP.NETCore/rate-limiting-guide.md)
 
 ### 5. ASP.NET Core and Web API
 
@@ -61,15 +61,15 @@ Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore
 
 | Topic | Study material |
 |---|---|
-| Middleware and request pipeline | [Middleware Q&A](docs/ASP.NETCore/aspnetcore-01-middleware-pipeline-qa.md), [complete guide](docs/ASP.NETCore/Middleware-Complete-Guide.md) |
-| Dependency Injection and options | [DI Q&A](docs/ASP.NETCore/aspnetcore-02-dependency-injection-configuration-qa.md), [complete DI guide](docs/ASP.NETCore/DependencyInjection-Complete-Guide.md), [Options pattern](docs/ASP.NETCore/Configuration-Options-Pattern-Guide.md) |
-| Authentication and authorization | [Senior Q&A](docs/ASP.NETCore/aspnetcore-03-authentication-authorization-qa.md), [authentication guide](docs/ASP.NETCore/Authentication-Authorization-Guide.md), [JWT and refresh tokens](docs/ASP.NETCore/JWT-Authentication-Refresh-Token-Guide.md) |
-| Controllers, Minimal APIs and MVC | [Web API and MVC Q&A](docs/ASP.NETCore/aspnetcore-04-web-api-mvc-qa.md), [REST API guide](docs/ASP.NETCore/REST-API-Interview-Questions-Guide.md) |
-| Model binding and validation | [Model Binding and Validation](docs/ASP.NETCore/Model-Binding-Validation-Guide.md) |
-| CORS and HTTP | [CORS](docs/ASP.NETCore/CORS-Guide.md), [HTTP Status Codes](docs/ASP.NETCore/HTTP-Status-Codes-Complete-Guide.md) |
-| Hosting and deployment | [Kestrel](docs/ASP.NETCore/Kestrel-Web-Server-Guide.md), [Deployment and Hosting](docs/ASP.NETCore/Deployment-Hosting-Guide.md), [Environment Management](docs/ASP.NETCore/Environment-Management-Guide.md) |
-| Logging and observability | [Logging guide](docs/ASP.NETCore/Logging-Complete-Guide.md) |
-| Request lifecycle and API versioning | [Request Lifecycle](docs/ASP.NETCore/Request-Lifecycle-Guide.md), [API Versioning](docs/ASP.NETCore/API-Versioning-Guide.md) |
+| Middleware and request pipeline | [Middleware Q&A](docs/ASP.NETCore/aspnetcore-01-middleware-pipeline-qa.md), [complete guide](docs/ASP.NETCore/middleware-complete-guide.md) |
+| Dependency Injection and options | [DI Q&A](docs/ASP.NETCore/aspnetcore-02-dependency-injection-configuration-qa.md), [complete DI guide](docs/ASP.NETCore/dependency-injection-complete-guide.md), [Options pattern](docs/ASP.NETCore/configuration-options-pattern-guide.md) |
+| Authentication and authorization | [Senior Q&A](docs/ASP.NETCore/aspnetcore-03-authentication-authorization-qa.md), [authentication guide](docs/ASP.NETCore/authentication-authorization-guide.md), [JWT and refresh tokens](docs/ASP.NETCore/jwt-authentication-refresh-token-guide.md) |
+| Controllers, Minimal APIs and MVC | [Web API and MVC Q&A](docs/ASP.NETCore/aspnetcore-04-web-api-mvc-qa.md), [REST API guide](docs/ASP.NETCore/rest-api-interview-questions-guide.md) |
+| Model binding and validation | [Model Binding and Validation](docs/ASP.NETCore/model-binding-validation-guide.md) |
+| CORS and HTTP | [CORS](docs/ASP.NETCore/cors-guide.md), [HTTP Status Codes](docs/ASP.NETCore/http-status-codes-complete-guide.md) |
+| Hosting and deployment | [Kestrel](docs/ASP.NETCore/kestrel-web-server-guide.md), [Deployment and Hosting](docs/ASP.NETCore/deployment-hosting-guide.md), [Environment Management](docs/ASP.NETCore/environment-management-guide.md) |
+| Logging and observability | [Logging guide](docs/ASP.NETCore/logging-complete-guide.md) |
+| Request lifecycle and API versioning | [Request Lifecycle](docs/ASP.NETCore/request-lifecycle-guide.md), [API Versioning](docs/ASP.NETCore/api-versioning-guide.md) |
 
 ### 6. SQL and database concepts
 
@@ -85,9 +85,9 @@ Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore
 ### 7. Design, architecture and distributed systems
 
 - [Design patterns index](docs/design-patterns/index.md)
-- [Complete C# design patterns guide](docs/design-patterns/CSharp-Design-Patterns-Complete-Guide.md)
-- [SOLID principles](docs/solid-principles/SOLID-Design-Principles-Introduction.md)
-- [Clean Architecture with ASP.NET Core](docs/clean-architecture/Implementing-Clean-Architecture-ASPNET-Core.md)
+- [Complete C# design patterns guide](docs/design-patterns/c-sharp-design-patterns-complete-guide.md)
+- [SOLID principles](docs/solid-principles/solid-design-principles-introduction.md)
+- [Clean Architecture with ASP.NET Core](docs/clean-architecture/implementing-clean-architecture-aspnet-core.md)
 - [Microservices interview series](docs/Microservices/microservices-01-basics-qa.md)
 - [Microservices scenario questions](docs/Microservices/microservices-10-scenario-based-qa.md)
 - [.NET-specific microservices](docs/Microservices/microservices-11-dotnet-specific-qa.md)
@@ -96,8 +96,8 @@ Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore
 
 - [Software testing interview index](docs/Testing/testing-qa-index.md)
 - [Testing in .NET](docs/Testing/testing-03-dotnet-unit-integration-qa.md)
-- [TDD guide](docs/ASP.NETCore/Test-Driven-Development-Guide.md)
-- [C# coding questions](docs/CSharp/CSharp-Coding-Questions-Complete-Guide.md)
+- [TDD guide](docs/ASP.NETCore/test-driven-development-guide.md)
+- [C# coding questions](docs/CSharp/c-sharp-coding-questions-complete-guide.md)
 - [Coding problem set](src/CodingProblem/Coding-Problems-Interview-Set.md)
 - [TDD and design-thinking scenarios](src/CodingProblem/TDD-Design-Thinking-Interview-Scenarios.md)
 
@@ -105,8 +105,8 @@ Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore
 
 The repository also contains useful material outside the main .NET backend learning path. These collections remain intentionally separate:
 
-- [Angular interview guide](docs/Angular-Interview-Questions-Guide.md) and [Angular Q&A index](docs/Angular/angular-qa-index.md)
-- [GitHub Copilot interview guide](docs/Copilot-Interview-Questions-Guide.md)
+- [Angular interview guide](docs/angular-interview-questions-guide.md) and [Angular Q&A index](docs/Angular/angular-qa-index.md)
+- [GitHub Copilot interview guide](docs/copilot-interview-questions-guide.md)
 - [Angular sample application](src/AngularApp/README.md)
 - [API sample project](src/API/README.md)
 

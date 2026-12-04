@@ -2,7 +2,7 @@
 
 A:  The `yield` keyword is used to create custom iterators with lazy evaluation. Instead of generating and returning an entire collection at once, it returns elements one at a time on demand, pausing execution until the next element is requested.
 
-Ref: [C# Yield Keyword – Complete Guide](CSharp\CSharp-Yield-Keyword-Complete-Guide.md)
+Ref: [C# Yield Keyword – Complete Guide](CSharp/CSharp-Yield-Keyword-Complete-Guide.md)
 
 ## What is CLR and how it works?
 A.  The Common Language Runtime (CLR) is the execution engine for .NET applications. It converts Intermediate Language (IL) code to native machine code via a JIT compiler. It also provides the very important feature of a garbage collector, which cleans up unused objects.
@@ -18,12 +18,12 @@ A. value type holds the actual value directly in its allocated memory.
 
 reference type stores a memory address (pointer) that directs to the actual object. The actual object data is always allocated on the managed Heap.
 
-Ref: [Value-and-Reference-Types](CSharp\Value-and-Reference-Types.md)
+Ref: [Value-and-Reference-Types](CSharp/Value-and-Reference-Types.md)
 
 ## What is Garbage Collection?
 A. Garbage Collection (GC) is an automatic memory management process in .NET that automatically reclaims memory by destroying objects on the managed heap that are no longer reachable or used by the application.
 
-Ref [CLR Working Process — .NET Execution Model](CSharp\CLR-Complete-Guide.md)
+Ref [CLR Working Process — .NET Execution Model](CSharp/clr-complete-guide.md)
 
 ## What is middleware and how we can create custom middleware?
 A. Middleware is software assembled into an application pipeline to handle incoming HTTP requests and outgoing HTTP responses. Each component can choose whether to pass the request to the next component in the pipeline or short-circuit (stop) the execution.
@@ -37,7 +37,7 @@ To create standard, strongly-typed custom middleware, you must follow these step
 4. Pass to the Next Component: Invoke the request delegate, passing the `HttpContext` forward.
 5. Register the Middleware: Register it in the pipeline using `app.UseMiddleware<MyCustomMiddleware>()` inside your `Program.cs` file.
 
-Ref [Middleware-Complete-Guide](ASP.NETCore\Middleware-Complete-Guide.md)
+Ref [Middleware-Complete-Guide](ASP.NETCore/middleware-complete-guide.md)
 
 ## What is Dependency Injection and explain when to use AddSingleton, AddScoped and AddTransient?
 A. Dependency injection is a design pattern where class receives its dependency from external sources rather then creating them itself. Instead of class using `new` to instantiate dependencies, those dependencies are "injected" through the constructor, making the code more modular, testable, and maintainable.
@@ -48,7 +48,7 @@ AddScoped : AddScoped object created at every http request, and we can use AddSc
 
 AddTransient : AddTransient object is created at every injection, we can use AddTransient for logical operation where we don't need to keep the state of object.
  
-Ref [DependencyInjection-Complete-Guide](ASP.NETCore\DependencyInjection-Complete-Guide.md)
+Ref [DependencyInjection-Complete-Guide](ASP.NETCore/dependency-injection-complete-guide.md)
 
 ## What is delegate?
 A. A delegate is a type safe function pointer, it can point to multiple methods which have same signature.
@@ -76,14 +76,14 @@ A Predicate is a specialized, semantic wrapper around `Func<T, bool>`. It always
 ## What is reflection?
 A. Reflection is a C# feature that allows a program to inspect, metadata-analyze and dynamically interact with its own code at runtime.
 
-Ref [Reflection—Interview Q&A](CSharp\Reflection—Interview.md)
+Ref [Reflection—Interview Q&A](CSharp/reflection-interview.md)
 
 ## What is the difference between IEnumerable and IQueryable?
 A. 
 IEnumerable: Loads the entire dataset into your app memory first, then applies filters like Where or OrderBy. Best for local collections like List or arrays.
 IQueryable: Translates your query commands into native database code (like SQL). It fetches only the matching data back, making it much faster for large databases.
 
-Ref [IEnumerable-vs-IQueryable—Interview Q&A](CSharp\IEnumerable-vs-IQueryable—Interview.md)
+Ref [IEnumerable-vs-IQueryable—Interview Q&A](CSharp/i-enumerable-vs-i-queryable-interview.md)
 
 ## What is the default access modifier of Class, Interface and Variable etc?
 A. Class-internal
@@ -94,13 +94,13 @@ variable-private
 Const is only set value when we initialize the value;
 Readonly, we can value set value in constructor.
 
-Ref [const vs readonly vs static — Interview Q&A](CSharp\const-vs-readonly-vs-static—Interview.md)
+Ref [const vs readonly vs static — Interview Q&A](CSharp/const-vs-readonly-vs-static-interview.md)
 
 ## What is the difference of Array vs ArrayList vs Dictionary?
-Ref [Array vs ArrayList vs Dictionary — Interview Q&A](CSharp\Array-vs-ArrayList-vs-Dictionary—Interview.md)
+Ref [Array vs ArrayList vs Dictionary — Interview Q&A](CSharp/array-vs-array-list-vs-dictionary-interview.md)
 
 ## What is SOLID Principle? What happens if we not follow or miss any SOLID principle?
-Ref [SOLID-Design-Principles-Introduction](solid-principles\SOLID-Design-Principles-Introduction.md)
+Ref [SOLID-Design-Principles-Introduction](solid-principles/solid-design-principles-introduction.md)
 
 ## What is Encapsulation? Can you give any real world example?
 Encapsulation is an OOP concept where we bundle data (fields/properties) and the methods that operate on that data inside a class, while controlling access to them using access modifiers. This helps protect the internal state of an object.
@@ -121,10 +121,10 @@ A. Base class constructor will call.
 Ref [Polymorphism](../src/OOP-Csharp-Concepts/Polymorphism.md)
 
 ## HTTP Status Code Patterns 100, 200, 300, 400 and 500 series?
-Ref [HTTP-Status-Codes-Complete-Guide.md](ASP.NETCore\HTTP-Status-Codes-Complete-Guide.md)
+Ref [http-status-codes-complete-guide.md](ASP.NETCore/http-status-codes-complete-guide.md)
 
 ## What is extension method and how did you implemented in your project?
-Ref [Extension Methods — Interview Q&A](CSharp\Extension-Methods-Interview.md)
+Ref [Extension Methods — Interview Q&A](CSharp/Extension-Methods-Interview.md)
 
 ## Difference between == and .equal operator?
 A. For strings, both == and Equals() compare values (content) because string overrides Equals() and overloads the == operator to perform value comparison instead of reference comparison.
@@ -136,7 +136,7 @@ For reference types (custom objects), both == and Equals() compare references by
 Ref [== and .equal operator](../src/OOP-Csharp-Concepts/EqualOperator.cs)
 
 ## How to handle deadlock?
-Ref [Deadlocks—Interview](CSharp\Deadlocks—Interview.md)
+Ref [Deadlocks—Interview](CSharp/deadlocks-interview.md)
 
 ## What is Resilience and how is it implemented in ASP.NET Core?
 A. Resilience is the ability of an application to handle temporary failures and recover gracefully without bringing down the entire system. In ASP.NET Core, resilience can be implemented using strategies such as retry, timeout, circuit breaker, fallback, and rate limiting. For HTTP communication, we can use ASP.NET Core's resilience support with HttpClient to configure these policies.
@@ -148,4 +148,4 @@ A. Scalability is the ability of an application to handle increasing workload, u
 Ref. [Abstraction](../src/OOP-Csharp-Concepts/Abstraction.md)
 
 ## What are async and await in C#? Why do we use them? How are they different from multithreading?
-Ref. [async-await — Interview Q&A](ASP.NETCore\async-await—Interview.md)
+Ref. [async-await — Interview Q&A](ASP.NETCore/async-await-interview.md)

@@ -19,10 +19,10 @@ For each question, give a concise explanation first, then discuss an implementat
 
 ## Related deep dives
 
-- [Middleware complete guide](../ASP.NETCore/Middleware-Complete-Guide.md)
-- [Dependency Injection complete guide](../ASP.NETCore/DependencyInjection-Complete-Guide.md)
-- [Authentication and authorization](../ASP.NETCore/Authentication-Authorization-Guide.md)
-- [REST API interview questions](../ASP.NETCore/REST-API-Interview-Questions-Guide.md)
-- [Caching](../ASP.NETCore/Caching-Guide.md)
-- [Logging](../ASP.NETCore/Logging-Complete-Guide.md)
-- [EF Core](../ASP.NETCore/EF-Core-Interview-Questions-Guide.md)
+- [Middleware complete guide](../ASP.NETCore/middleware-complete-guide.md)
+- [Dependency Injection complete guide](../ASP.NETCore/dependency-injection-complete-guide.md)
+- [Authentication and authorization](../ASP.NETCore/authentication-authorization-guide.md)
+- [REST API interview questions](../ASP.NETCore/rest-api-interview-questions-guide.md)
+- [Caching](../ASP.NETCore/caching-guide.md)
+- [Logging](../ASP.NETCore/logging-complete-guide.md)
+- [EF Core](../ASP.NETCore/ef-core-interview-questions-guide.md)

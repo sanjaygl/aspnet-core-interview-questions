@@ -5,16 +5,16 @@
 ## Canonical study paths
 
 - [Senior-level ASP.NET Core interview index](./aspnetcore-qa-index.md)
-- [Middleware and request pipeline](Middleware-Complete-Guide.md)
-- [Dependency Injection](DependencyInjection-Complete-Guide.md)
-- [Authentication and authorization](Authentication-Authorization-Guide.md)
-- [Caching](Caching-Guide.md)
-- [REST API interview questions](REST-API-Interview-Questions-Guide.md)
-- [EF Core interview questions](EF-Core-Interview-Questions-Guide.md)
-- [Logging](Logging-Complete-Guide.md)
-- [Rate limiting](Rate-Limiting-Guide.md)
-- [Request lifecycle](Request-Lifecycle-Guide.md)
-- [Hosting and deployment](Deployment-Hosting-Guide.md)
+- [Middleware and request pipeline](middleware-complete-guide.md)
+- [Dependency Injection](dependency-injection-complete-guide.md)
+- [Authentication and authorization](authentication-authorization-guide.md)
+- [Caching](caching-guide.md)
+- [REST API interview questions](rest-api-interview-questions-guide.md)
+- [EF Core interview questions](ef-core-interview-questions-guide.md)
+- [Logging](logging-complete-guide.md)
+- [Rate limiting](rate-limiting-guide.md)
+- [Request lifecycle](request-lifecycle-guide.md)
+- [Hosting and deployment](deployment-hosting-guide.md)
 
 ## Archive contents
 
