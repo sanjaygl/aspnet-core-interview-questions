@@ -1,4 +1,4 @@
-# C# / . NET Core - Complete Interview Guide
+# Practical .NET Interview Exercises and System Design Scenarios
 
 > **Quick Reference for Interview Preparation** | Concise Answers | Real-World Examples | 10+ Years Experience
 
@@ -108,6 +108,10 @@
 16.1 [URL Shortener](#161-url-shortener)  
 16.2 [Order Management System](#162-order-management-system)  
 16.3 [Payment Processing System](#163-payment-processing-system)
+
+---
+
+This workbook focuses on implementation exercises, coding problems, production scenarios, and system-design discussions. For concept-first explanations, use the [C# fundamentals guide](CSharp/c-sharp-interview-questions-complete.md), [ASP.NET Core senior Q&A](ASP.NETCore/aspnet-core-qa-index.md), and [LINQ/EF Core senior Q&A](LINQ/linq-ef-core-qa-index.md).
 
 ---
 
@@ -2533,79 +2537,15 @@ public static async Task Run(
 
 ### 13.7 Rate limiting
 
-### 13.3 Rate limiting
+Rate limiting controls the number of requests accepted from a client during a time window. ASP.NET Core provides built-in rate-limiting middleware with fixed-window, sliding-window, token-bucket, and concurrency limiters. Prefer the built-in middleware for current ASP.NET Core applications and choose partition keys that match the caller identity or API key.
 
-**Answer:**  
-Rate limiting controls API request rate per client. Prevents abuse and ensures fair usage. Implement using sliding window, token bucket, or fixed window algorithms.
+For implementation details and configuration examples, see the [ASP.NET Core rate-limiting guide](ASP.NETCore/rate-limiting-guide.md).
 
-**Real-time Example:**
-
-```csharp
-// Install: Install-Package AspNetCoreRateLimit
-
-// Program.cs
-builder.Services.AddMemoryCache();
-builder.Services.Configure<IpRateLimitOptions>(options => {
-    options.GeneralRules = new List<RateLimitRule> {
-        new RateLimitRule {
-            Endpoint = "*",
-            Period = "1m",
-            Limit = 100
-        },
-        new RateLimitRule {
-            Endpoint = "POST:/api/orders",
-            Period = "1m",
-            Limit = 10
-        }
-    };
-});
-
-builder.Services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
-builder.Services.AddInMemoryRateLimiting();
-
-var app = builder.Build();
-app.UseIpRateLimiting();
-
-// Custom rate limiter using SemaphoreSlim
-public class RateLimiter {
-    private readonly SemaphoreSlim _semaphore;
-    private readonly int _maxRequests;
-    private readonly TimeSpan _timeWindow;
-    private Queue<DateTime> _requestTimes = new();
-    
-    public RateLimiter(int maxRequests, TimeSpan timeWindow) {
-        _maxRequests = maxRequests;
-        _timeWindow = timeWindow;
-        _semaphore = new SemaphoreSlim(1, 1);
-    }
-    
-    public async Task<bool> IsAllowedAsync() {
-        await _semaphore.WaitAsync();
-        try {
-            var now = DateTime.UtcNow;
-            var windowStart = now - _timeWindow;
-            
-            // Remove old requests
-            while (_requestTimes.Count > 0 && _requestTimes.Peek() < windowStart)
-                _requestTimes.Dequeue();
-            
-            if (_requestTimes.Count < _maxRequests) {
-                _requestTimes.Enqueue(now);
-                return true;
-            }
-            
-            return false;
-        }
-        finally {
-            _semaphore.Release();
-        }
-    }
-}
-```
+**Practice scenario:** Apply a per-customer limit to an order-creation endpoint, return HTTP 429 when the quota is exceeded, and verify that one customer's traffic does not consume another customer's quota.
 
 ---
 
-### 13.4 Idempotent API
+### 13.8 Idempotent API
 
 **Answer:**  
 Idempotent API produces same result when called multiple times with same input. Essential for retry scenarios. Use unique request IDs, check for duplicates before processing.

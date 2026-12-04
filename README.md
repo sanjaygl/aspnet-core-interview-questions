@@ -7,7 +7,7 @@ Use the learning paths below to move from fundamentals to senior-level design di
 ## Start here
 
 - **New to .NET interviews?** Start with [C# fundamentals](docs/CSharp/c-sharp-interview-questions-complete.md), then [CLR and runtime](docs/CSharp/clr-complete-guide.md).
-- **Preparing for a senior role?** Use [100 senior C# questions](docs/c-sharp-100-senior-interview-questions.md) and the [senior .NET interview guide](docs/c-sharp-dot-net-core-complete-interview-guide.md).
+- **Preparing for a senior role?** Use [100 senior C# questions](docs/c-sharp-100-senior-interview-questions.md) and the [senior .NET interview guide](docs/dotnet-practical-interview-exercises.md).
 - **Building APIs?** Follow the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnet-core-qa-index.md) and [REST API guide](docs/ASP.NETCore/rest-api-interview-questions-guide.md).
 - **Practising coding?** Work through the [C# coding questions](docs/CSharp/c-sharp-coding-questions-complete-guide.md) and [coding problem project](src/CodingProblem/Coding-Problems-Interview-Set.md).
 
