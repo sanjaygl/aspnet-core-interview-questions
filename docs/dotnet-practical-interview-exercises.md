@@ -120,7 +120,7 @@ This workbook focuses on implementation exercises, coding problems, production s
 ### 1.1 Remove duplicates from a list
 
 **Answer:**  
-Use `Distinct()` for simple scenarios or `HashSet` for better performance with large datasets. Both preserve the order of first occurrence.
+Use `Distinct()` for a concise solution. A `HashSet` is useful for efficient membership checks; its enumeration order is not a contractual guarantee. If you build a result list while iterating the source and add only when `HashSet.Add()` returns `true`, the list preserves the first-occurrence order.
 
 **Real-time Example:**
 
