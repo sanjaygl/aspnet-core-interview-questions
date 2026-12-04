@@ -9,4 +9,4 @@ The detailed, answer-backed [SQL interview series](SQL/sql-qa-index.md) is the c
 - [Indexes, optimization and transactions](SQL/sql-05-indexes-optimization-transactions-qa.md)
 - [Database objects and scenarios](SQL/sql-06-db-objects-scenarios-qa.md)
 - [Additional interview practice](SQL/sql-07-sql-interview-questions-practice.md)
-- [High-value revision questions](SQL/sql-08-sql-interview-10-high-value-questions.md)
+- The former high-value revision set has been consolidated into the six canonical topic files above. Its PostgreSQL `EXPLAIN ANALYZE` note now lives in [indexes and query optimization](SQL/sql-05-indexes-optimization-transactions-qa.md).
