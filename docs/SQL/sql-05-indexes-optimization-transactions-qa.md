@@ -188,4 +188,4 @@ WHERE OrderId = 42 AND RowVersion = @OriginalRowVersion;
 ### Q13. What is a Deadlock, and how does SQL Server resolve one automatically?
 
 **Answer:**
-"Two transactions each hold a lock the other needs, so both wait on each other forever. SQL Server runs a background deadlock monitor that detects the cycle and automatically kills one transaction (the 'victim,' usually the cheaper one to roll back), raising error 1205 back to that caller and letting the other proceed. The full mechanics, victim selection (`DEADLOCK_PRIORITY`), and how to diagnose/prevent deadlocks are covered in [[database-deadlock-qa]]."
+"Two transactions each hold a lock the other needs, so both wait on each other forever. SQL Server runs a background deadlock monitor that detects the cycle and automatically kills one transaction (the 'victim,' usually the cheaper one to roll back), raising error 1205 back to that caller and letting the other proceed. The full mechanics, victim selection (`DEADLOCK_PRIORITY`), and how to diagnose/prevent deadlocks are covered in [database deadlocks](database-deadlocks-interview.md)."

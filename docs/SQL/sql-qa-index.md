@@ -91,7 +91,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 11. Dirty Read vs Non-Repeatable Read vs Phantom Read.
 12. Optimistic vs Pessimistic Locking.
     - *Cross-question:* How would you actually implement optimistic concurrency in application code (e.g., a `rowversion`/`timestamp` column)?
-13. Deadlock, and how SQL Server resolves one automatically. *(cross-reference: [[database-deadlock-qa]])*
+13. Deadlock, and how SQL Server resolves one automatically. *(cross-reference: [database deadlocks](database-deadlocks-interview.md))*
 
 ## File 6 — [Database objects and scenarios](sql-06-db-objects-scenarios-qa.md)
 **Views, Stored Procedures, Functions & Triggers + Advanced/Scenario-Based**
