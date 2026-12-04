@@ -5,7 +5,7 @@
 ### Q1. What's the difference between synchronous and asynchronous code?
 
 **Answer:**
-"Synchronous code blocks the calling thread until an operation finishes — the thread sits idle, doing nothing else. Asynchronous code, using `await`, releases the thread back to do other work and registers a continuation to resume once the operation completes. The thread is never blocked waiting."
+"Synchronous code blocks the calling thread until an operation finishes. Asynchronous code represents an operation that can complete later; when `await` reaches an incomplete awaitable, the async method suspends and returns control to its caller rather than blocking that thread. This usually frees the thread during I/O waits, but it does not guarantee that every async operation uses no threads or that the continuation always runs on a different thread."
 
 ```csharp
 string result = CallDatabaseSync();         // thread blocked until this returns
@@ -31,7 +31,7 @@ string result2 = await CallDatabaseAsync(); // thread is free during the wait
 ### Q2. What does `await` actually do to the thread?
 
 **Answer:**
-"It doesn't block. The compiler transforms the `async` method into a state machine — at each `await`, if the awaited task isn't already complete, the method returns control to its caller immediately, and the rest of the method becomes a continuation that runs later, on whatever thread is free when the awaited operation completes."
+"The compiler transforms an `async` method into a state machine. If the awaited operation is incomplete, the method records its state and returns control to its caller. When the operation completes, the continuation is scheduled according to the captured context/scheduler: for example, a UI `SynchronizationContext` is normally resumed on its UI thread, while code without a synchronization context commonly resumes on a thread-pool thread. If the task is already complete, execution can continue synchronously."
 
 ```csharp
 public async Task<string> GetDataAsync()
@@ -134,13 +134,13 @@ async Task<string> GetDataAsync()
 ### Q8. What does `ConfigureAwait(false)` do?
 
 **Answer:**
-"It tells the awaited task's continuation that it doesn't need to resume on the originally captured `SynchronizationContext` — any thread-pool thread can run it. This avoids the deadlock scenario above and is slightly cheaper, since there's no need to marshal the continuation back to one specific thread."
+"It tells the await to avoid capturing the current `SynchronizationContext` (and, where applicable, a non-default `TaskScheduler`) for its continuation. The continuation may then run inline on the completing thread or be scheduled elsewhere; it is not a promise that a thread-pool thread will be used. In library code this avoids an unnecessary context dependency, but it is not a universal fix for sync-over-async deadlocks: the preferred fix is to avoid blocking and use `await` throughout."
 
 ```csharp
 await CallDatabaseAsync().ConfigureAwait(false);
 ```
 
-**Where to use:** library code that doesn't touch UI elements or anything thread-affinity-sensitive. Not needed in ASP.NET Core, which has no `SynchronizationContext` by default.
+**Where to use:** library code that does not depend on a UI or request context. It is generally unnecessary in ASP.NET Core because it has no custom `SynchronizationContext` by default. Application code should normally use `await` rather than relying on `ConfigureAwait(false)` to make synchronous blocking safe.
 
 ---
 
@@ -159,5 +159,5 @@ Console.WriteLine(Thread.CurrentThread.ManagedThreadId); // could be 4, could be
 
 ### Quick one-liner if asked to summarize
 
-> "`await` doesn't block a thread — it registers a continuation and frees the thread to do other work until the awaited operation completes, then resumes on any available thread. Use `Task.WhenAll` for independent operations instead of awaiting sequentially, avoid `async void` except for event handlers, and never block on async code with `.Result`/`.Wait()` — that's the classic deadlock."
+> "`await` suspends an async method when its awaitable is incomplete, allowing the caller to continue without blocking that thread. The continuation follows the captured context/scheduler when one applies. Use `Task.WhenAll` for independent operations, avoid `async void` except for event handlers, and prefer async all the way over `.Result`/`.Wait()`."
  
