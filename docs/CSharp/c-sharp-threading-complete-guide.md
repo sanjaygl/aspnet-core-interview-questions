@@ -588,20 +588,22 @@ Parallel.For(0, 10000, options, i => DoWork());
 
 ### 1. Prefer Task over Thread
 
-**❌ Don't:**
+Use `Task`-based APIs for asynchronous operations and use `Task.Run` only when you intentionally need to offload CPU-bound work.
+
+**❌ Avoid creating and managing a raw thread for ordinary application work:**
 
 ```csharp
 Thread thread = new Thread(() => DoWork());
 thread.Start();
 ```
 
-**✅ Do:**
+**✅ For CPU-bound work that should run on the thread pool:**
 
 ```csharp
-Task.Run(() => DoWork());
+await Task.Run(() => CalculateReport());
 ```
 
-**Why:** Task uses thread pool, has better exception handling, and supports async patterns.
+For durable background jobs, use a hosted service with a queue or an external job/message system instead of starting an unobserved task. A `Task` represents an operation; it does not necessarily own a dedicated thread.
 
 ---
 
@@ -770,24 +772,27 @@ cts.Cancel();
 
 ### 1. Background Processing
 
-**Scenario:** Send emails without blocking user request.
+**Scenario:** Send a welcome email after registration without making the HTTP request wait for email delivery.
+
+Do not use an unobserved fire-and-forget `Task.Run` from a request. The request scope may be disposed, exceptions can go unobserved, and the work can be lost when the process stops. Enqueue the message to a durable background mechanism (for example, an outbox plus a hosted worker or a message broker):
 
 ```csharp
 [HttpPost("register")]
-public async Task<IActionResult> RegisterUser(UserDto user)
+public async Task<IActionResult> RegisterUser(
+    UserDto user,
+    CancellationToken cancellationToken)
 {
-    // Save user (fast)
-    await _userService.CreateUserAsync(user);
-    
-    // Send welcome email in background (slow)
-    _ = Task.Run(async () =>
-    {
-        await _emailService.SendWelcomeEmailAsync(user.Email);
-    });
-    
-    return Ok("User registered");
+    var createdUser = await _userService.CreateUserAsync(user, cancellationToken);
+
+    await _emailQueue.EnqueueAsync(
+        new WelcomeEmail(createdUser.Email),
+        cancellationToken);
+
+    return Accepted();
 }
 ```
+
+The queue should persist the work before acknowledging it when delivery must survive process restarts. A hosted worker or external message consumer processes queued messages and handles retries.
 
 ---
 
@@ -807,9 +812,9 @@ public async Task<DashboardData> GetDashboardDataAsync()
     
     return new DashboardData
     {
-        User = userTask.Result,
-        Orders = ordersTask.Result,
-        Stats = statsTask.Result
+        User = await userTask,
+        Orders = await ordersTask,
+        Stats = await statsTask
     };
 }
 ```
@@ -848,7 +853,7 @@ public async Task<List<ProcessedData>> ProcessDataAsync(List<RawData> data)
         new ParallelOptions { MaxDegreeOfParallelism = 10 },
         async (item, ct) =>
         {
-            var processed = await ProcessItemAsync(item);
+            var processed = await ProcessItemAsync(item, ct);
             results.Add(processed);
         });
     
@@ -863,15 +868,14 @@ public async Task<List<ProcessedData>> ProcessDataAsync(List<RawData> data)
 **Scenario:** Limit concurrent API calls to 5.
 
 ```csharp
-private static SemaphoreSlim _apiSemaphore = new SemaphoreSlim(5, 5);
+private static readonly SemaphoreSlim _apiSemaphore = new(5, 5);
 
-public async Task<string> CallApiAsync(string url)
+public async Task<string> CallApiAsync(HttpClient client, string url, CancellationToken cancellationToken)
 {
-    await _apiSemaphore.WaitAsync();
+    await _apiSemaphore.WaitAsync(cancellationToken);
     try
     {
-        using var client = new HttpClient();
-        return await client.GetStringAsync(url);
+        return await client.GetStringAsync(url, cancellationToken);
     }
     finally
     {
@@ -884,21 +888,21 @@ public async Task<string> CallApiAsync(string url)
 
 ### 6. Database Connection Pooling
 
-**Scenario:** Limit concurrent database operations.
+**Scenario:** Apply an explicit application-level cap to concurrent database work when measurements or downstream limits justify one. ADO.NET connection pooling already manages physical connection reuse; a semaphore is an additional concurrency limit, not a replacement for pooling.
 
 ```csharp
-private static SemaphoreSlim _dbSemaphore = new SemaphoreSlim(20, 20);
+private static readonly SemaphoreSlim _dbSemaphore = new(20, 20);
 
-public async Task<User> GetUserAsync(int id)
+public async Task<User> GetUserAsync(int id, CancellationToken cancellationToken)
 {
-    await _dbSemaphore.WaitAsync();
+    await _dbSemaphore.WaitAsync(cancellationToken);
     try
     {
         using var connection = new SqlConnection(_connectionString);
-        await connection.OpenAsync();
+        await connection.OpenAsync(cancellationToken);
         
         // Execute query
-        return await GetUserFromDbAsync(connection, id);
+        return await GetUserFromDbAsync(connection, id, cancellationToken);
     }
     finally
     {
@@ -963,7 +967,7 @@ public async Task<User> GetUserAsync(int id)
 |----------|----------|
 | CPU-intensive work | `Parallel.For`, `Task.Run` |
 | I/O operations | `async/await` |
-| Background task | `Task.Run` |
+| Durable/background service work | Hosted service with a queue or external job system |
 | Limit concurrency | `SemaphoreSlim` |
 | Protect shared data | `lock` or `SemaphoreSlim` |
 | Read-heavy operations | `ReaderWriterLockSlim` |
