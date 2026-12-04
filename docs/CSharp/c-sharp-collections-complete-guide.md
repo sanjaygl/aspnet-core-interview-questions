@@ -726,7 +726,7 @@ void AccessItem(CacheItem item)
 ### 31. What are Concurrent Collections?
 
 **Answer:**  
-Concurrent collections are thread-safe collections in `System.Collections.Concurrent` namespace designed for multi-threaded scenarios. They use lock-free mechanisms for better performance than manually synchronized collections. Include `ConcurrentDictionary` , `ConcurrentQueue` , `ConcurrentBag` , etc.
+Concurrent collections in `System.Collections.Concurrent` are designed for safe concurrent access. They use different synchronization strategies: for example, `ConcurrentDictionary` uses fine-grained locking, while `ConcurrentQueue` uses a lock-free algorithm. Do not assume every concurrent collection is lock-free; choose by required semantics and measure performance for the workload.
 
 **Example:**
 
@@ -802,7 +802,7 @@ Parallel.For(0, 1000, i =>
 ### 35. When to use Concurrent Collections?
 
 **Answer:**  
-Use concurrent collections when multiple threads access shared data concurrently. They eliminate need for manual locking, reduce contention, and prevent race conditions. Essential for multi-threaded applications, parallel processing, and async operations.
+Use concurrent collections when multiple threads access shared data concurrently and the collection's atomic operations match the required workflow. They make individual collection operations thread-safe and can reduce the need for external locks. They do not make a sequence of multiple operations automatically atomic; coordinate multi-step business updates separately. Async code is not necessarily multi-threaded, but concurrent requests may still access shared state.
 
 **Real-time Example:**
 
