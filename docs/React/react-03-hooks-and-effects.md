@@ -299,7 +299,9 @@ A custom Hook extracts behavior, not UI. It can be called by multiple components
 
 ```jsx
 function useOnlineStatus() {
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [isOnline, setIsOnline] = useState(
+    typeof navigator === "undefined" ? true : navigator.onLine
+  );
 
   useEffect(() => {
     const goOnline = () => setIsOnline(true);
