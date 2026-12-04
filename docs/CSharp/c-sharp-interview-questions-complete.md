@@ -602,8 +602,7 @@ A. A lightweight data structure holding multiple values of different types. Valu
 **Q20.9. What is deconstruction?**  
 A. Breaking down tuples or objects into individual variables. Example: `var (id, name) = GetPerson();` . Custom types can support deconstruction by defining `Deconstruct` methods.
 
-**Q20.10. What is the `yield` keyword?**  
-A. Used in iterators to return elements one at a time ( `yield return` ) or end iteration ( `yield break` ). The compiler generates a state machine. Enables lazy evaluation (values produced on-demand).
+<!-- Duplicate: yield is already covered in Q1.11-Q1.17. -->
 
 **Q20.11. What is the difference between `IEnumerable` and `IEnumerator` ?**  
 A. `IEnumerable` represents a collection that can be iterated (has `GetEnumerator()` method). `IEnumerator` is the iterator itself with `MoveNext()` and `Current` for traversing the collection.
