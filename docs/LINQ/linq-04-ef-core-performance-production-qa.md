@@ -149,8 +149,8 @@ var page = await dbContext.Orders
     .ToListAsync();
 ```
 
-**Cross-question: How do you get the total record count alongside a paged page of results without running the underlying query twice?**
-"You generally can't avoid a second query for an exact total count with plain LINQ — `Skip`/`Take` and `Count()` are separate operations, and EF Core doesn't have a single round-trip way to get both from one query shape. The best practice is to run them concurrently against separate `DbContext` instances if truly needed, or more commonly, just accept two queries but keep the count query cheap (an index-only `COUNT(*)` with the same filter, no joins/projections) — and for very large tables, consider whether the UI genuinely needs an *exact* total at all, versus an approximate count or 'has more' flag, which avoids the expensive full-table count entirely."
+**Cross-question: How should an endpoint return an exact total count alongside the requested page?**
+"Use the same filtered `IQueryable` as the source for both operations so the count and page cannot drift apart. Run `CountAsync()` against that filtered query without `Include()` or DTO projection, then apply deterministic ordering, `Skip()`/`Take()`, and the page projection for the second query. These are normally two database queries; don't assume EF Core combines them into one round trip. If the client only needs to know whether another page exists, fetch `pageSize + 1` rows and return a `hasMore` flag instead of paying for an exact count.""
 
 ```csharp
 var query = dbContext.Orders.Where(o => o.Status == "Shipped");
@@ -161,28 +161,7 @@ var page = await query.OrderBy(o => o.OrderId).Skip(pageIndex * pageSize).Take(p
 
 ---
 
-### Q9. What's the best practice for combining a paged data query and a total-count query efficiently in the same endpoint?
-
-**Answer:**
-"Build the filter once as an `IQueryable` and reuse it for both the count and the page — never duplicate the `Where()` logic, since that risks the two queries drifting out of sync. Keep the count query lean: no `Include()`, no projection to a DTO, just `CountAsync()` against the filtered `IQueryable` — those extras add cost to the count query for no benefit, since you're only asking for a number. Where the frontend allows it, prefer returning a 'has next page' boolean (`Take(pageSize + 1)` and check if you got one extra row) instead of an exact total count — it avoids a full count scan entirely for very large, frequently-paged tables."
-
-```csharp
-IQueryable<Order> baseQuery = dbContext.Orders.Where(o => o.Status == status); // single source of truth for the filter
-
-var totalCount = await baseQuery.CountAsync();
-var page = await baseQuery
-    .OrderBy(o => o.OrderId)
-    .Skip(pageIndex * pageSize)
-    .Take(pageSize)
-    .Select(o => new OrderDto(o.Id, o.Total, o.Status)) // project only what the page actually needs
-    .ToListAsync();
-
-return new PagedResult<OrderDto>(page, totalCount);
-```
-
----
-
-### Q10. What are the key techniques for optimizing EF Core queries against tables with millions of rows?
+### Q9. What are the key techniques for optimizing EF Core queries against tables with millions of rows?
 
 **Answer:**
 "Project to a DTO with `.Select()` instead of pulling full entities — fetch only the columns actually needed, reducing both data transfer and change-tracking overhead. Use `AsNoTracking()` for anything read-only. Make sure the columns driving `WHERE`/`ORDER BY`/`JOIN` are actually indexed — check the execution plan, don't assume. Avoid `Include()`-ing large collections you don't need for the current view. For deep pagination specifically, switch from offset-based `Skip`/`Take` to keyset/seek pagination (see Q11). And batch bulk writes instead of calling `SaveChanges()` once per row in a loop."
@@ -200,7 +179,7 @@ var summaries = await dbContext.Orders
 
 ---
 
-### Q11. When would you choose keyset/seek pagination over offset-based `Skip`/`Take` in EF Core?
+### Q10. When would you choose keyset/seek pagination over offset-based `Skip`/`Take` in EF Core?
 
 **Answer:**
 "Whenever pages can go deep and performance needs to stay flat regardless of page number — infinite-scroll feeds, large exports, any large table where users/jobs might page far beyond the first few pages. Instead of skipping N rows, you remember the last row's sort key from the previous page and filter for rows strictly beyond it — since that filter can use an index Seek directly, performance stays roughly constant no matter how deep you page, unlike `Skip`, which gets progressively more expensive."
