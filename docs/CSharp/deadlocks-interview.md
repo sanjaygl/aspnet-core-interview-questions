@@ -113,7 +113,7 @@ async Task<string> GetDataAsync()
 ### Q6. How do you avoid the async deadlock?
 
 **Answer:**
-"Two main fixes: 'async all the way' — never block on async code with `.Result`/`.Wait()`, use `await` all the way up the call stack instead. If you genuinely can't await (e.g., inside a library that must stay synchronous), use `.ConfigureAwait(false)` inside the async method, which tells it not to try to resume on the original captured context, avoiding the circular wait."
+"The preferred fix is 'async all the way': return a `Task` from the synchronous boundary where possible and use `await` instead of blocking with `.Result` or `.Wait()`. `ConfigureAwait(false)` is useful inside reusable library code that does not need the caller's context, because it avoids capturing that context for the continuation. It is not a general-purpose way to make sync-over-async safe; callers should still avoid blocking whenever possible."
 
 ```csharp
 // Fix 1 (preferred) - async all the way, no blocking
@@ -131,7 +131,7 @@ async Task<string> GetDataAsync()
 }
 ```
 
-**Where to use:** `ConfigureAwait(false)` is standard practice in library code (that doesn't know or care what context called it); "async all the way" is the standard practice in application/UI code.
+**Where to use:** use `ConfigureAwait(false)` in library code that does not depend on a caller's context. In application code, prefer "async all the way" and avoid sync-over-async.
 
 ---
 
