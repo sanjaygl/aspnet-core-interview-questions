@@ -147,7 +147,7 @@ await CallDatabaseAsync().ConfigureAwait(false);
 ### Q9. Does the same thread run the code before and after an `await`?
 
 **Answer:**
-"Not necessarily. Once an `await` yields control, the continuation is queued to run on whatever thread is available when the awaited operation completes — could be the same thread, could be a different one from the thread pool. Code should never assume thread identity is preserved across an `await`, unless a `SynchronizationContext` specifically enforces it (e.g., a UI thread)."
+"Not necessarily. After an incomplete `await`, the continuation follows the captured context or scheduler when one applies. A UI `SynchronizationContext` normally brings it back to the UI thread; without a custom context, it commonly runs on a thread-pool thread. It may run on the same thread or a different one, so code should not assume thread identity is preserved across an `await`."
 
 ```csharp
 Console.WriteLine(Thread.CurrentThread.ManagedThreadId); // e.g., 4
