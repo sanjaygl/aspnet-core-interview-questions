@@ -1,11 +1,11 @@
-# C# Interview Questions - 100 Senior/Principal Level Questions
+# C# Interview Questions - 50 Senior/Principal Level Questions
 
 > **Target Audience**: Senior Software Engineers, Architects, Technical Leads (11+ years experience)  
 > **Focus**: Real-world scenarios, decision-making, trade-offs, and production-level considerations
 
 ---
 
-## 📑 Table of Contents - All 100 Questions
+## 📑 Table of Contents - All 50 Questions
 
 ### Batch 1: CLR, Memory Management & Fundamentals (Questions 1-10)
 
@@ -71,83 +71,6 @@
 048. [Service discovery and load balancing](#question-48-explain-service-discovery-and-load-balancing-in-microservices)
 049. [Distributed transactions - Saga pattern](#question-49-explain-distributed-transactions-saga-pattern-implementation)
 050. [Message idempotency in distributed systems](#question-50-explain-message-idempotency-how-to-handle-duplicate-messages)
-
-### Batch 6: Performance & Optimization (Questions 51-60)
-
-051. [Async best practices - Avoiding deadlocks](#question-51-explain-async-best-practices-how-to-avoid-deadlocks)
-052. [Memory leaks - Detection and prevention](#question-52-explain-memory-leaks-in-c-how-to-detect-and-prevent)
-053. [String optimization - StringBuilder vs String](#question-53-explain-string-optimization-stringbuilder-vs-string-interpolation)
-054. [Collection performance - List vs HashSet vs Dictionary](#question-54-explain-collection-performance-list-vs-hashset-vs-dictionary)
-055. [Lazy loading vs Eager loading in EF Core](#question-55-explain-lazy-loading-vs-eager-loading-in-ef-core)
-056. [Caching strategies - Cache-aside, Write-through](#question-56-explain-caching-strategies-cache-aside-write-through-write-behind)
-057. [Profiling and benchmarking with BenchmarkDotNet](#question-57-explain-profiling-and-benchmarking-with-benchmarkdotnet)
-058. [ThreadPool and Task Parallel Library](#question-58-explain-threadpool-and-task-parallel-library-tpl)
-059. [Lock-free programming with Interlocked](#question-59-explain-lock-free-programming-with-interlocked-operations)
-060. [Source Generators - Compile-time code generation](#question-60-explain-source-generators-how-to-generate-code-at-compile-time)
-
-### Batch 7: Testing & Quality (Questions 61-65)
-
-061. [Integration testing with WebApplicationFactory](#question-61-explain-integration-testing-with-webapplicationfactory-in-aspnet-core)
-062. [Mocking external dependencies](#question-62-explain-mocking-external-dependencies-best-practices)
-063. [Test data builders pattern](#question-63-explain-test-data-builders-pattern-for-readable-tests)
-064. [Mutation testing for test quality](#question-64-explain-mutation-testing-how-to-verify-test-quality)
-065. [Contract testing for microservices](#question-65-explain-contract-testing-for-microservices-with-pact)
-
-### Batch 8: Modern . NET Features (Questions 66-70)
-
-066. [GraphQL vs REST - Trade-offs](#question-66-explain-graphql-vs-rest-when-to-use-graphql)
-067. [SignalR for real-time communication](#question-67-explain-signalr-how-to-implement-real-time-communication)
-068. [Background services with IHostedService](#question-68-explain-background-services-with-ihostedservice-in-aspnet-core)
-069. [Docker containerization for .NET apps](#question-69-explain-docker-containerization-for-net-applications)
-070. [Kubernetes deployment for .NET microservices](#question-70-explain-kubernetes-deployment-for-net-microservices)
-
-### Batch 9: Cloud & DevOps (Questions 71-75)
-
-071. [Minimal APIs in .NET 6+](#question-71-explain-minimal-apis-in-net-6-when-to-use-vs-controllers)
-072. [Azure Service Bus vs Azure Event Grid](#question-72-explain-azure-service-bus-vs-azure-event-grid-when-to-use-each)
-073. [Azure Functions - Serverless patterns](#question-73-explain-azure-functions-serverless-patterns-and-use-cases)
-074. [Blazor - Server vs WebAssembly](#question-74-explain-blazor-server-vs-webassembly-when-to-use-each)
-075. [Performance optimization with BenchmarkDotNet](#question-75-explain-performance-optimization-with-benchmarkdotnet-example)
-
-### Batch 10: Advanced Patterns (Questions 76-80)
-
-076. [Strategy pattern for algorithm selection](#question-76-explain-strategy-pattern-for-algorithm-selection)
-077. [Logging with Serilog and structured logging](#question-77-explain-logging-with-serilog-structured-logging-best-practices)
-078. [Application Insights for monitoring](#question-78-explain-application-insights-for-monitoring-net-applications)
-079. [Saga pattern for distributed transactions](#question-79-explain-saga-pattern-for-distributed-transactions)
-080. [Observer pattern and reactive programming](#question-80-explain-observer-pattern-and-reactive-programming-with-rx)
-
-### Batch 11: Architectural Patterns (Questions 81-85)
-
-081. [ValueTask vs Task - Performance optimization](#question-81-explain-valuetask-vs-task-when-to-use-valuetask)
-082. [System.Threading.Channels - Producer/consumer](#question-82-explain-systemthreadingchannels-producer-consumer-pattern)
-083. [Outbox pattern - Reliable messaging](#question-83-explain-outbox-pattern-for-reliable-messaging)
-084. [Proxy pattern - Virtual, protection, smart proxies](#question-84-explain-proxy-pattern-virtual-protection-and-smart-proxies)
-085. [Global error handling in ASP.NET Core](#question-85-explain-global-error-handling-in-aspnet-core)
-
-### Batch 12: Data Access & Architecture (Questions 86-90)
-
-086. [Code-First vs Database-First in EF Core](#question-86-explain-code-first-vs-database-first-in-ef-core-when-to-use-each)
-087. [Template Method pattern - Algorithm skeleton](#question-87-explain-the-template-method-pattern-how-is-it-used-in-aspnet-core)
-088. [Rate limiting and throttling in APIs](#question-88-explain-rate-limiting-and-throttling-in-apis-how-to-implement-with-aspnetcoreratelimit)
-089. [Builder pattern with Fluent APIs](#question-89-explain-the-builder-pattern-how-is-it-used-with-fluent-apis)
-090. [Database connection pooling](#question-90-explain-database-connection-pooling-how-does-it-work-in-adonet-and-ef-core)
-
-### Batch 13: Caching & Performance (Questions 91-95)
-
-091. [IMemoryCache vs IDistributedCache](#question-91-explain-imemorycache-vs-idistributedcache-when-to-use-each)
-092. [Mediator pattern and MediatR library](#question-92-explain-the-mediator-pattern-and-mediatr-library-when-to-use-it)
-093. [API versioning strategies](#question-93-explain-versioning-strategies-for-apis-how-to-implement-in-aspnet-core)
-094. [Specification pattern with EF Core](#question-94-explain-the-specification-pattern-how-to-use-it-with-ef-core)
-095. [Health checks in ASP.NET Core](#question-95-explain-health-checks-in-aspnet-core-how-to-implement-custom-health-checks)
-
-### Batch 14: Final Advanced Topics (Questions 96-100)
-
-096. [Unit of Work pattern - EF Core implementation](#question-96-explain-the-unit-of-work-pattern-how-does-ef-core-implement-it)
-097. [Feature flags/toggles - Runtime feature control](#question-97-explain-feature-flagstoggles-how-to-implement-in-net)
-098. [Background tasks with IHostedService and BackgroundService](#question-98-explain-background-tasks-with-ihostedservice-and-backgroundservice-when-to-use-each)
-099. [Message idempotency in distributed systems](#question-99-explain-message-idempotency-how-to-implement-in-distributed-systems)
-100. [Eventual consistency in distributed systems](#question-100-explain-eventual-consistency-in-distributed-systems-how-to-handle-in-net)
 
 ---
 
