@@ -9,10 +9,10 @@ A. `internal` by default, meaning the class is accessible only within the same a
 A. `private` by default, meaning they are accessible only within the containing class.
 
 **Q1.3. What are the built-in value types in C#?**  
-A. `int` , `float` , `double` , `decimal` , `char` , `bool` , `byte` , `short` , `long` , `struct` , `enum` . They are stored on the stack and hold actual values.
+A. C# value types include the built-in numeric types, `bool`, `char`, and user-defined `struct` and `enum` types. A value-type variable contains its value directly. Its storage location depends on context: a local may live in a stack slot or register, while a value-type field is stored wherever its containing object or value is stored. Boxing creates an object on the managed heap.
 
 **Q1.4. What are reference types in C#?**  
-A. `class` , `interface` , `delegate` , `object` , `string` , `array` . They are stored on the heap and hold references (memory addresses) to actual data.
+A. Common reference types include classes, arrays, delegates, and strings. A variable declared with a class or interface type holds a reference to an object; the object is generally allocated on the managed heap. The variable holding the reference can itself be a local, a field, or an array element, so it is not necessarily stored on the stack.
 
 **Q1.5. What is the difference between `string` and `StringBuilder` ?**  
 A. `string` is immutable (every modification creates a new object). `StringBuilder` is mutable (modifies the same object), making it efficient for multiple concatenations.
@@ -288,16 +288,16 @@ A. Refers to the current instance of the class. Used to access instance members,
 ## Value Types vs Reference Types
 
 **Q8.1. What is the difference between value types and reference types?**  
-A. Value types store data directly (stack allocation), passed by value (copy). Reference types store references to data (heap allocation), passed by reference (same object). Examples: `int` vs `class` .
+A. A value-type variable contains its value, and assigning it normally copies that value. A reference-type variable contains a reference to an object, and assigning it copies the reference. This distinction is about value semantics, not a fixed stack-versus-heap rule.
 
 **Q8.2. Where are value types and reference types stored?**  
-A. Value types are typically stored on the stack (unless part of a reference type). Reference types are stored on the heap, with the reference (pointer) on the stack.
+A. There is no universal rule that all value types live on the stack and all reference types live on the heap. A value type is stored inline wherever its containing variable or object lives; a reference-type object is generally allocated on the managed heap, while the reference to it can live in a local, field, or other storage location.
 
 **Q8.3. What happens when you assign one value type to another?**  
 A. A copy of the value is created. Changes to one variable do not affect the other.
 
 **Q8.4. What happens when you assign one reference type to another?**  
-A. Both variables point to the same object in memory. Changes through one variable affect the other because they reference the same object.
+A. Assignment copies the object reference, not the object itself, so both variables refer to the same object. Mutating that object through either variable is visible through the other; reassigning one variable does not change the reference held by the other.
 
 **Q8.5. Can value types be `null` ?**  
 A. No, by default. But nullable value types ( `int?` , `bool?` ) can represent `null` using `Nullable<T>` .
