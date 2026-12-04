@@ -1,10 +1,10 @@
 # ASP.NET Core Interview Questions — Legacy Collection
 
-> **Consolidation note:** This legacy question collection overlaps with the maintained [senior-level ASP.NET Core Q&A series](../AspNetCore/aspnetcore-qa-index.md) and focused guides in this folder. Use the index as the starting point for current study. This file is retained as an archive so that its distinct scenario questions and explanations remain available while the canonical articles are reviewed and merged.
+> **Consolidation note:** This legacy question collection overlaps with the maintained [senior-level ASP.NET Core Q&A series](./aspnetcore-qa-index.md) and focused guides in this folder. Use the index as the starting point for current study. This file is retained as an archive so that its distinct scenario questions and explanations remain available while the canonical articles are reviewed and merged.
 
 ## Canonical study paths
 
-- [Senior-level ASP.NET Core interview index](../AspNetCore/aspnetcore-qa-index.md)
+- [Senior-level ASP.NET Core interview index](./aspnetcore-qa-index.md)
 - [Middleware and request pipeline](Middleware-Complete-Guide.md)
 - [Dependency Injection](DependencyInjection-Complete-Guide.md)
 - [Authentication and authorization](Authentication-Authorization-Guide.md)

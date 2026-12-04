@@ -8,7 +8,7 @@ Use the learning paths below to move from fundamentals to senior-level design di
 
 - **New to .NET interviews?** Start with [C# fundamentals](docs/CSharp/CSharp-Interview-Questions-Complete.md), then [CLR and runtime](docs/CSharp/CLR-Complete-Guide.md).
 - **Preparing for a senior role?** Use [100 senior C# questions](docs/CSharp-100-Senior-Interview-Questions.md) and the [senior .NET interview guide](docs/CSharp-DotNetCore-Complete-Interview-Guide.md).
-- **Building APIs?** Follow the [ASP.NET Core senior-level Q&A index](docs/AspNetCore/aspnetcore-qa-index.md) and [REST API guide](docs/ASP.NETCore/REST-API-Interview-Questions-Guide.md).
+- **Building APIs?** Follow the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore-qa-index.md) and [REST API guide](docs/ASP.NETCore/REST-API-Interview-Questions-Guide.md).
 - **Practising coding?** Work through the [C# coding questions](docs/CSharp/CSharp-Coding-Questions-Complete-Guide.md) and [coding problem project](src/CodingProblem/Coding-Problems-Interview-Set.md).
 
 ## Learning paths
@@ -51,20 +51,20 @@ Use the learning paths below to move from fundamentals to senior-level design di
 - [C# threading guide](docs/CSharp/CSharp-Threading-Complete-Guide.md)
 - [Async and await interview notes](docs/ASP.NETCore/async-await—Interview.md)
 - [Deadlocks](docs/CSharp/Deadlocks—Interview.md)
-- [ASP.NET Core performance and caching Q&A](docs/AspNetCore/aspnetcore-05-performance-caching-qa.md)
+- [ASP.NET Core performance and caching Q&A](docs/ASP.NETCore/aspnetcore-05-performance-caching-qa.md)
 - [Caching guide](docs/ASP.NETCore/Caching-Guide.md)
 - [Rate limiting guide](docs/ASP.NETCore/Rate-Limiting-Guide.md)
 
 ### 5. ASP.NET Core and Web API
 
-Start with the [ASP.NET Core senior-level Q&A index](docs/AspNetCore/aspnetcore-qa-index.md).
+Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnetcore-qa-index.md).
 
 | Topic | Study material |
 |---|---|
-| Middleware and request pipeline | [Middleware Q&A](docs/AspNetCore/aspnetcore-01-middleware-pipeline-qa.md), [complete guide](docs/ASP.NETCore/Middleware-Complete-Guide.md) |
-| Dependency Injection and options | [DI Q&A](docs/AspNetCore/aspnetcore-02-dependency-injection-configuration-qa.md), [complete DI guide](docs/ASP.NETCore/DependencyInjection-Complete-Guide.md), [Options pattern](docs/ASP.NETCore/Configuration-Options-Pattern-Guide.md) |
-| Authentication and authorization | [Senior Q&A](docs/AspNetCore/aspnetcore-03-authentication-authorization-qa.md), [authentication guide](docs/ASP.NETCore/Authentication-Authorization-Guide.md), [JWT and refresh tokens](docs/ASP.NETCore/JWT-Authentication-Refresh-Token-Guide.md) |
-| Controllers, Minimal APIs and MVC | [Web API and MVC Q&A](docs/AspNetCore/aspnetcore-04-web-api-mvc-qa.md), [REST API guide](docs/ASP.NETCore/REST-API-Interview-Questions-Guide.md) |
+| Middleware and request pipeline | [Middleware Q&A](docs/ASP.NETCore/aspnetcore-01-middleware-pipeline-qa.md), [complete guide](docs/ASP.NETCore/Middleware-Complete-Guide.md) |
+| Dependency Injection and options | [DI Q&A](docs/ASP.NETCore/aspnetcore-02-dependency-injection-configuration-qa.md), [complete DI guide](docs/ASP.NETCore/DependencyInjection-Complete-Guide.md), [Options pattern](docs/ASP.NETCore/Configuration-Options-Pattern-Guide.md) |
+| Authentication and authorization | [Senior Q&A](docs/ASP.NETCore/aspnetcore-03-authentication-authorization-qa.md), [authentication guide](docs/ASP.NETCore/Authentication-Authorization-Guide.md), [JWT and refresh tokens](docs/ASP.NETCore/JWT-Authentication-Refresh-Token-Guide.md) |
+| Controllers, Minimal APIs and MVC | [Web API and MVC Q&A](docs/ASP.NETCore/aspnetcore-04-web-api-mvc-qa.md), [REST API guide](docs/ASP.NETCore/REST-API-Interview-Questions-Guide.md) |
 | Model binding and validation | [Model Binding and Validation](docs/ASP.NETCore/Model-Binding-Validation-Guide.md) |
 | CORS and HTTP | [CORS](docs/ASP.NETCore/CORS-Guide.md), [HTTP Status Codes](docs/ASP.NETCore/HTTP-Status-Codes-Complete-Guide.md) |
 | Hosting and deployment | [Kestrel](docs/ASP.NETCore/Kestrel-Web-Server-Guide.md), [Deployment and Hosting](docs/ASP.NETCore/Deployment-Hosting-Guide.md), [Environment Management](docs/ASP.NETCore/Environment-Management-Guide.md) |
