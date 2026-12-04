@@ -1,6 +1,6 @@
 # SQL Interview Questions — Index
 
-Revised pass: trimmed a couple of weaker items, added a few higher-value questions that come up often (ON vs WHERE in outer joins, index seek vs scan, NOLOCK, optimistic concurrency in practice), and added **cross-questions** — the follow-up/gotcha questions an interviewer typically asks right after your first answer. Still 6 files.
+Revised pass: trimmed a couple of weaker items, added a few higher-value questions that come up often (ON vs WHERE in outer joins, index seek vs scan, NOLOCK, optimistic concurrency in practice), and added **cross-questions** — the follow-up/gotcha questions an interviewer typically asks right after your first answer. Six core topic files plus one supplementary practice set.
 
 ---
 
@@ -111,3 +111,10 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 12. Horizontal vs Vertical Partitioning of a table.
 13. How would you migrate a schema change on a large production table with zero downtime?
 14. How do you prevent SQL Injection, and why do parameterized queries fix it?
+
+
+## Supplementary practice
+
+## File 7 — [Additional SQL interview practice](sql-07-sql-interview-questions-practice.md)
+
+Focused practical questions not repeated in the core topic guides, including stored-procedure tuning, table-valued parameters, NULL handling, and applied SQL scenarios.
