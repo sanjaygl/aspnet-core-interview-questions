@@ -4,7 +4,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 
 ---
 
-## File 1 — `sql-01-fundamentals-keys-qa.md`
+## File 1 — [SQL fundamentals and keys](sql-01-fundamentals-keys-qa.md)
 **SQL Fundamentals + Keys & Constraints**
 1. `DELETE` vs `TRUNCATE` vs `DROP`.
    - *Cross-question:* Can you `ROLLBACK` a `TRUNCATE` inside a transaction?
@@ -19,7 +19,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 8. `ON DELETE CASCADE` / `RESTRICT` / `SET NULL`.
 9. `COALESCE` vs `ISNULL` — what's actually different? *(new)*
 
-## File 2 — `sql-02-joins-database-design-qa.md`
+## File 2 — [Joins and database design](sql-02-joins-database-design-qa.md)
 **Joins + Normalization & Database Design**
 1. Types of JOINs (INNER, LEFT, RIGHT, FULL, CROSS, SELF) and INNER vs OUTER.
 2. SELF JOIN — when would you use one? *(coding example)*
@@ -33,7 +33,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
    - *Cross-question:* What update anomalies does denormalization risk introducing?
 9. Surrogate Key vs Natural Key.
 
-## File 3 — `sql-03-aggregates-subqueries-window-functions-qa.md`
+## File 3 — [Aggregates, subqueries, and window functions](sql-03-aggregates-subqueries-window-functions-qa.md)
 **Aggregate Functions & Grouping + Subqueries & CTEs + Window Functions**
 1. `COUNT(*)` vs `COUNT(1)` vs `COUNT(column)`.
    - *Cross-question:* Does `COUNT(column)` count `NULL` values?
@@ -52,7 +52,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 12. `PARTITION BY` inside a window function.
 13. `LAG()` and `LEAD()`. *(coding example)*
 
-## File 4 — `sql-04-coding-practice-qa.md`
+## File 4 — [SQL coding practice](sql-04-coding-practice-qa.md)
 **SQL Coding / Query-Writing Questions — classic problems + extra challenge set**
 1. Find the 2nd (or Nth) highest salary without using `TOP`/`LIMIT`.
 2. Second highest salary *per department*.
@@ -73,7 +73,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 17. Median salary in a table (no built-in `MEDIAN` function in SQL Server).
 18. `EXISTS` vs `IN` — and the performance difference.
 
-## File 5 — `sql-05-indexes-optimization-transactions-qa.md`
+## File 5 — [Indexes, optimization, and transactions](sql-05-indexes-optimization-transactions-qa.md)
 **Indexes & Query Optimization + Transactions & Concurrency**
 1. Clustered Index vs Non-Clustered Index.
    - *Cross-question:* How many clustered vs non-clustered indexes can one table have?
@@ -93,7 +93,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
     - *Cross-question:* How would you actually implement optimistic concurrency in application code (e.g., a `rowversion`/`timestamp` column)?
 13. Deadlock, and how SQL Server resolves one automatically. *(cross-reference: [[database-deadlock-qa]])*
 
-## File 6 — `sql-06-db-objects-scenarios-qa.md`
+## File 6 — [Database objects and scenarios](sql-06-db-objects-scenarios-qa.md)
 **Views, Stored Procedures, Functions & Triggers + Advanced/Scenario-Based**
 1. View — pros/cons vs querying tables directly.
    - *Cross-question:* Can you update data through a View, and what restrictions apply?
