@@ -63,10 +63,9 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
    - *Cross-question:* What happens to any state stored on the DbContext itself (not just tracked entities) when it's returned to the pool?
 7. How does EF Core's connection resiliency / retry-on-failure work, and why can naive retry logic break transactions?
 8. How do you implement pagination in EF Core with `Skip`/`Take`, and what's the pitfall with large offsets on big tables?
-   - *Cross-question:* How do you get the total record count alongside a paged page of results without running the underlying query twice?
-9. What's the best practice for combining a paged data query and a total-count query efficiently in the same endpoint?
-10. What are the key techniques for optimizing EF Core queries against tables with millions of rows (projection, `AsNoTracking`, indexing, split queries, keyset pagination)?
-    - *Cross-question:* When would you choose keyset/seek pagination over offset-based `Skip`/`Take` in EF Core, and what does that query actually look like?
+   - *Cross-question:* How should an endpoint return an exact total count efficiently, and when is a `hasMore` flag preferable?
+9. What are the key techniques for optimizing EF Core queries against tables with millions of rows (projection, `AsNoTracking`, indexing, and avoiding unnecessary data loading)?
+10. When would you choose keyset/seek pagination over offset-based `Skip`/`Take` in EF Core, and what does that query actually look like?
 
 ## File 6 — `linq-06-coding-practice-joins-groupby-qa.md`
 **LINQ Coding Practice — Writing Joins, GroupBy & Aggregation Queries**
