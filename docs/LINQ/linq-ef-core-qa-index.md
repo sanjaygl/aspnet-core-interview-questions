@@ -1,6 +1,6 @@
 # LINQ + Entity Framework Core — Senior-Level Interview Questions — Index
 
-Focused on what actually gets asked at senior level — less "what is LINQ", more "what breaks in production and why." Cross-references [[ienumerable-iqueryable-qa]], [[equality-operator-vs-equals-qa]], and [[deadlock-qa]] / [[database-deadlock-qa]] where relevant instead of repeating that content. Grouped into 7 files.
+Focused on what actually gets asked at senior level — less "what is LINQ", more "what breaks in production and why." Cross-references [IEnumerable vs IQueryable](../CSharp/i-enumerable-vs-i-queryable-interview.md), [Equality operators vs Equals](../CSharp/operator-vs-equals-interview.md), and [Application deadlocks](../CSharp/deadlocks-interview.md) / [Database deadlocks](../SQL/database-deadlocks-interview.md) where relevant instead of repeating that content. Grouped into 7 files.
 
 ---
 
@@ -34,7 +34,7 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
 8. `ToLookup()` vs `GroupBy()` — what's actually different? *(new)*
 9. `OfType<T>()` vs `Cast<T>()` — filtering vs casting a mixed/polymorphic collection. *(new)*
 10. `Union`/`Intersect`/`Except`/`Distinct` — how do they determine whether two elements are "equal"?
-    - *Cross-question:* What happens if you call `.Distinct()` on a list of a custom class that hasn't overridden `Equals`/`GetHashCode`? *(cross-reference: [[equality-operator-vs-equals-qa]])*
+    - *Cross-question:* What happens if you call `.Distinct()` on a list of a custom class that hasn't overridden `Equals`/`GetHashCode`? *(cross-reference: [Equality operators vs Equals](../CSharp/operator-vs-equals-interview.md))*
 
 ## File 3 — `linq-03-ef-core-core-concepts-qa.md`
 **EF Core Core Concepts (senior-level depth)**
@@ -98,7 +98,7 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
 5. How do transactions work across multiple `SaveChanges()` calls, and how would you wrap several EF Core operations in one atomic unit?
    - *Cross-question:* What happens if you mix EF Core's own transaction with a manually-started `ADO.NET` transaction?
 6. How would you unit/integration test code that uses EF Core — what are the trade-offs of the InMemory provider vs SQLite vs a real test database?
-7. How would you handle a schema migration that needs to run against a live production database with zero downtime? *(cross-reference: [[sql-06-db-objects-scenarios-qa]])*
+7. How would you handle a schema migration that needs to run against a live production database with zero downtime? *(cross-reference: [SQL database objects and scenarios](../SQL/sql-06-db-objects-scenarios-qa.md))*
 
 ## File 7 — `linq-07-inheritance-mapping-config-qa.md`
 **EF Core Inheritance Mapping & Configuration (new)**
