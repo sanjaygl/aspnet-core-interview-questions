@@ -73,12 +73,17 @@ builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("Smtp"
 public class EmailSender(IOptions<SmtpSettings> options) { /* options.Value.Host */ }
 
 // IOptionsMonitor<T> - live-reloading, can react to changes
-public class EmailSender2(IOptionsMonitor<SmtpSettings> monitor)
+public sealed class EmailSender2 : IDisposable
 {
+    private readonly IDisposable _subscription;
+
     public EmailSender2(IOptionsMonitor<SmtpSettings> monitor)
     {
-        monitor.OnChange(newSettings => Console.WriteLine("Smtp settings changed!"));
+        _subscription = monitor.OnChange(
+            newSettings => Console.WriteLine("Smtp settings changed!"));
     }
+
+    public void Dispose() => _subscription.Dispose();
 }
 ```
 
