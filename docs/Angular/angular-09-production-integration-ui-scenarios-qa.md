@@ -107,7 +107,9 @@ Update the UI immediately, retain the previous value, and reconcile with the ser
 
 ~~~typescript
 async updateStatus(order: Order, status: OrderStatus): Promise<void> {
-  const previous = this.orders();
+  const previous = this.orders().find(item => item.id === order.id);
+  if (!previous) return;
+
   this.orders.update(items =>
     items.map(item => item.id === order.id ? { ...item, status } : item)
   );
@@ -119,8 +121,11 @@ async updateStatus(order: Order, status: OrderStatus): Promise<void> {
     this.orders.update(items =>
       items.map(item => item.id === saved.id ? saved : item)
     );
-  } catch (error) {
-    this.orders.set(previous);
+  } catch {
+    // Restore only this order; do not overwrite unrelated concurrent updates.
+    this.orders.update(items =>
+      items.map(item => item.id === previous.id ? previous : item)
+    );
     this.errorMessage.set('The status could not be updated. Please try again.');
   }
 }
