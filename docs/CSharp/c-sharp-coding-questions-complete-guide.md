@@ -3564,6 +3564,92 @@ public class UserPreferences { }
 9. **IDisposable Pattern** - Resource management and memory leaks
 10. **Batch Processing Large Data** - Performance optimization
 
+
+## 11. Implementing Core Data Structures
+
+### 11.1 Implement a basic generic Dictionary without using the built-in Dictionary
+
+**Problem:** Implement key/value storage with insertion and lookup without using `Dictionary<TKey, TValue>`.
+
+**What the interviewer is checking:** Hashing, collision handling, equality, generic constraints, and average-case complexity.
+
+**Example solution (separate chaining):**
+
+```csharp
+public sealed class CustomDictionary<TKey, TValue> where TKey : notnull
+{
+    private sealed class Node
+    {
+        public TKey Key { get; }
+        public TValue Value { get; set; }
+        public Node? Next { get; set; }
+
+        public Node(TKey key, TValue value, Node? next)
+        {
+            Key = key;
+            Value = value;
+            Next = next;
+        }
+    }
+
+    private readonly Node?[] _buckets;
+    private readonly IEqualityComparer<TKey> _comparer;
+
+    public CustomDictionary(int capacity =  sixteen, IEqualityComparer<TKey>? comparer = null)
+    {
+        if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity));
+        _buckets = new Node[capacity];
+        _comparer = comparer ?? EqualityComparer<TKey>.Default;
+    }
+
+    private int GetBucketIndex(TKey key)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+        return (_comparer.GetHashCode(key) & 0x7fffffff) % _buckets.Length;
+    }
+
+    public void AddOrUpdate(TKey key, TValue value)
+    {
+        var index = GetBucketIndex(key);
+        for (var node = _buckets[index]; node is not null; node = node.Next)
+        {
+            if (_comparer.Equals(node.Key, key))
+            {
+                node.Value = value;
+                return;
+            }
+        }
+
+        _buckets[index] = new Node(key, value, _buckets[index]);
+    }
+
+    public bool TryGetValue(TKey key, out TValue value)
+    {
+        var index = GetBucketIndex(key);
+        for (var node = _buckets[index]; node is not null; node = node.Next)
+        {
+            if (_comparer.Equals(node.Key, key))
+            {
+                value = node.Value;
+                return true;
+            }
+        }
+
+        value = default!;
+        return false;
+    }
+}
+
+var employees = new CustomDictionary<int, string>();
+employees.AddOrUpdate(101, "Asha");
+if (employees.TryGetValue(101, out var name))
+    Console.WriteLine(name);
+```
+
+**Explanation:** The hash code selects a bucket. A linked list in each bucket handles collisions when different keys map to the same index. Equality is checked with an `IEqualityComparer<TKey>`, not reference equality.
+
+**Complexity:** Lookup and insertion are average (O(1)) with a well-distributed hash function, but can degrade to (O(n)) when many keys collide. This teaching implementation uses a fixed bucket count; a production-quality collection also needs resizing, removal, enumeration, and careful capacity/load-factor management.
+
 ---
 
 ## Interview Tips
