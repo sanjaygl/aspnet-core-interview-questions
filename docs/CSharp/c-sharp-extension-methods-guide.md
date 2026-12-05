@@ -1592,7 +1592,7 @@ array.Print();
 
 **Q10: What is the relationship between extension methods and LINQ?**
 
-**A:** LINQ is built entirely on extension methods. All LINQ operators (Where, Select, OrderBy, etc.) are extension methods defined on IEnumerable<T> and IQueryable<T>. This allows LINQ to add query capabilities to existing collection types without modifying them.
+**A:** Most standard LINQ query operators (such as Where, Select, and OrderBy) are provided as extension methods on IEnumerable<T> and IQueryable<T>. C# query syntax is translated by the compiler into method calls. This lets LINQ add composable query operations to existing types without modifying them.
 
 ### Advanced Questions
 
@@ -1653,18 +1653,31 @@ obj.Method(); // Outputs "Derived", not "Extension"
 
 **Q15: Can you create extension methods with ref or out parameters?**
 
-**A:** Yes, but the `this` parameter cannot be ref or out. Additional parameters can be ref or out:
+**A:** Additional parameters can use `ref` or `out` according to the normal parameter rules. A receiver parameter in the traditional extension-method syntax can also use `this ref` for a value type when the extension must mutate the caller's variable. A `this out` receiver is not supported.
 
 ```csharp
-// ? WRONG - this parameter cannot be ref/out
-public static void Invalid(ref this string str) { }
-
-// ? CORRECT - additional parameters can be ref/out
-public static bool TryParseInt(this string str, out int result)
+public static class IntExtensions
 {
-    return int.TryParse(str, out result);
+    // A ref receiver can update the original value.
+    public static void Increment(this ref int value)
+    {
+        value++;
+    }
+
+    // Additional parameters can use out.
+    public static bool TryParseInt(this string value, out int result)
+    {
+        return int.TryParse(value, out result);
+    }
 }
+
+int count = 10;
+count.Increment(); // count is now 11
+
+bool parsed = "42".TryParseInt(out var number);
 ```
+
+A `ref` extension receiver must be a variable that can be passed by reference; it cannot be an arbitrary temporary value or property. This syntax is useful for mutable value types, not reference-type receivers.
 
 **Q16: What is the difference between extending IEnumerable<T> and IQueryable<T>?**
 
