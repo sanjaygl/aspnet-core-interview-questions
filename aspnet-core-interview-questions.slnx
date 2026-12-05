@@ -2,7 +2,7 @@
   <Folder Name="/docs/">
     <File Path="docs/angular-interview-questions-guide.md" />
     <File Path="docs/copilot-interview-questions-guide.md" />
-    <File Path="docs/c-sharp-100-senior-interview-questions.md" />
+    <File Path="docs/c-sharp-50-senior-interview-questions.md" />
     <File Path="docs/CSharp/c-sharp-boxing-unboxing-stack-heap-guide.md" />
     <File Path="docs/CSharp/c-sharp-collections-complete-guide.md" />
     <File Path="docs/CSharp/c-sharp-extension-methods-guide.md" />
