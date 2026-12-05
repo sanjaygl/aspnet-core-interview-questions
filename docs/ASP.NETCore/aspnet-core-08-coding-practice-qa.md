@@ -312,3 +312,66 @@ public sealed class OrdersController : ControllerBase
 ```
 
 Register the service in the composition root (for example, `builder.Services.AddScoped<IOrderService, OrderService>();`). Keep business rules in the application/service layer, validate request DTOs, and pass the request cancellation token to asynchronous dependencies. The example assumes the service and DTO types are defined elsewhere.
+
+---
+
+### Q10. How can you implement a simple custom rate-limiting middleware?
+
+**Answer:**
+
+A custom middleware can count requests per client and return HTTP 429 when the limit is exceeded. The following fixed-window example allows five requests per client in each one-minute window.
+
+**Example (teaching implementation):**
+
+```csharp
+using System.Collections.Concurrent;
+
+public sealed class FixedWindowRateLimitMiddleware(RequestDelegate next)
+{
+    private sealed class ClientWindow
+    {
+        public object SyncRoot { get; } = new();
+        public DateTimeOffset StartedAt { get; set; } = DateTimeOffset.UtcNow;
+        public int Count { get; set; }
+    }
+
+    private static readonly ConcurrentDictionary<string, ClientWindow> Clients = new();
+
+    public async Task InvokeAsync(HttpContext context)
+    {
+        var key = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var window = Clients.GetOrAdd(key, _ => new ClientWindow());
+        var allowed = false;
+
+        lock (window.SyncRoot)
+        {
+            var now = DateTimeOffset.UtcNow;
+            if (now - window.StartedAt >= TimeSpan.FromMinutes(1))
+            {
+                window.StartedAt = now;
+                window.Count = 0;
+            }
+
+            if (window.Count < 5)
+            {
+                window.Count++;
+                allowed = true;
+            }
+        }
+
+        if (!allowed)
+        {
+            context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            await context.Response.WriteAsync("Rate limit exceeded.");
+            return;
+        }
+
+        await next(context);
+    }
+}
+
+// Register before endpoints:
+// app.UseMiddleware<FixedWindowRateLimitMiddleware>();
+```
+
+**Important limitations:** This example is process-local, keeps client entries in memory, and uses the remote IP as its key. It is not suitable as-is for a multi-instance production system; forwarded headers, trusted client identity, entry cleanup, distributed coordination, and concurrency behavior all need deliberate handling. Prefer ASP.NET Core's built-in rate-limiting middleware for normal production use; use a custom implementation only when a specific requirement cannot be met by the built-in policies or an API gateway.
