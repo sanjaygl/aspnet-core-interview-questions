@@ -36,7 +36,7 @@ builder.Services.AddHostedService<QueueProcessorService>();
 ```
 
 **Cross-question: Since a `BackgroundService` runs for the lifetime of the app, how does it safely access a Scoped service like a `DbContext`?**
-"It can't hold a `DbContext` injected directly into its own constructor (that would be the exact captive-dependency bug from [[aspnetcore-02-dependency-injection-configuration-qa]]). Instead, it injects `IServiceScopeFactory`, and creates a fresh `IServiceScope` inside each iteration of its work loop, resolving the `DbContext` (and anything else Scoped) from that new scope — then disposes the scope at the end of that unit of work, exactly as shown in the code above."
+"It can't hold a `DbContext` injected directly into its own constructor (that would be the exact captive-dependency bug from [DI and configuration Q&A](aspnet-core-02-dependency-injection-configuration-qa.md)). Instead, it injects `IServiceScopeFactory`, and creates a fresh `IServiceScope` inside each iteration of its work loop, resolving the `DbContext` (and anything else Scoped) from that new scope — then disposes the scope at the end of that unit of work, exactly as shown in the code above."
 
 ---
 
@@ -64,7 +64,7 @@ public class GracefulWorker : BackgroundService
 ### Q4. What are Health Checks, and what's the difference between liveness and readiness?
 
 **Answer:**
-"Health checks (`AddHealthChecks()`) expose an endpoint reporting whether the app and its critical dependencies (database, downstream services) are actually functioning. Liveness answers 'is this process alive, or has it hung/deadlocked and needs to be restarted' — a failing liveness probe in Kubernetes causes a pod restart. Readiness answers 'is this instance currently ready to receive traffic' — a failing readiness probe removes the pod from load-balancer rotation *without* restarting it, useful for a pod that's alive but still warming up (e.g., hasn't finished loading a cache) or temporarily can't reach a dependency. The full mechanics and Kubernetes-side behavior are covered in [[microservices-06-resilience-fault-tolerance-qa]]; the ASP.NET Core-specific piece is tagging checks and mapping separate endpoints for each."
+"Health checks (`AddHealthChecks()`) expose an endpoint reporting whether the app and its critical dependencies (database, downstream services) are actually functioning. Liveness answers 'is this process alive, or has it hung/deadlocked and needs to be restarted' — a failing liveness probe in Kubernetes causes a pod restart. Readiness answers 'is this instance currently ready to receive traffic' — a failing readiness probe removes the pod from load-balancer rotation *without* restarting it, useful for a pod that's alive but still warming up (e.g., hasn't finished loading a cache) or temporarily can't reach a dependency. The full mechanics and Kubernetes-side behavior are covered in [microservices resilience guide](../Microservices/microservices-06-resilience-fault-tolerance-qa.md); the ASP.NET Core-specific piece is tagging checks and mapping separate endpoints for each."
 
 ```csharp
 builder.Services.AddHealthChecks()
