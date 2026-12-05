@@ -425,20 +425,20 @@
 
 ---
 
-## Question 22: Explain Dependency Injection in ASP. NET Core. Scopes and lifetimes?
+## Question 22: Explain Dependency Injection in ASP.NET Core. What problem does it solve?
 
 **Answer:**
-* **Transient**: New instance per request—use for lightweight, stateless services; overhead minimal but creates GC pressure
-* **Scoped**: One instance per HTTP request—ideal for DbContext, unit of work, or services needing request-scoped state
-* **Singleton**: Single instance for application lifetime—use for stateless services, caches, or configuration; must be thread-safe
-* Scoped services captured in singletons cause memory leaks and stale data—the singleton outlives requests, holding disposed scoped dependencies
-* Constructor injection is preferred over property/method injection—dependencies are explicit, required, and immutable after construction
-* ASP. NET Core's container validates dependency graphs at startup with `ValidateScopes` in development, catching lifetime mismatches early
+* Dependency Injection (DI) is a form of Inversion of Control: a class receives the collaborators it needs instead of constructing them internally.
+* Constructor injection makes required dependencies explicit, keeps objects valid after construction, and makes unit tests straightforward because collaborators can be replaced with test doubles.
+* Depend on interfaces or other stable abstractions when they represent a meaningful boundary; avoid creating interfaces mechanically for every class.
+* The composition root is the application startup area where implementations are registered and the object graph is assembled. Application classes should not need to know how their dependencies are created.
+* Prefer constructor injection for required dependencies. Property injection and service-locator calls hide dependencies and make object behavior harder to understand and test.
+* DI supports separation of concerns, but it does not automatically create good architecture: avoid oversized services, circular dependencies, and abstractions that add no value.
 
 **Interview Notes:**
-* Interviewers probe captive dependency problems: injecting scoped DbContext into singleton service causes disposed object exceptions
-* Discuss `IServiceScopeFactory` for manually creating scopes in background services or singleton-hosted operations
-* Expect questions about when to use third-party containers (Autofac)—ASP. NET Core's built-in container suffices for 95% of scenarios
+* Be ready to explain the difference between Dependency Injection (the technique) and Inversion of Control (the broader principle).
+* Discuss how constructor injection enables isolated unit tests without bootstrapping the full ASP.NET Core host.
+* Service lifetime selection and captive-dependency risks are covered separately in Question 32; keep the distinction clear rather than repeating the lifetime definitions here.
 
 ---
 
