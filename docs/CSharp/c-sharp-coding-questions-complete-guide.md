@@ -730,7 +730,8 @@ public class ParallelApiCaller
         
         // Step 2: Wait for ALL tasks to complete
         // Task.WhenAll runs them in parallel and returns when all finish
-        // If any task fails, it throws AggregateException
+        // Await rethrows an exception from a failed task; the Task's Exception property
+        // contains the AggregateException with all captured failures.
         string[] results = await Task.WhenAll(tasks);
         
         return results.ToList();
@@ -895,7 +896,8 @@ public class ParallelismLimiter
                 
                 // Simulate API call
                 var response = await httpClient.GetStringAsync(
-                    $"https://api.example.com/users/{userId}");
+                    $"https://api.example.com/users/{userId}",
+                    cancellationToken);
                 
                 return new ApiResponse { UserId = userId, Data = response };
             }
@@ -1902,9 +1904,10 @@ public class SpanCsvParser
 {
     /// <summary>
     /// Parses CSV line using Span<char> - zero allocation
-    /// Span<T>: Stack-allocated, zero-copy slice of memory
-    /// Time Complexity: O(n) where n = line length
-    /// Space Complexity: O(1) - no heap allocations
+    /// Span<T>: A zero-copy view over existing memory (not necessarily stack-allocated).
+    /// Time Complexity: O(n) where n = line length.
+    /// The returned List<string> and field strings still allocate; Span avoids
+    /// intermediate substring allocations during scanning.
     /// </summary>
     public List<string> ParseCsvLineWithSpan(string csvLine)
     {
@@ -1948,7 +1951,9 @@ public class SpanCsvParser
     }
 
     /// <summary>
-    /// Parse CSV with quoted fields support
+    /// Basic illustration of quoted-field parsing only. It does not implement
+    /// RFC 4180 escaping (for example, doubled quotes) or multiline fields.
+    /// Use a CSV library such as CsvHelper for production CSV input.
     /// </summary>
     public List<string> ParseCsvWithQuotes(string csvLine)
     {
@@ -1999,9 +2004,9 @@ public class SpanCsvParser
         // ✅ Faster: Span approach - minimal allocations
         var method2 = ParseCsvLineWithSpan(csvLine);  // Only list + final strings
         
-        // Benchmark results (1 million iterations):
-        // String.Split: ~500ms, ~200 MB allocated
-        // Span approach: ~350ms, ~50 MB allocated
+        // Measure both implementations with BenchmarkDotNet on the target
+        // runtime and representative data; timings and allocations vary.
+        // This Span method still allocates a List<string> and one string per field.
     }
 
     /// <summary>
@@ -3065,15 +3070,22 @@ public class BatchProcessor
         if (batchSize < 1)
             throw new ArgumentOutOfRangeException(nameof(batchSize));
 
-        int totalBatches = (records.Count + batchSize - 1) / batchSize;
-        for (int offset = 0, batchNumber = 1; offset < records.Count; offset += batchSize, batchNumber++)
+        int totalBatches = records.Count == 0
+            ? 0
+            : 1 + (records.Count - 1) / batchSize;
+
+        int offset = 0;
+        int batchNumber = 1;
+        while (offset < records.Count)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var batch = records.Skip(offset).Take(batchSize).ToList();
+            int count = Math.Min(batchSize, records.Count - offset);
+            var batch = records.GetRange(offset, count);
             await processFunc(batch);
 
-            Console.WriteLine($"Processed batch {batchNumber}/{totalBatches}");
+            Console.WriteLine($"Processed batch {batchNumber++}/{totalBatches}");
+            offset += count;
         }
     }
 
