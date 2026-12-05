@@ -103,11 +103,36 @@ The columns in `PARTITION BY` define what counts as a duplicate. Change them to 
 "Use `ROW_NUMBER()` partitioned by the columns that define a duplicate, then delete every row where the row number is greater than 1 — keeping exactly one (the first) per group."
 
 ```sql
+-- Preview the rows that would be deleted before running the DELETE.
 WITH Duplicates AS (
-    SELECT *, ROW_NUMBER() OVER (PARTITION BY Email ORDER BY CustomerId) AS RowNum
-    FROM Customers
+    SELECT *,
+        ROW_NUMBER() OVER (
+            PARTITION BY Email
+            ORDER BY CustomerId
+        ) AS RowNum
+    FROM dbo.Customers
 )
-DELETE FROM Duplicates WHERE RowNum > 1;
+SELECT *
+FROM Duplicates
+WHERE RowNum > 1;
+
+-- After verifying the preview, run the delete in a transaction and validate
+-- the affected row count before committing.
+BEGIN TRANSACTION;
+
+WITH Duplicates AS (
+    SELECT *,
+        ROW_NUMBER() OVER (
+            PARTITION BY Email
+            ORDER BY CustomerId
+        ) AS RowNum
+    FROM dbo.Customers
+)
+DELETE FROM Duplicates
+WHERE RowNum > 1;
+
+-- COMMIT TRANSACTION; -- Commit only after validating the deleted rows.
+-- ROLLBACK TRANSACTION; -- Use instead if the result is not as expected.
 ```
 
 **Where this comes up:** this exact pattern — CTE + `ROW_NUMBER()` + `DELETE`/`SELECT` on the CTE — is one of the most reused idioms in practical SQL work, not just interviews.
