@@ -3064,6 +3064,8 @@ Design includes: unique short code generation (base62 encoding), URL storage wit
 **Real-time Example:**
 
 ```csharp
+using System.Security.Cryptography;
+
 public class UrlShortenerService {
     private readonly AppDbContext _context;
     private readonly IDistributedCache _cache;
