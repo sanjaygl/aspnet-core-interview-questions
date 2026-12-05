@@ -97,3 +97,20 @@ app.MapGet("/orders", GetOrders).RequireRateLimiting("fixed");
 
 **Answer:**
 "Capture a memory dump from the live process (`dotnet-dump collect`, or a cloud provider's built-in diagnostics) and analyze it with `dotnet-dump analyze`/`dotnet-gcdump`/WinDbg or a tool like PerfView — look for unexpectedly large object counts of a specific type, and trace their retention paths (what's still holding a reference preventing garbage collection). Common real causes in ASP.NET Core specifically: a captive-dependency-style bug where a Scoped service (holding growing state, like a `DbContext`'s change tracker) got captured by a Singleton and never gets recreated (see [[aspnetcore-02-dependency-injection-configuration-qa]]); event handlers subscribed but never unsubscribed, keeping otherwise-dead objects alive; or a static/singleton-scoped collection that keeps growing (a cache with no eviction policy)."
+
+---
+
+### Q8. How would you design a highly scalable ASP.NET Core application?
+
+**Answer:**
+
+Start with a stateless web/API tier so instances can scale horizontally behind a load balancer. Then address the main capacity constraints deliberately:
+
+1. **Request processing:** Use asynchronous I/O end to end, avoid blocking calls, and keep CPU-heavy work off request threads.
+2. **Data access:** Use efficient queries, indexes, pagination, connection pooling, and sensible transaction boundaries. Measure database bottlenecks before adding infrastructure.
+3. **Caching:** Use in-memory caching for instance-local data and a distributed cache when values must be shared across instances. Define expiration and invalidation behavior.
+4. **Background work:** Move long-running or retryable tasks to a durable queue and hosted worker rather than holding an HTTP request open.
+5. **Resilience and protection:** Set timeouts, bounded retries, circuit breakers where appropriate, and rate limits to protect dependencies.
+6. **Operations:** Add health checks, structured logs, metrics, distributed tracing, and deployment/rollback practices.
+
+**Trade-off:** Horizontal scaling does not fix a shared bottleneck such as a saturated database or an unbounded downstream dependency. Load-test realistic workloads and scale the constrained component based on measurements. Follow the focused guides for [caching](caching-guide.md), [rate limiting](rate-limiting-guide.md), and [hosting/background processing](aspnet-core-06-hosting-background-realtime-qa.md).
