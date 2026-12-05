@@ -1,23 +1,18 @@
-# ASP.NET Core Interview Questions — Legacy Collection
+# ASP.NET Core Interview Questions — Legacy Entry Point
 
-> **Consolidation note:** The canonical index filename is `aspnet-core-qa-index.md`; use that spelling when linking to this collection.
->
-> **Consolidation note:** This legacy question collection overlaps with the maintained [senior-level ASP.NET Core Q&A series](./aspnet-core-qa-index.md) and focused guides in this folder. Use the index as the starting point for current study. This file is retained as an archive so that its distinct scenario questions and explanations remain available while the canonical articles are reviewed and merged.
+> **Consolidation note:** The former catch-all ASP.NET Core Q&A document has been retired to remove repeated explanations and give each topic one canonical home. This page is an entry point only; it does not contain or archive the retired question collection.
+
+Start with the [senior-level ASP.NET Core interview index](./aspnet-core-qa-index.md). It links to the eight focused Q&A files and defines the ownership boundary between framework-specific questions and the separate REST API and deep-dive guides.
 
 ## Canonical study paths
 
-- [Senior-level ASP.NET Core interview index](./aspnet-core-qa-index.md)
-- [Middleware and request pipeline](middleware-complete-guide.md)
-- [Dependency Injection](dependency-injection-complete-guide.md)
-- [Authentication and authorization](authentication-authorization-guide.md)
-- [Caching](caching-guide.md)
-- [REST API interview questions](rest-api-interview-questions-guide.md)
-- [EF Core interview questions](ef-core-interview-questions-guide.md)
-- [Logging](logging-complete-guide.md)
-- [Rate limiting](rate-limiting-guide.md)
-- [Request lifecycle](request-lifecycle-guide.md)
-- [Hosting and deployment](deployment-hosting-guide.md)
+- [Middleware and request pipeline](aspnet-core-01-middleware-pipeline-qa.md)
+- [Dependency Injection and configuration](aspnet-core-02-dependency-injection-configuration-qa.md)
+- [Authentication and authorization](aspnet-core-03-authentication-authorization-qa.md)
+- [Web API and MVC](aspnet-core-04-web-api-mvc-qa.md)
+- [Performance and caching](aspnet-core-05-performance-caching-qa.md)
+- [Hosting, background processing, and real-time](aspnet-core-06-hosting-background-realtime-qa.md)
+- [Testing, observability, and scenarios](aspnet-core-07-testing-observability-scenarios-qa.md)
+- [Coding practice](aspnet-core-08-coding-practice-qa.md)
 
-## Archive contents
-
-This file includes broader questions on hosted services, resilience, scalable application design, middleware, DI, event-driven communication, synchronization, exception handling, microservices workflows, and production scenarios. It remains available as a source collection; overlapping questions should be answered from the canonical articles above rather than duplicated in new material.
+The original collection's distinct topics were reviewed and moved into the appropriate focused guides or their owning C#, SQL, and Microservices collections. Repeated questions should link to the canonical explanation rather than recreate it here.
