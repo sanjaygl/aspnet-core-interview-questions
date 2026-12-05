@@ -244,50 +244,53 @@ public class TopKFrequent
     /// </summary>
     public int[] TopKFrequentElements(int[] nums, int k)
     {
-        // Step 1: Count frequency of each element - O(n)
+        ArgumentNullException.ThrowIfNull(nums);
+
         var frequency = new Dictionary<int, int>();
         foreach (int num in nums)
-        {
-            if (frequency.ContainsKey(num))
-                frequency[num]++;
-            else
-                frequency[num] = 1;
-        }
+            frequency[num] = frequency.GetValueOrDefault(num, 0) + 1;
 
-        // Step 2: Sort by frequency descending - O(n log n)
-        // For optimal O(n log k), use PriorityQueue or Bucket Sort
+        if (k < 0 || k > frequency.Count)
+            throw new ArgumentOutOfRangeException(nameof(k),
+                "k must be between 0 and the number of distinct elements.");
+
+        // Sorting is O(u log u), where u is the number of distinct values.
         return frequency
-            .OrderByDescending(kvp => kvp.Value)  // Sort by count
-            .Take(k)                               // Take top K
-            .Select(kvp => kvp.Key)                // Get the number
+            .OrderByDescending(kvp => kvp.Value)
+            .Take(k)
+            .Select(kvp => kvp.Key)
             .ToArray();
     }
 
     // Optimized version using PriorityQueue (.NET 6+)
     public int[] TopKFrequentOptimized(int[] nums, int k)
     {
+        ArgumentNullException.ThrowIfNull(nums);
+
         var frequency = new Dictionary<int, int>();
         foreach (int num in nums)
-        {
             frequency[num] = frequency.GetValueOrDefault(num, 0) + 1;
-        }
 
-        // Min-heap of size k - maintains k largest frequencies
+        if (k < 0 || k > frequency.Count)
+            throw new ArgumentOutOfRangeException(nameof(k),
+                "k must be between 0 and the number of distinct elements.");
+
+        if (k == 0)
+            return Array.Empty<int>();
+
+        // Keep only the k highest frequencies. Ties may be returned in any order.
         var minHeap = new PriorityQueue<int, int>();
-        
-        foreach (var kvp in frequency)
+        foreach (var pair in frequency)
         {
-            minHeap.Enqueue(kvp.Key, kvp.Value);
+            minHeap.Enqueue(pair.Key, pair.Value);
             if (minHeap.Count > k)
-                minHeap.Dequeue();  // Remove smallest
+                minHeap.Dequeue();
         }
 
-        // Extract all elements from heap
         var result = new int[k];
         for (int i = k - 1; i >= 0; i--)
-        {
             result[i] = minHeap.Dequeue();
-        }
+
         return result;
     }
 }
@@ -533,30 +536,33 @@ public class Paginator
     /// </summary>
     public List<T> GetPage<T>(List<T> data, int page, int pageSize)
     {
-        // Input validation
-        if (page < 1) throw new ArgumentException("Page must be >= 1");
-        if (pageSize < 1) throw new ArgumentException("PageSize must be >= 1");
-        
-        // Calculate how many items to skip
-        // Page 1 = skip 0, Page 2 = skip pageSize, etc.
-        int skip = (page - 1) * pageSize;
-        
-        // Skip items from previous pages, take pageSize items
-        return data
-            .Skip(skip)        // Skip previous pages - O(skip)
-            .Take(pageSize)    // Take current page items - O(pageSize)
-            .ToList();
+        ArgumentNullException.ThrowIfNull(data);
+        ValidatePage(page, pageSize);
+
+        // Use long to prevent overflow when page * pageSize is large.
+        long skip = ((long)page - 1) * pageSize;
+        if (skip >= data.Count)
+            return new List<T>();
+
+        return data.Skip((int)skip).Take(pageSize).ToList();
     }
 
     // Enhanced version with metadata
     public PagedResult<T> GetPageWithMetadata<T>(List<T> data, int page, int pageSize)
     {
+        ArgumentNullException.ThrowIfNull(data);
+        ValidatePage(page, pageSize);
+
         int totalItems = data.Count;
         int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
-        
+        long skip = ((long)page - 1) * pageSize;
+        var items = skip >= totalItems
+            ? new List<T>()
+            : data.Skip((int)skip).Take(pageSize).ToList();
+
         return new PagedResult<T>
         {
-            Items = data.Skip((page - 1) * pageSize).Take(pageSize).ToList(),
+            Items = items,
             CurrentPage = page,
             PageSize = pageSize,
             TotalPages = totalPages,
@@ -564,6 +570,14 @@ public class Paginator
             HasPrevious = page > 1,
             HasNext = page < totalPages
         };
+    }
+
+    private static void ValidatePage(int page, int pageSize)
+    {
+        if (page < 1)
+            throw new ArgumentOutOfRangeException(nameof(page), "Page must be >= 1.");
+        if (pageSize < 1)
+            throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be >= 1.");
     }
 
     // Example usage
@@ -815,43 +829,32 @@ public class ParallelismLimiter
     public async Task<List<T>> ProcessWithLimitedConcurrency<T>(
         List<string> items,
         Func<string, Task<T>> processFunc,
-        int maxConcurrent = 5)
+        int maxConcurrent = 5,
+        CancellationToken cancellationToken = default)
     {
-        // SemaphoreSlim controls how many tasks can run concurrently
-        // Initial count = max concurrent tasks allowed
+        ArgumentNullException.ThrowIfNull(items);
+        ArgumentNullException.ThrowIfNull(processFunc);
+        if (maxConcurrent < 1)
+            throw new ArgumentOutOfRangeException(nameof(maxConcurrent));
+
         using var semaphore = new SemaphoreSlim(maxConcurrent, maxConcurrent);
-        var results = new List<T>();
-        var resultLock = new object();  // Thread-safe list access
 
         var tasks = items.Select(async item =>
         {
-            // Wait for available slot - blocks if 5 tasks already running
-            await semaphore.WaitAsync();
-            
+            await semaphore.WaitAsync(cancellationToken);
             try
             {
-                // Process item (API call, DB operation, etc.)
-                var result = await processFunc(item);
-                
-                // Thread-safe add to results
-                lock (resultLock)
-                {
-                    results.Add(result);
-                }
-                
-                return result;
+                return await processFunc(item);
             }
             finally
             {
-                // Release slot for next task - very important!
-                // Without this, tasks will deadlock
                 semaphore.Release();
             }
         });
 
-        // Wait for all tasks to complete
-        await Task.WhenAll(tasks);
-        return results;
+        // Task.WhenAll preserves input order in its returned result array,
+        // unlike adding results to a shared list as each operation completes.
+        return (await Task.WhenAll(tasks)).ToList();
     }
 
     // Alternative: Using Parallel.ForEachAsync (.NET 6+)
@@ -1619,8 +1622,8 @@ public class AsyncResourceManager : IAsyncDisposable
 
         if (_stream != null)
         {
-            // Async cleanup operations
-            await _stream.FlushAsync();
+            // Disposing a Stream flushes buffered data where appropriate.
+            // Avoid an extra FlushAsync call that could fail and skip disposal.
             await _stream.DisposeAsync();
             _stream = null;
         }
@@ -2122,12 +2125,13 @@ public class UserRecord
 /// </summary>
 public class ObjectPool<T> where T : class, new()
 {
-    // ConcurrentBag: Thread-safe collection for pool
-    // Good for scenarios where same thread gets/returns objects
+    // ConcurrentBag stores retained objects; the counter enforces the cap
+    // even when multiple threads return objects at the same time.
     private readonly ConcurrentBag<T> _objects;
     private readonly Func<T> _objectFactory;
     private readonly Action<T> _resetAction;
     private readonly int _maxSize;
+    private int _retainedCount;
 
     /// <summary>
     /// Constructor
@@ -2140,6 +2144,8 @@ public class ObjectPool<T> where T : class, new()
         Action<T> resetAction = null,
         int maxSize = 100)
     {
+        if (maxSize < 0)
+            throw new ArgumentOutOfRangeException(nameof(maxSize));
         _objects = new ConcurrentBag<T>();
         _objectFactory = objectFactory ?? (() => new T());
         _resetAction = resetAction;
@@ -2155,6 +2161,7 @@ public class ObjectPool<T> where T : class, new()
         // Try to get from pool
         if (_objects.TryTake(out T item))
         {
+            Interlocked.Decrement(ref _retainedCount);
             return item;  // Reuse existing object
         }
 
@@ -2174,18 +2181,21 @@ public class ObjectPool<T> where T : class, new()
         // Reset object state before returning to pool
         _resetAction?.Invoke(item);
 
-        // Only return if pool not full (prevent unbounded growth)
-        if (_objects.Count < _maxSize)
+        // Reserve a slot atomically so concurrent Return calls cannot exceed the cap.
+        if (Interlocked.Increment(ref _retainedCount) <= _maxSize)
         {
             _objects.Add(item);
         }
-        // If pool full, let object be GC'd
+        else
+        {
+            Interlocked.Decrement(ref _retainedCount);
+            // Pool is full; let this object be collected.
     }
 
     /// <summary>
     /// Gets current pool size (for monitoring)
     /// </summary>
-    public int Count => _objects.Count;
+    public int Count => Volatile.Read(ref _retainedCount);
 }
 
 /// <summary>
@@ -2229,42 +2239,30 @@ public class StringBuilderPool
 }
 
 /// <summary>
-/// Real-world example: HTTP client pool
+/// Real-world HTTP example: use IHttpClientFactory instead of pooling HttpClient.
+/// HttpClient instances are intended to be reused; IHttpClientFactory manages handlers.
 /// </summary>
-public class HttpClientPool
+public sealed class ExternalApiClient
 {
-    private readonly ObjectPool<HttpClient> _pool;
+    private readonly IHttpClientFactory _clientFactory;
 
-    public HttpClientPool()
+    public ExternalApiClient(IHttpClientFactory clientFactory)
     {
-        _pool = new ObjectPool<HttpClient>(
-            objectFactory: () => new HttpClient
-            {
-                Timeout = TimeSpan.FromSeconds(30)
-            },
-            resetAction: client =>
-            {
-                // Reset default headers if modified
-                client.DefaultRequestHeaders.Clear();
-            },
-            maxSize: 20
-        );
+        _clientFactory = clientFactory;
     }
 
-    public async Task<string> FetchDataAsync(string url)
+    public Task<string> FetchDataAsync(string url, CancellationToken cancellationToken = default)
     {
-        var client = _pool.Get();
-        
-        try
-        {
-            return await client.GetStringAsync(url);
-        }
-        finally
-        {
-            _pool.Return(client);
-        }
+        var client = _clientFactory.CreateClient("ExternalApi");
+        return client.GetStringAsync(url, cancellationToken);
     }
 }
+
+// Program.cs
+builder.Services.AddHttpClient("ExternalApi", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
 
 /// <summary>
 /// Advanced: Using built-in ObjectPool from Microsoft.Extensions
