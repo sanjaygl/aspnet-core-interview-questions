@@ -136,3 +136,39 @@ public class OrdersV1Controller : ControllerBase { }
 builder.Services.AddControllers()
     .AddXmlSerializerFormatters(); // now the API can also negotiate application/xml if the client asks for it
 ```
+
+---
+
+### Q8. What is the difference between Middleware, MVC Filters, and DelegatingHandler?
+
+**Short answer:** Middleware wraps the ASP.NET Core HTTP request pipeline, MVC filters run at specific stages of MVC action execution, and `DelegatingHandler` wraps outbound HTTP requests made by `HttpClient`.
+
+| Extension point | Where it runs | Typical use |
+|---|---|---|
+| Middleware | Inbound server request pipeline | Exception handling, correlation IDs, authentication, request logging |
+| MVC Filter | Around MVC resource/action/result execution | Action-specific validation, modifying action results, MVC-specific concerns |
+| DelegatingHandler | Outbound `HttpClient` pipeline | Adding outbound headers, logging, tracing, or applying client-side policies |
+
+**Example: outbound handler**
+
+```csharp
+public sealed class CorrelationIdHandler : DelegatingHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(
+        HttpRequestMessage request,
+        CancellationToken cancellationToken)
+    {
+        request.Headers.TryAddWithoutValidation(
+            "X-Correlation-ID",
+            Activity.Current?.TraceId.ToString() ?? Guid.NewGuid().ToString());
+
+        return base.SendAsync(request, cancellationToken);
+    }
+}
+
+builder.Services.AddTransient<CorrelationIdHandler>();
+builder.Services.AddHttpClient<InventoryClient>()
+    .AddHttpMessageHandler<CorrelationIdHandler>();
+```
+
+**How do these relate to cross-cutting concerns?** Cross-cutting concerns such as logging, authentication, error handling, correlation IDs, and metrics affect multiple parts of an application. Choose the extension point that matches the boundary: middleware for inbound HTTP concerns, filters for MVC-specific execution, and delegating handlers for outbound HTTP calls. Business rules should remain in the appropriate application or domain layer.
