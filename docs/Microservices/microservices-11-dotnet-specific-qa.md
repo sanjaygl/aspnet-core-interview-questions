@@ -24,7 +24,7 @@ app.Run();
 ### Q2. How do you implement an API Gateway in .NET? (Ocelot, YARP)
 
 **Answer:**
-"Ocelot is a .NET-native API Gateway configured mostly through JSON route definitions — maps incoming request paths to downstream services, and supports auth, rate limiting, and aggregation out of the box. YARP (Yet Another Reverse Proxy) is Microsoft's own reverse-proxy library, more code-first/flexible, and is what Microsoft itself now recommends for building a gateway in .NET, since it's actively maintained and integrates cleanly with ASP.NET Core's pipeline."
+"Ocelot is a .NET API Gateway with JSON-based route configuration and features such as routing, authentication integration, rate limiting, and aggregation. YARP (Yet Another Reverse Proxy) is Microsoft's extensible reverse-proxy toolkit for building custom proxy and gateway solutions with ASP.NET Core. Compare their routing, transformation, deployment, operational, and extensibility requirements rather than assuming one is the right choice for every gateway."
 
 ```json
 // Ocelot route example
@@ -109,7 +109,9 @@ builder.Services.AddHttpClient<InventoryClient>()
     .AddPolicyHandler(retryPolicy.WrapAsync(circuitBreakerPolicy));
 ```
 
-**Where to use:** wrap every outbound `HttpClient` call to another microservice with at least a retry + timeout policy by default; add a circuit breaker for dependencies known to have occasional extended outages.
+**Version note:** This sample uses the Polly v7 `AddPolicyHandler` integration. For new applications using Polly v8, prefer `Microsoft.Extensions.Http.Resilience` and `AddResilienceHandler`.
+
+**Where to use:** apply bounded retries and timeouts to outbound calls only when the operation is safe to retry. Add a circuit breaker for dependencies known to have extended outages; do not blindly retry non-idempotent commands.
 
 ---
 
