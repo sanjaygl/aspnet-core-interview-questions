@@ -134,8 +134,10 @@ WHERE e.Salary > m.Salary;
 "Group by department, count, and take the top result — using `ORDER BY ... DESC` with `TOP 1`, or `DENSE_RANK()` if ties should all be returned."
 
 ```sql
-SELECT TOP 1 DepartmentId, COUNT(*) AS EmpCount
-FROM Employees
+SELECT TOP (1) WITH TIES
+    DepartmentId,
+    COUNT(*) AS EmpCount
+FROM dbo.Employees
 GROUP BY DepartmentId
 ORDER BY EmpCount DESC;
 ```
@@ -148,12 +150,20 @@ ORDER BY EmpCount DESC;
 "A classic 'gaps and islands' problem. Subtract a running row number from the date — for genuinely consecutive dates, that difference stays constant, which lets you group consecutive runs together with a single `GROUP BY`."
 
 ```sql
-WITH Ranked AS (
+-- Deduplicate to one login per user per calendar date before finding streaks.
+WITH DistinctLogins AS (
+    SELECT DISTINCT UserId, CAST(LoginDate AS date) AS LoginDate
+    FROM dbo.Logins
+),
+Ranked AS (
     SELECT UserId, LoginDate,
-        DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY UserId ORDER BY LoginDate), LoginDate) AS GroupKey
-    FROM Logins
+        DATEADD(DAY,
+            -CONVERT(int, ROW_NUMBER() OVER (PARTITION BY UserId ORDER BY LoginDate)),
+            LoginDate) AS GroupKey
+    FROM DistinctLogins
 )
-SELECT UserId, MIN(LoginDate) AS StreakStart, MAX(LoginDate) AS StreakEnd, COUNT(*) AS StreakLength
+SELECT UserId, MIN(LoginDate) AS StreakStart, MAX(LoginDate) AS StreakEnd,
+       COUNT(*) AS StreakLength
 FROM Ranked
 GROUP BY UserId, GroupKey
 HAVING COUNT(*) >= 3;
@@ -171,9 +181,9 @@ HAVING COUNT(*) >= 3;
 ```sql
 WITH Ordered AS (
     SELECT Id, LEAD(Id) OVER (ORDER BY Id) AS NextId
-    FROM Sequence
+    FROM dbo.Sequence
 )
-SELECT Id AS GapStart, NextId AS GapEnd
+SELECT Id + 1 AS FirstMissingValue, NextId - 1 AS LastMissingValue
 FROM Ordered
 WHERE NextId - Id > 1;
 ```
@@ -187,8 +197,12 @@ WHERE NextId - Id > 1;
 
 ```sql
 SELECT OrderId, CustomerId, OrderDate, Total,
-    SUM(Total) OVER (PARTITION BY CustomerId ORDER BY OrderDate) AS RunningTotal
-FROM Orders;
+    SUM(Total) OVER (
+        PARTITION BY CustomerId
+        ORDER BY OrderDate, OrderId
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS RunningTotal
+FROM dbo.Orders;
 ```
 
 ---
@@ -200,8 +214,12 @@ FROM Orders;
 
 ```sql
 WITH Ranked AS (
-    SELECT *, ROW_NUMBER() OVER (PARTITION BY UserId ORDER BY EventDate DESC) AS RowNum
-    FROM UserEvents
+    SELECT *,
+        ROW_NUMBER() OVER (
+            PARTITION BY UserId
+            ORDER BY EventDate DESC, EventId DESC
+        ) AS RowNum
+    FROM dbo.UserEvents
 )
 SELECT * FROM Ranked WHERE RowNum = 1;
 ```
@@ -300,17 +318,25 @@ WHERE NOT EXISTS (SELECT 1 FROM OrderLines ol WHERE ol.ProductId = p.ProductId);
 
 ```sql
 -- Modern, preferred
-SELECT DISTINCT PERCENTILE_CONT(0.5) OVER (ORDER BY Salary) AS MedianSalary
-FROM Employees;
+SELECT DISTINCT
+    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY Salary) OVER () AS MedianSalary
+FROM dbo.Employees
+WHERE Salary IS NOT NULL;
 
 -- Manual fallback
 WITH Ordered AS (
     SELECT Salary,
-        ROW_NUMBER() OVER (ORDER BY Salary) AS RowAsc,
-        ROW_NUMBER() OVER (ORDER BY Salary DESC) AS RowDesc
-    FROM Employees
+        ROW_NUMBER() OVER (ORDER BY Salary) AS RowNum,
+        COUNT(*) OVER () AS TotalRows
+    FROM dbo.Employees
+    WHERE Salary IS NOT NULL
 )
-SELECT AVG(1.0 * Salary) AS MedianSalary FROM Ordered WHERE RowAsc IN (RowDesc, RowDesc - 1, RowDesc + 1);
+SELECT AVG(1.0 * Salary) AS MedianSalary
+FROM Ordered
+WHERE RowNum IN (
+    (TotalRows + 1) / 2,
+    (TotalRows + 2) / 2
+);
 ```
 
 ---
