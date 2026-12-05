@@ -136,7 +136,7 @@ int[] salaries = { 50000, 80000, 60000, 80000, 90000 };
 int? secondHighest = salaries.Distinct()
                              .OrderByDescending(x => x)
                              .Skip(1)
-                             .Cast<int?>()
+                             .Select(x => (int?)x)
                              .FirstOrDefault(); // 80000; null if fewer than 2 distinct values
 
 // Method 2: Optimal O(n) - Single pass without LINQ
@@ -476,11 +476,11 @@ public async Task<Result> GetAggregatedDataAsync() {
     var settingsTask = _settingsService.GetSettingsAsync(userId);
     
     await Task.WhenAll(userTask, ordersTask, settingsTask);
-    
+
     return new Result {
-        User = userTask.Result,
-        Orders = ordersTask.Result,
-        Settings = settingsTask.Result
+        User = await userTask,
+        Orders = await ordersTask,
+        Settings = await settingsTask
     };
 }
 ```
