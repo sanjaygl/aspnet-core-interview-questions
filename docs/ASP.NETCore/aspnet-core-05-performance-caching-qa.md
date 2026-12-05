@@ -56,7 +56,7 @@ builder.Services.AddHttpClient("OrdersApi", client => client.BaseAddress = new U
 ### Q4. How would you add resilience (retry, circuit breaker, timeout) to outbound HTTP calls?
 
 **Answer:**
-"Attach Polly policies (or .NET 8's built-in `Microsoft.Extensions.Http.Resilience` package, which wraps Polly with sensible defaults) directly to a named/typed `HttpClient` registration — every call made through that client automatically goes through the configured retry/circuit-breaker/timeout policy, without repeating that logic at every call site. This is the same underlying Polly usage covered for EF Core-adjacent scenarios in [[linq-04-efcore-performance-production-qa]], applied here specifically to outbound HTTP rather than database calls."
+"Attach Polly policies (or .NET 8's built-in `Microsoft.Extensions.Http.Resilience` package, which wraps Polly with sensible defaults) directly to a named/typed `HttpClient` registration — every call made through that client automatically goes through the configured retry/circuit-breaker/timeout policy, without repeating that logic at every call site. This is the same underlying Polly usage covered for EF Core-adjacent scenarios in [EF Core performance guide](../LINQ/linq-04-ef-core-performance-production-qa.md), applied here specifically to outbound HTTP rather than database calls."
 
 ```csharp
 builder.Services.AddHttpClient("OrdersApi")
@@ -73,7 +73,7 @@ builder.Services.AddHttpClient("OrdersApi")
 ### Q5. Why does "async all the way" matter specifically in ASP.NET Core request handling?
 
 **Answer:**
-"Each incoming request in ASP.NET Core is handled by a thread-pool thread. If a request handler blocks that thread synchronously waiting on I/O (`.Result`, `.Wait()` on a `Task`), that thread is stuck doing nothing productive until the I/O completes — under load, with many concurrent requests all doing this, the thread pool can run out of available threads, causing requests to queue up and latency to spike, even though the server's CPU isn't actually busy. `await`ing properly releases the thread back to the pool while waiting on I/O, so it can serve other requests in the meantime — dramatically increasing the number of concurrent requests a given number of threads can actually sustain. The full mechanics of why blocking on async code is costly (and the classic deadlock risk) are covered in [[async-await-qa]]."
+"Each incoming request in ASP.NET Core is handled by a thread-pool thread. If a request handler blocks that thread synchronously waiting on I/O (`.Result`, `.Wait()` on a `Task`), that thread is stuck doing nothing productive until the I/O completes — under load, with many concurrent requests all doing this, the thread pool can run out of available threads, causing requests to queue up and latency to spike, even though the server's CPU isn't actually busy. `await`ing properly releases the thread back to the pool while waiting on I/O, so it can serve other requests in the meantime — dramatically increasing the number of concurrent requests a given number of threads can actually sustain. The full mechanics of why blocking on async code is costly (and the classic deadlock risk) are covered in [async/await guide](async-await-interview.md)."
 
 ---
 
@@ -96,7 +96,7 @@ app.MapGet("/orders", GetOrders).RequireRateLimiting("fixed");
 ### Q7. How would you diagnose a memory leak or high memory usage in a production ASP.NET Core app?
 
 **Answer:**
-"Capture a memory dump from the live process (`dotnet-dump collect`, or a cloud provider's built-in diagnostics) and analyze it with `dotnet-dump analyze`/`dotnet-gcdump`/WinDbg or a tool like PerfView — look for unexpectedly large object counts of a specific type, and trace their retention paths (what's still holding a reference preventing garbage collection). Common real causes in ASP.NET Core specifically: a captive-dependency-style bug where a Scoped service (holding growing state, like a `DbContext`'s change tracker) got captured by a Singleton and never gets recreated (see [[aspnetcore-02-dependency-injection-configuration-qa]]); event handlers subscribed but never unsubscribed, keeping otherwise-dead objects alive; or a static/singleton-scoped collection that keeps growing (a cache with no eviction policy)."
+"Capture a memory dump from the live process (`dotnet-dump collect`, or a cloud provider's built-in diagnostics) and analyze it with `dotnet-dump analyze`/`dotnet-gcdump`/WinDbg or a tool like PerfView — look for unexpectedly large object counts of a specific type, and trace their retention paths (what's still holding a reference preventing garbage collection). Common real causes in ASP.NET Core specifically: a captive-dependency-style bug where a Scoped service (holding growing state, like a `DbContext`'s change tracker) got captured by a Singleton and never gets recreated (see [DI and configuration Q&A](aspnet-core-02-dependency-injection-configuration-qa.md)); event handlers subscribed but never unsubscribed, keeping otherwise-dead objects alive; or a static/singleton-scoped collection that keeps growing (a cache with no eviction policy)."
 
 ---
 
