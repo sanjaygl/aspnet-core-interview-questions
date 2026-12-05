@@ -6,7 +6,7 @@
 
 ## Canonical study paths
 
-- [Senior-level ASP.NET Core interview index](./aspnetcore-qa-index.md)
+- [Senior-level ASP.NET Core interview index](./aspnet-core-qa-index.md)
 - [Middleware and request pipeline](middleware-complete-guide.md)
 - [Dependency Injection](dependency-injection-complete-guide.md)
 - [Authentication and authorization](authentication-authorization-guide.md)
