@@ -894,4 +894,4 @@ Understanding boxing, unboxing, value types, reference types, stack, and heap is
 **For more C# concepts and interview preparation, check out:**
 * [C# Collections Complete Guide](c-sharp-collections-complete-guide.md)
 * [C# Interface vs Abstract Class Guide](c-sharp-interface-vs-abstract-class-guide.md)
-* [SOLID Design Principles](solid-principles/solid-design-principles-introduction.md)
+* [SOLID Design Principles](../solid-principles/solid-design-principles-introduction.md)

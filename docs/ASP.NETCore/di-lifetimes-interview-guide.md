@@ -1,6 +1,6 @@
 # Dependency Injection Lifetimes in .NET
 
-> **Canonical guide:** The full explanation is maintained in the [complete Dependency Injection guide](DependencyInjection-Complete-Guide.md).
+> **Canonical guide:** The full explanation is maintained in the [complete Dependency Injection guide](dependency-injection-complete-guide.md).
 
 This short reference is retained for quick revision.
 
@@ -26,4 +26,4 @@ builder.Services.AddSingleton<IClock, SystemClock>();
 - EF Core registers DbContext as scoped by default through AddDbContext.
 - Transient does not mean “disposed immediately”; container-created disposable services are disposed with their owning scope.
 
-See the [complete guide](DependencyInjection-Complete-Guide.md) for registrations, resolution, disposal, options, scope validation, background services, and production pitfalls.
+See the [complete guide](dependency-injection-complete-guide.md) for registrations, resolution, disposal, options, scope validation, background services, and production pitfalls.

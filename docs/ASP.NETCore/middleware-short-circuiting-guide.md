@@ -1,6 +1,6 @@
 # Short-Circuiting in the ASP.NET Core Middleware Pipeline
 
-> **Canonical guide:** The complete middleware and request pipeline discussion is maintained in [Middleware in ASP.NET Core – Complete Guide](Middleware-Complete-Guide.md).
+> **Canonical guide:** The complete middleware and request pipeline discussion is maintained in [Middleware in ASP.NET Core – Complete Guide](middleware-complete-guide.md).
 
 Short-circuiting means a middleware component completes the response without invoking the next request delegate. Downstream middleware and endpoint execution are skipped.
 
@@ -34,4 +34,4 @@ For an unconditional terminal component, app.Run(...) does not accept or invoke 
 - Middleware already entered earlier in the pipeline can still run its post-next code when downstream execution returns normally.
 - Prefer built-in authentication, authorization, and rate-limiting middleware for those concerns rather than implementing security controls from scratch.
 
-See the canonical [middleware guide](Middleware-Complete-Guide.md) for pipeline order, built-in components, custom middleware, and request/response flow.
+See the canonical [middleware guide](middleware-complete-guide.md) for pipeline order, built-in components, custom middleware, and request/response flow.
