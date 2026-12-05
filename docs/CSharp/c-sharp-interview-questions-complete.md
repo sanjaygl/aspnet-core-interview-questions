@@ -675,4 +675,4 @@ finally
 
 The guarantee applies to normal managed control-flow unwinding; abrupt process termination (for example, `Environment.FailFast`) does not provide an opportunity to run cleanup code.
 
-covering C# from basics to advanced topics, designed for interview preparation.
+This guide covers C# from basics to advanced topics and is designed for interview preparation.
