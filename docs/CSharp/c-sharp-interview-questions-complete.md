@@ -653,4 +653,26 @@ A. Returns the left operand if not `null` , otherwise returns the right operand.
 
 ---
 
+
+**Q20.26. What happens when a `catch` block throws an exception? Does the `finally` block still execute?**  
+A. Yes. When a `catch` block throws an exception, the associated `finally` block executes before the exception propagates to the caller. A `finally` block also runs when control leaves the `try` block through a `return`. Avoid throwing from `finally`, because a new exception there can replace the exception already in flight.
+
+```csharp
+try
+{
+    throw new InvalidOperationException("Original failure");
+}
+catch (InvalidOperationException)
+{
+    Console.WriteLine("Handling the exception");
+    throw new ApplicationException("Translated failure");
+}
+finally
+{
+    Console.WriteLine("Cleanup runs before the exception leaves");
+}
+```
+
+The guarantee applies to normal managed control-flow unwinding; abrupt process termination (for example, `Environment.FailFast`) does not provide an opportunity to run cleanup code.
+
 covering C# from basics to advanced topics, designed for interview preparation.
