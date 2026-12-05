@@ -3595,7 +3595,7 @@ public sealed class CustomDictionary<TKey, TValue> where TKey : notnull
     private readonly Node?[] _buckets;
     private readonly IEqualityComparer<TKey> _comparer;
 
-    public CustomDictionary(int capacity =  sixteen, IEqualityComparer<TKey>? comparer = null)
+    public CustomDictionary(int capacity = 16, IEqualityComparer<TKey>? comparer = null)
     {
         if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity));
         _buckets = new Node[capacity];
