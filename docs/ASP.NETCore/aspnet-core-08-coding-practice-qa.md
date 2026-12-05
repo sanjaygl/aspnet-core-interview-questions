@@ -325,6 +325,7 @@ A custom middleware can count requests per client and return HTTP 429 when the l
 
 ```csharp
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Http;
 
 public sealed class FixedWindowRateLimitMiddleware(RequestDelegate next)
 {
