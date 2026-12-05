@@ -12,13 +12,13 @@ Generative AI refers to AI systems that can **create new content** such as text,
 
 ## 2. Is GitHub Copilot a Generative AI tool?
 
-Yes. GitHub Copilot uses **Large Language Models (LLMs)** to generate new code, comments, tests, and explanations.
+Yes. GitHub Copilot uses generative AI models to suggest code, tests, comments, and explanations. The specific models and capabilities available can change by product surface and plan.
 
 ---
 
 ## 3. What type of AI model powers Copilot?
 
-Copilot is powered by **LLMs (Large Language Models)** trained and fine-tuned for **software development tasks**.
+Copilot uses one or more supported AI models, depending on the product surface and the model selected or assigned. Avoid assuming a single fixed model powers every Copilot feature.
 
 ---
 
@@ -38,62 +38,71 @@ An LLM is a deep learning model trained on massive text/code data to understand 
 
 ---
 
-## 6. What data is Copilot trained on?
+## 6. What data is GitHub Copilot trained on?
 
-* Publicly available code
-* Open-source repositories
-* Documentation and programming patterns
+Do not assume that Copilot is trained only on public code or that every plan uses customer content in the same way. Model training, data retention, and privacy protections depend on the Copilot plan and applicable policy settings.
+
+For individual plans, review the current data-use setting in Copilot settings. GitHub documents separate protections for Business and Enterprise customers. Never put credentials, production secrets, or sensitive personal data into prompts unless the organization's policies explicitly allow that use.
+
+**Interview point:** Distinguish model training data from the context Copilot receives during an individual request. They are different concepts.
+
+See [GitHub Copilot policies and data-use settings](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies).
 
 ---
 
 ## 7. Does Copilot understand project context?
 
-Yes. Copilot reads:
-* Open files
-* File structure
-* Imports
-* Naming conventions
+Copilot can use context made available by the current product surface, such as the current file, selected code, referenced files, repository context, custom instructions, and tools. The exact context sources and limits vary by IDE, feature, model, and session.
+
+Do not assume the entire repository is loaded into every request. For an important task, identify the relevant files, interfaces, tests, and constraints explicitly.
 
 ---
 
-## 8. What are Copilot modes?
+## 8. What are the main Copilot chat and agent workflows?
 
-* **Ask** – Explain & answer
-* **Edit** – Modify selected code
-* **Agent** – Multi-file autonomous tasks
+Copilot features and their labels vary by IDE, product surface, plan, and release. Broadly, developers use conversational assistance to ask questions or request explanations, edit workflows to propose targeted code changes, and agent workflows to plan and carry out multi-step tasks across files and tools.
 
----
+**Interview point:** Describe the capability and the review process rather than memorizing a fixed set of UI mode names. Check the current feature matrix for the IDE being used.
 
-## 9. What is Copilot Ask mode?
-
-Ask mode provides **read-only explanations** without modifying code.
-
-**Example:**
-
-> Explain this LINQ query
+See [Using agent mode in your IDE](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode).
 
 ---
 
-## 10. What is Copilot Edit mode?
+## 9. How should you use Copilot to understand an unfamiliar code path?
 
-Edit mode applies **targeted changes** to selected code.
+Give Copilot a focused question and provide the relevant file, method, error, or call path. Ask it to explain the flow, identify assumptions, and point to the code that supports its explanation.
 
-**Example:**
+**Example prompt:**
 
-> Refactor this method to async
+> Trace how an order request moves from the API endpoint to persistence. Identify the relevant files and explain where validation and authorization occur.
+
+Verify the explanation against the source code. Treat generated explanations as suggestions, not as proof that the behavior is correct.
 
 ---
 
-## 11. What is Copilot Agent mode?
+## 10. How should you apply and review Copilot's code edits?
 
-Agent mode can:
-* Analyze the project
-* Plan changes
-* Modify multiple files
+Keep edits small enough to review. Ask for a specific change, inspect the diff, check affected call sites, and run the relevant formatter, analyzer, build, and tests. Reject changes that introduce unrelated refactoring or alter public behavior without a clear reason.
 
-**Example:**
+**Example prompt:**
 
-> Apply Clean Architecture to this API
+> Refactor this method to use asynchronous I/O and accept a CancellationToken. Preserve its current behavior and update the related unit tests.
+
+Do not accept a proposed edit solely because it looks plausible.
+
+---
+
+## 11. What is Copilot agent mode, and when is it useful?
+
+Agent mode is intended for tasks that require multiple steps. Depending on the surface and enabled tools, the agent can inspect files, propose a plan, edit multiple files, run commands, use tools, and iterate based on results.
+
+Use it for bounded tasks with clear acceptance criteria, such as implementing a feature across an API and its tests. Review the plan, inspect every diff, and approve commands or external actions according to the environment's controls.
+
+**Example prompt:**
+
+> Add pagination to the Orders endpoint. First inspect the existing API and repository patterns, then propose a plan. Do not change files until I approve the plan.
+
+See [Using agent mode in your IDE](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode).
 
 ---
 
@@ -111,128 +120,67 @@ Yes.
 
 ## 13. What is MCP (Model Context Protocol) in GitHub Copilot?
 
-MCP is a protocol that enables Copilot to **connect to external data sources and tools** beyond the local workspace. It allows:
-* Integration with external APIs
-* Database connections for schema awareness
-* Custom tool integrations
-* Real-time data fetching
+MCP is an open protocol for connecting AI applications to external tools and data sources. With configured MCP servers, supported Copilot surfaces can discover and call tools such as issue trackers, documentation services, databases, or internal APIs.
 
-**Use Case:**
-Connect Copilot to your production database schema so it can generate accurate Entity Framework models based on actual table structures.
+**Use case:** Connect Copilot to a read-only database-schema tool so it can inspect approved schema metadata while helping generate Entity Framework models.
 
----
+**Security considerations:** Use trusted servers, least-privilege permissions, read-only access where possible, and managed secrets. Review tool calls carefully, especially when an agent can act autonomously.
 
-## 14. How do you configure MCP servers in Copilot?
-
-MCP servers are configured in the Copilot settings JSON:
-
-```json
-{
-  "github.copilot.mcp": {
-    "servers": {
-      "database-schema": {
-        "command": "node",
-        "args": ["path/to/mcp-server.js"],
-        "env": {
-          "DB_CONNECTION": "Server=localhost;Database=MyDb"
-        }
-      }
-    }
-  }
-}
-```
+See [MCP in GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/mcp).
 
 ---
 
-## 15. What is the difference between GPT-3.5-turbo and GPT-4 in Copilot context?
+## 14. How do you configure MCP servers for GitHub Copilot?
 
-| Aspect | GPT-3.5-turbo | GPT-4 |
-|--------|---------------|-------|
-| Response Speed | Faster (1-2s) | Slower (3-5s) |
-| Context Window | 4K-16K tokens | 8K-32K tokens |
-| Code Accuracy | Good for simple tasks | Better for complex logic |
-| Cost | Lower | Higher |
-| Reasoning | Basic | Advanced reasoning |
+Configuration depends on where Copilot is running. IDEs use the MCP configuration mechanism supported by that client; GitHub.com also supports personal and repository-level MCP server configuration for supported Copilot experiences.
 
-**When to use GPT-4:**
-* Complex refactoring
-* Architecture decisions
-* Multi-step problem solving
+Do not assume that one JSON settings key works across every IDE and Copilot surface. Follow the setup instructions for the target client and verify the supported transport and authentication options.
 
----
+**Good practice:**
+- Keep credentials out of source control.
+- Use environment variables or the client's supported secret store.
+- Grant only the tools and permissions needed for the task.
+- Test the connection with a harmless, read-only operation before enabling write-capable tools.
 
-## 16. How does token counting work in Copilot, and why does it matter?
-
-Tokens are pieces of text (roughly 4 characters). Copilot has a **context window limit**:
-* GPT-3.5: ~4, 000-16, 000 tokens
-* GPT-4: ~8, 000-32, 000 tokens
-
-**Why it matters:**
-If your prompt + context exceeds the limit, Copilot will truncate older context, potentially losing important information.
-
-**Example calculation:**
-
-```
-Input file: 500 lines × 50 chars/line = 25,000 chars ≈ 6,250 tokens
-Your prompt: 100 chars ≈ 25 tokens
-Total: ~6,275 tokens (fits in GPT-4, might truncate in GPT-3.5)
-```
+See the [official MCP setup and configuration guide](https://docs.github.com/en/copilot/concepts/customizations/mcp).
 
 ---
 
-## 17. Explain the role of temperature and top_p in Copilot's model settings
+## 15. Which AI model should you choose in GitHub Copilot?
 
-**Temperature (0.0 - 1.0):**
-* Controls randomness/creativity
-* 0.0 = Deterministic, same output every time
-* 0.7 = Balanced
-* 1.0 = Very creative, unpredictable
+The available models and selection options change over time and can differ by plan, IDE, feature, and organization policy. Do not rely on a fixed comparison between GPT-3.5 and GPT-4 or quote fixed response times and token limits as Copilot-wide guarantees.
 
-**Top_p (0.0 - 1.0) - Nucleus Sampling:**
-* Controls diversity by probability mass
-* 0.1 = Only top 10% probable tokens considered
-* 0.9 = Top 90% considered
+Choose a model based on the task, supported context window, reasoning options, latency, and usage cost shown in the current Copilot client. Use a faster option for routine completions and a stronger reasoning option for complex analysis when it is available and justified.
 
-**Best practices:**
-
-```json
-{
-  "github.copilot.advanced": {
-    "temperature": 0.2,  // For code generation (need consistency)
-    "top_p": 0.95
-  }
-}
-```
-
-For unit tests or documentation, you might use higher temperature (0.5-0.7) for variety.
+See [choosing a model in Copilot](https://docs.github.com/en/copilot/how-tos/copilot-chat/asking-github-copilot-questions-in-your-ide).
 
 ---
 
-## 18. What is the max_tokens setting in Copilot, and how do you optimize it?
+## 16. What is a context window, and why does it matter?
 
-**max_tokens** limits the length of Copilot's response.
+A context window is the amount of information a model can consider for a request. It can include system instructions, conversation messages, selected or retrieved files, tool definitions, and tool results. Its size varies by model and product surface.
 
-**Default:** Usually 1000-2000 tokens
+When context is limited, relevant details may be omitted or summarized. Improve results by narrowing the task, pointing to the authoritative files, splitting large changes into stages, and summarizing decisions that must carry forward.
 
-**Optimization strategies:**
+**Interview point:** A context window is not the same as a repository index. A tool may retrieve relevant files without loading the entire repository into the model's context.
 
-```json
-{
-  "github.copilot.advanced": {
-    "max_tokens": 500  // For quick suggestions
-  }
-}
-```
+See [Managing context for GitHub Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management).
 
-**When to increase:**
-* Generating entire classes
-* Complex refactoring
-* Multiple method generation
+---
 
-**When to decrease:**
-* Inline completions
-* Simple fixes
-* Faster response times
+## 17. Can developers configure temperature and top_p for GitHub Copilot?
+
+Do not assume that model parameters such as `temperature` and `top_p` are exposed as supported user settings in GitHub Copilot. The available controls depend on the model and Copilot surface; many Copilot experiences expose model selection or reasoning options instead.
+
+For more predictable results, state the required format, constraints, target framework, and acceptance criteria in the prompt or repository instructions. Avoid adding undocumented keys to editor settings.
+
+---
+
+## 18. Is there a general max_tokens setting for GitHub Copilot?
+
+There is no single, portable `max_tokens` setting that should be assumed to work across Copilot IDE extensions, GitHub.com, and all supported models. Output limits are governed by the selected model and the product surface.
+
+If you need a shorter response, request a specific length or format. If you need a larger change, split it into reviewable steps and ask the agent to summarize what it changed.
 
 ---
 
@@ -307,372 +255,126 @@ public async Task<User> GetUserAsync(int id) { ... }
 
 ---
 
-## 21. What are embeddings in the context of Copilot, and how do they improve suggestions?
+## 21. Does GitHub Copilot expose its embedding and retrieval implementation?
 
-**Embeddings** are vector representations of code that capture semantic meaning.
+GitHub documents how developers can provide context and customize Copilot, but you should not present an assumed internal embedding, vector-search, or ranking pipeline as a guaranteed implementation detail unless GitHub documents it for the specific feature.
 
-**How Copilot uses them:**
-1. Converts your code and comments into vectors
-2. Finds similar patterns in training data
-3. Ranks suggestions by vector similarity
+As a developer, improve relevance by:
+- Referencing the files and symbols that define the behavior.
+- Providing the relevant error message, API contract, and tests.
+- Adding repository-wide or path-specific instructions.
+- Using supported codebase search and MCP tools where appropriate.
 
-**Example:**
-
-```csharp
-// Copilot embeds this comment:
-// "Calculate user's age from birthdate"
-
-// Finds similar vectors from training data:
-// - "compute age given date of birth"
-// - "determine years old from birthday"
-
-// Returns relevant code even if exact words don't match
-```
-
-**Advanced usage:**
-Use semantically rich comments to get better suggestions:
-
-```csharp
-// BETTER: "Implement exponential backoff retry logic with 3 attempts"
-// WORSE: "Add retry"
-```
+**Interview point:** Separate documented product behavior from hypotheses about internal model architecture.
 
 ---
 
-## 22. How does Copilot handle multi-repository context in a monorepo setup?
+## 22. How should Copilot be used in a monorepo or multi-repository environment?
 
-**Challenge:** Copilot's context is limited to open files and workspace indexing.
+Do not assume Copilot automatically understands every project or repository. Context depends on the active workspace, selected files, repository indexing/search capabilities, custom instructions, and enabled tools.
 
-**Strategies for monorepo:**
+For a cross-service task, identify the owning service, shared contracts, relevant client/server implementations, and tests. If the work spans repositories, provide links or file references and use approved tools to retrieve the required context.
 
-1. **Use workspace symbols:**
+**Example prompt:**
 
-```
-@workspace How is authentication implemented across all microservices?
-```
-
-2. **Open relevant files:**
-Before asking, open key files from different services:
-* `auth-service/AuthController.cs`
-* `user-service/UserController.cs`
-* `shared/SecurityMiddleware.cs`
-
-3. **Explicit cross-service references:**
-
-```csharp
-// This service follows the same auth pattern as 
-// ../auth-service/Controllers/AuthController.cs
-// Generate similar JWT validation middleware
-```
-
-4. **Use MCP to index entire monorepo:**
-Configure an MCP server that maintains a searchable index of all services.
+> Trace the order-creation contract from the API service to the inventory service. Identify the request/response types and relevant tests in each repository. Do not infer behavior from filenames alone.
 
 ---
 
-## 23. Explain how Copilot's fine-tuning works in enterprise scenarios
+## 23. Does GitHub Copilot Enterprise automatically fine-tune a model on private repositories?
 
-**Standard Copilot:** Trained on public code only.
+Do not claim that a Copilot Business or Enterprise subscription automatically creates a custom fine-tuned model from an organization's private repositories. Enterprise customization is better described through documented features such as repository instructions, knowledge bases or spaces where available, custom agents, skills, prompt files, and MCP integrations.
 
-**Copilot Enterprise with custom models:**
-1. **Data collection:** Your organization's private repositories
-2. **Fine-tuning process:**
-   - Extract code patterns
-   - Train on your coding standards
-   - Learn internal libraries/frameworks
-3. **Deployment:** Custom model endpoint for your organization
+These features provide context, workflow guidance, or tool access; they are not the same thing as fine-tuning a foundation model.
 
-**Benefits:**
-* Suggests company-specific patterns
-* Uses internal framework names
-* Follows organizational coding standards
-* Understands proprietary APIs
-
-**Example:**
-
-```csharp
-// If your company has an internal framework "AcmeAuth"
-// Standard Copilot: Suggests generic auth
-// Fine-tuned Copilot: Suggests AcmeAuth.Authenticate()
-```
+See the [Copilot customization overview](https://docs.github.com/en/copilot/reference/customization-cheat-sheet).
 
 ---
 
-## 24. What is the difference between Copilot's completion engine and chat engine?
+## 24. What is the difference between inline code completion and Copilot chat?
 
-| Aspect | Completion Engine | Chat Engine |
-|--------|-------------------|-------------|
-| Trigger | Typing code | Explicit chat prompt |
-| Context | Current file primarily | Can use @workspace |
-| Response | Code snippets | Code + explanation |
-| Model | Optimized for speed | Optimized for reasoning |
-| Token budget | Lower (faster) | Higher (detailed) |
+Inline completion offers code suggestions while a developer is editing. Chat is conversational: it can explain code, answer questions, propose changes, and—when the selected workflow supports it—use tools or agent capabilities.
 
-**Internal architecture:**
-* **Completion:** Uses lighter model (Codex/GPT-3.5) with aggressive caching
-* **Chat:** Can use GPT-4 with broader context
+Avoid claiming a fixed internal model, token budget, or caching strategy for either experience. Those details can vary by model, client, and release.
+
+**Practical distinction:** Use inline completion for small local edits; use chat or an agent workflow when the task needs explanation, broader context, or coordinated changes.
 
 ---
 
-## 25. How do you debug why Copilot is giving poor suggestions for your code?
+## 25. How do you troubleshoot poor Copilot suggestions?
 
-**Diagnostic steps:**
+1. Check that the prompt describes the expected behavior and constraints.
+2. Provide the relevant files, types, tests, and error messages.
+3. State the target framework and dependency versions.
+4. Add or correct repository instructions when the same guidance applies repeatedly.
+5. Break broad requests into smaller tasks with explicit acceptance criteria.
+6. Review generated code, run tests, and give Copilot the exact failure output when asking for a correction.
 
-1. **Check context visibility:**
-
-```
-Open Copilot output panel (View → Output → GitHub Copilot)
-Look for: "Context: [list of files considered]"
-```
-
-2. **Verify token usage:**
-
-```
-If context shows truncation warnings, reduce open files or use more specific prompts
-```
-
-3. **Test prompt variations:**
-
-```csharp
-// Poor: "make this better"
-// Better: "refactor to async/await pattern with cancellation token"
-// Best: "convert to async/await using IAsyncEnumerable for streaming results"
-```
-
-4. **Check model selection:**
-
-```json
-{
-  "github.copilot.advanced": {
-    "debug": true,  // Enables detailed logging
-    "model": "gpt-4"  // Try different model
-  }
-}
-```
-
-5. **Analyze training data bias:**
-If Copilot consistently suggests outdated patterns, it may have been trained on older code. Use explicit version constraints:
-
-```csharp
-// Use .NET 8 minimal API pattern (not controller-based)
-```
+Do not rely on undocumented context logs, hidden ranking controls, or assumed training-data behavior.
 
 ---
 
-## 26. Describe how Copilot's ranking algorithm prioritizes suggestions
+## 26. How are Copilot suggestions ranked internally?
 
-**Ranking factors (in order):**
+GitHub does not provide a stable public formula with fixed percentage weights for syntax validity, context match, training frequency, type safety, or recency. Do not quote invented ranking percentages as product facts.
 
-1. **Syntax validity** (40%): Does it compile?
-2. **Context match** (30%): Matches file imports, variable names
-3. **Pattern frequency** (15%): How common is this pattern in training data
-4. **Type safety** (10%): Correct types and signatures
-5. **Recency bias** (5%): Prefers recently typed patterns
-
-**Example:**
-
-```csharp
-public class UserService
-{
-    private readonly IUserRepository _repo;
-    
-    // Typing: public async Task<User> GetUser
-    
-    // Copilot ranks:
-    // Rank 1: (int id) → uses existing _repo, matches async pattern
-    // Rank 2: (string email) → matches async, different param
-    // Rank 3: () → syntactically correct but less contextual
-}
-```
+For interview purposes, discuss how you evaluate a suggestion: correctness, fit with the repository's architecture, security, maintainability, performance, tests, and whether the change satisfies the task's acceptance criteria.
 
 ---
 
-## 27. What is Copilot's approach to handling PII (Personally Identifiable Information)?
+## 27. How should teams handle PII and secrets when using GitHub Copilot?
 
-**Detection mechanisms:**
-1. Pattern matching for:
-   - Email addresses
-   - Phone numbers
-   - SSN/Credit cards
-   - API keys (regex patterns)
+Do not assume Copilot detects or filters every email address, phone number, secret, or item of proprietary data using a specific regular-expression mechanism. Avoid sending sensitive data unless the organization's policy and the applicable Copilot plan explicitly permit it.
 
-2. **Content filtering:**
+Review the plan's data-use and retention settings, organization policies, and GitHub's current privacy documentation. Keep credentials in a secret manager, use placeholders in examples, and never commit real tokens or passwords.
 
-```csharp
-// Copilot will AVOID suggesting:
-var apiKey = "sk-1234567890abcdef";  // Looks like real key
-var ssn = "123-45-6789";              // Valid SSN format
-
-// Copilot will SUGGEST:
-var apiKey = configuration["ApiKey"];  // From config
-var ssn = user.SocialSecurityNumber;   // From variable
-```
-
-3. **Telemetry filtering:**
-Even with telemetry enabled, Microsoft filters:
-* Secrets
-* PII
-* Proprietary business logic patterns
-
-**Best practice:**
-Never commit real credentials. Use:
-
-```json
-{
-  "github.copilot.advanced": {
-    "filterSensitiveData": true
-  }
-}
-```
+GitHub documents that data-use controls differ between individual plans and Business/Enterprise plans. Check the [current Copilot policy and data-use settings](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies).
 
 ---
 
-## 28. How does Copilot handle code completion in polyglot projects (e.g., C# + TypeScript)?
+## 28. How do you use Copilot effectively in a polyglot project?
 
-**Context switching:}
+Copilot can assist across languages, but do not assume it maintains a guaranteed, separate context window for each file type or automatically infers every cross-language contract.
 
-Copilot maintains **separate context windows** per file type:
+For a task spanning C# and TypeScript, provide the API schema, generated client types, relevant backend DTOs, frontend service, and tests. Ask Copilot to compare the contract explicitly and identify mismatches rather than inferring a response shape from comments alone.
 
-**Example project:**
-
-```
-/backend (C#)
-  - UserController.cs
-  
-/frontend (TypeScript)
-  - user.service.ts
-```
-
-**When editing `user.service.ts` :**
-
-```typescript
-// Copilot sees:
-// 1. Current TypeScript file
-// 2. Other open .ts files
-// 3. package.json dependencies
-// 4. Imported modules
-
-// Copilot does NOT directly use C# context unless:
-// - You explicitly reference it
-// - You use @workspace
-```
-
-**Cross-language awareness:**
-
-```typescript
-// Fetch user from C# API endpoint /api/users/{id}
-// Backend UserController.GetUser returns: { id, name, email, createdDate }
-
-async getUser(id: number) {
-  // Copilot will infer the response shape from your comment
-  const response = await fetch(`/api/users/${id}`);
-  return await response.json() as User;
-}
-```
+**Example:** Ask it to verify that a TypeScript API client matches the C# request/response DTOs, including nullability, enum values, and error responses.
 
 ---
 
-## 29. What is the role of the `github.copilot.advanced.inlineSuggestCount` setting?
+## 29. Which customization features help Copilot follow project conventions?
 
-**Purpose:** Controls how many alternative suggestions Copilot generates.
+Use documented customization mechanisms instead of relying on undocumented editor settings. Depending on the Copilot surface, these can include:
+- Repository-wide and path-specific custom instructions.
+- Reusable prompt files.
+- Custom agents and agent skills.
+- MCP servers for approved external tools and data.
 
-```json
-{
-  "github.copilot.advanced": {
-    "inlineSuggestCount": 3
-  }
-}
-```
+Choose the smallest mechanism that fits the need: instructions for persistent guidance, prompt files for repeatable tasks, agents for specialized workflows, and MCP for external tool access.
 
-**Behavior:**
-* Default: 1 (show best suggestion)
-* 3: Generate 3 alternatives, rank them, show best
-* 10: More options (slower but potentially better)
-
-**Trade-offs:**
-| Count | Latency | Quality | Use Case |
-|-------|---------|---------|----------|
-| 1 | ~1s | Good | Fast coding |
-| 3 | ~2s | Better | Normal use |
-| 10 | ~4s | Best | Complex algorithms |
-
-**Cycling through suggestions:**
-* `Alt + ]` - Next suggestion
-* `Alt + [` - Previous suggestion
+See the [Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet).
 
 ---
 
 ## 30. How do you configure Copilot to respect your team's coding standards?
 
-**Multi-layered approach:**
+Use repository custom instructions for guidance that should apply consistently. A common repository-wide file is `.github/copilot-instructions.md`; path-specific instructions can live under `.github/instructions/`. Prompt files and custom agents are useful for repeatable tasks and specialized workflows.
 
-**1. EditorConfig:**
+`.editorconfig` remains useful for editor and formatter conventions, but do not assume it replaces Copilot instructions or that every Copilot surface interprets it as an instruction source.
 
-```ini
-# .editorconfig
-[*.cs]
-indent_style = space
-indent_size = 4
-dotnet_naming_rule.private_fields.severity = error
-dotnet_naming_rule.private_fields.symbols = private_fields
-dotnet_naming_rule.private_fields.style = underscore_prefix
+**Example repository instruction:**
+
+```markdown
+# .github/copilot-instructions.md
+
+- Target .NET 10 and use the repository's existing architectural patterns.
+- Pass CancellationToken to asynchronous I/O methods.
+- Keep controllers thin and put business rules in application services.
+- Add or update NUnit tests for behavior changes.
+- Do not introduce new dependencies without explaining the trade-off.
 ```
 
-Copilot reads `.editorconfig` and adapts formatting.
-
-**2. Code examples in workspace:**
-
-```csharp
-// Keep exemplar files open that demonstrate standards
-// Copilot learns from them
-
-// Good example file: Services/ExampleService.cs
-public class ExampleService : IExampleService
-{
-    private readonly ILogger<ExampleService> _logger;
-    
-    public ExampleService(ILogger<ExampleService> logger)
-    {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-    }
-    
-    public async Task<Result<User>> GetUserAsync(int id, CancellationToken cancellationToken)
-    {
-        // Team standard: Use Result<T> pattern
-        // Team standard: Always include CancellationToken
-        // Team standard: Validate parameters
-    }
-}
-```
-
-**3. Instruction comments:**
-
-```csharp
-// TEAM STANDARD: All public methods must have XML comments
-// TEAM STANDARD: Use Result<T> for error handling, not exceptions
-// TEAM STANDARD: Inject ILogger<T> for logging
-
-/// <summary>
-/// Creates a new user account
-/// </summary>
-public async Task<Result<User>> CreateUserAsync(CreateUserDto dto)
-{
-    // Copilot now knows to follow these patterns
-}
-```
-
-**4. Custom Copilot instructions (if using Enterprise):**
-
-```json
-{
-  "github.copilot.instructions": [
-    "Always use var for local variables",
-    "Prefer async/await over Task.Result",
-    "Use guard clauses for validation",
-    "Log errors with structured logging"
-  ]
-}
-```
+See [custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions).
 
 ---
 
@@ -736,150 +438,41 @@ public async Task CreateUser_ValidatesNameLength(string name, bool expectedSucce
 
 ---
 
-## 32. What is Copilot's approach to handling breaking changes in dependencies?
+## 32. How do you use Copilot during a framework or dependency upgrade?
 
-**Scenario:** Your project upgrades from . NET 6 to . NET 8.
+Give Copilot the current and target framework versions, relevant migration notes, project files, affected APIs, and test failures. Ask it to identify breaking changes before proposing edits, then migrate in small groups and run the appropriate tests after each step.
 
-**Copilot's limitations:**
-* May suggest . NET 6 patterns if most training data is older
-* Doesn't automatically know your `TargetFramework`
+Do not assume Copilot automatically knows the target framework or that `WebApplication.CreateBuilder` replaced `Host.CreateDefaultBuilder`. The generic host remains relevant; `WebApplication.CreateBuilder` is the web-app builder that adds ASP.NET Core web-host defaults.
 
-**Solutions:**
-**1. Explicit version context:**
+**Example prompt:**
 
-```csharp
-// Using .NET 8 features
-// Target: .NET 8.0
-// Use TimeProvider instead of DateTime for testability
-
-public class OrderService
-{
-    private readonly TimeProvider _timeProvider;
-    
-    // Copilot will now use .NET 8 patterns
-}
-```
-
-**2. Open migration guides:**
-Open a file with . NET 8 migration notes:
-
-```markdown
-# .NET 8 Migration Notes
-- Use TimeProvider instead of ISystemClock
-- WebApplicationBuilder replaces Host.CreateDefaultBuilder
-- Minimal APIs are preferred over Controllers
-```
-
-**3. Show examples:**
-
-```csharp
-// .NET 8 example - Use this pattern for all services
-var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddSingleton(TimeProvider.System);
-
-// Now when you ask Copilot to create a new service,
-// it will follow this pattern
-```
+> Review this project for a .NET 8 to .NET 10 upgrade. First list obsolete APIs and breaking changes with file references. Do not edit files until I approve the migration plan.
 
 ---
 
-## 33. How does Copilot's caching mechanism work, and how can you leverage it?
+## 33. How does context caching affect GitHub Copilot sessions?
 
-**Caching layers:**
+Some Copilot experiences use prompt/context caching so repeated context does not need to be processed from scratch on every request. The exact behavior, duration, and billing treatment depend on the model and product surface.
 
-**1. Local completion cache (30s-2m):**
+Do not claim fixed cache TTLs, shared cross-user response caches, or that editing any file always invalidates a specific cache. GitHub documents that switching models or leaving a session idle can invalidate reusable context in some workflows.
 
-```csharp
-// If you type the same pattern twice quickly:
-public void Method1() { var x = 1; }
-public void Method2() { var x = 1; } // ← Served from cache, instant
-```
-
-**2. Context hash cache:**
-
-```
-When context (open files + recent edits) remains same:
-- Hash: abc123def456
-- Cached suggestions: [...] 
-- TTL: 5 minutes
-```
-
-**3. Model response cache:**
-Similar prompts across users (anonymized) may share cache.
-
-**Leveraging cache for speed:**
-
-```csharp
-// Generate multiple similar methods:
-public async Task<User> GetUserAsync(int id) { }
-// Cache warms up with pattern
-
-public async Task<Order> GetOrderAsync(int id) { } // Fast (similar pattern)
-public async Task<Product> GetProductAsync(int id) { } // Very fast (cache hit)
-```
-
-**Cache invalidation:**
-* File edit
-* Different context window
-* Model version update
-* Explicit clear: Reload VS Code window
+See [Optimizing AI usage with GitHub Copilot](https://docs.github.com/en/copilot/tutorials/optimize-ai-usage).
 
 ---
 
-## 34. Describe how to use Copilot for legacy code modernization at scale
+## 34. How should you use Copilot to modernize a large legacy codebase?
 
-**Real-world scenario:** Modernize 100+ files from . NET Framework to . NET 8
+Treat modernization as a controlled engineering project, not a single prompt over hundreds of files.
 
-**Systematic approach:**
+1. Inventory the solution, target frameworks, dependencies, and current tests.
+2. Define a migration plan and a small vertical slice.
+3. Give the agent the relevant source files, migration guidance, and acceptance criteria.
+4. Ask it to make one bounded change at a time.
+5. Review the diff, run builds and tests, and inspect security-sensitive changes.
+6. Expand to the next slice only after the previous one is verified.
+7. Keep a human reviewer responsible for architecture, compatibility, and production rollout.
 
-**Step 1: Create migration template**
+Agent mode can help with multi-step edits, but generated changes still require normal code review and verification. See [Using agent mode in your IDE](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode).
 
-```csharp
-// BEFORE (.NET Framework)
-using System.Web.Mvc;
+---
 
-public class UserController : Controller
-{
-    public ActionResult Index()
-    {
-        var users = db.Users.ToList();
-        return View(users);
-    }
-}
-
-// AFTER (.NET 8)
-using Microsoft.AspNetCore.Mvc;
-
-[ApiController]
-[Route("api/[controller]")]
-public class UserController : ControllerBase
-{
-    private readonly IUserRepository _repo;
-    
-    public UserController(IUserRepository repo) => _repo = repo;
-    
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<User>>> GetUsers()
-    {
-        var users = await _repo.GetAllAsync();
-        return Ok(users);
-    }
-}
-```
-
-**Step 2: Use Copilot Agent for batch processing**
-
-```
-@workspace /agent Migrate all controllers in /Controllers folder 
-from .NET Framework MVC to .NET 8 Web API following the pattern 
-in MigrationTemplate.cs
-```
-
-**Step 3: Iterative verification**
-```csharp
-// After each migration, ask:
-@workspace Analyze the migrated UserController for:
-1. Missing async/await conversions
-2. Removed dependency injection
-3. Breaking API changes
-4. Security vulnerabilities introduced
