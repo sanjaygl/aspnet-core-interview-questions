@@ -275,3 +275,40 @@ public class PaymentService(IHttpClientFactory factory)
     }
 }
 ```
+
+---
+
+### Q9. Create an Order API controller with dependency injection and asynchronous actions.
+
+**What the interviewer is checking:** REST conventions, controller responsibilities, dependency injection, asynchronous I/O, status codes, and DTO usage.
+
+**Example:**
+
+```csharp
+[ApiController]
+[Route("api/[controller]")]
+public sealed class OrdersController : ControllerBase
+{
+    private readonly IOrderService _orders;
+
+    public OrdersController(IOrderService orders) => _orders = orders;
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<OrderResponse>> GetById(int id, CancellationToken cancellationToken)
+    {
+        var order = await _orders.GetByIdAsync(id, cancellationToken);
+        return order is null ? NotFound() : Ok(order);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<OrderResponse>> Create(
+        CreateOrderRequest request,
+        CancellationToken cancellationToken)
+    {
+        var created = await _orders.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+}
+```
+
+Register the service in the composition root (for example, `builder.Services.AddScoped<IOrderService, OrderService>();`). Keep business rules in the application/service layer, validate request DTOs, and pass the request cancellation token to asynchronous dependencies. The example assumes the service and DTO types are defined elsewhere.
