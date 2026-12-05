@@ -3474,18 +3474,17 @@ public class ApiOptimization
     {
         try
         {
-            // Parallel execution
-            // Task.WhenAll is required here; awaiting a tuple of Tasks is not a
-        // built-in C# operation. Keep these calls independent and concurrent.
-        var profileTask = GetUserProfileAsync(userId);
-        var ordersTask = GetUserOrdersAsync(userId);
-        var preferencesTask = GetUserPreferencesAsync(userId);
+            // Parallel execution. Task.WhenAll is required here; C# does not
+            // provide a built-in await operation for a tuple of Tasks.
+            var profileTask = GetUserProfileAsync(userId);
+            var ordersTask = GetUserOrdersAsync(userId);
+            var preferencesTask = GetUserPreferencesAsync(userId);
 
-        await Task.WhenAll(profileTask, ordersTask, preferencesTask);
+            await Task.WhenAll(profileTask, ordersTask, preferencesTask);
 
-        var profile = await profileTask;
-        var orders = await ordersTask;
-        var preferences = await preferencesTask;
+            var profile = await profileTask;
+            var orders = await ordersTask;
+            var preferences = await preferencesTask;
 
             return new UserDetailsResponse
             {
