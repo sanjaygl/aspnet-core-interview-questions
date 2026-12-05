@@ -302,9 +302,11 @@ WHERE NOT EXISTS
 );
 ```
 
+**NULL-semantics note:** The `NOT EXISTS` alternative does not automatically exclude an outer row whose `department_id` is `NULL`. Since `NULL = NULL` is not true, no matching department is found and that employee passes `NOT EXISTS`. Add `AND e.department_id IS NOT NULL` if unknown department IDs must be excluded.
+
 ### Interview Point
 
-> **If a `NOT IN` list or subquery contains `NULL`, comparisons can evaluate to `UNKNOWN`, causing `NOT IN` to return no expected matches. `NOT EXISTS` is generally safer when `NULL` values are possible.**
+> **If a `NOT IN` list or subquery contains `NULL`, comparisons can evaluate to `UNKNOWN`, causing `NOT IN` to filter out otherwise nonmatching values. `NOT EXISTS` avoids that subquery-`NULL` trap, but outer `NULL` values need an explicit business-rule decision.**
 
 
 ## 9. How do you find employees earning more than their department average?
@@ -483,7 +485,7 @@ The inner query first finds the salary values that occur on more than one row. U
 SELECT salary
 FROM dbo.Employees
 GROUP BY salary
-HAVING COUNT(employee_name) > 1;
+HAVING COUNT(*) > 1;
 ```
 
 This returns the duplicate salary values.
