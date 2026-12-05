@@ -39,30 +39,26 @@ public class TwoSumSolution
     /// </summary>
     public int[] TwoSum(int[] nums, int target)
     {
-        // Dictionary stores: Key = number value, Value = index
-        // This allows O(1) lookup time to find complement
+        ArgumentNullException.ThrowIfNull(nums);
+
+        // Dictionary stores each previously seen value and its first index.
         var seen = new Dictionary<int, int>();
 
         for (int i = 0; i < nums.Length; i++)
         {
-            int complement = target - nums[i];
-            
-            // Check if complement exists in our seen dictionary
-            // If yes, we found the pair! Return both indices
-            if (seen.ContainsKey(complement))
+            // Use long so target - nums[i] cannot overflow an int.
+            long complement = (long)target - nums[i];
+            if (complement >= int.MinValue &&
+                complement <= int.MaxValue &&
+                seen.TryGetValue((int)complement, out int previousIndex))
             {
-                return new int[] { seen[complement], i };
+                return new[] { previousIndex, i };
             }
-            
-            // Store current number and its index for future lookups
-            // Use TryAdd to handle duplicate values gracefully
-            if (!seen.ContainsKey(nums[i]))
-            {
-                seen[nums[i]] = i;
-            }
+
+            seen.TryAdd(nums[i], i);
         }
-        
-        // No solution found
+
+        // No solution found.
         return Array.Empty<int>();
     }
 
@@ -188,7 +184,7 @@ public class UniqueCharFinder
     /// <summary>
     /// Finds first non-repeating character
     /// Time Complexity: O(n) - Two passes through string
-    /// Space Complexity: O(1) - Fixed size (26 letters max)
+    /// Space Complexity: O(k), where k is the number of distinct UTF-16 char values
     /// </summary>
     public char? FindFirstUniqueChar(string s)
     {
@@ -238,9 +234,9 @@ public class UniqueCharFinder
 public class TopKFrequent
 {
     /// <summary>
-    /// Returns K most frequent elements
-    /// Time Complexity: O(n log k) - Using min heap
-    /// Space Complexity: O(n) - Dictionary for counting
+    /// Returns K most frequent elements.
+    /// Sorting version: O(n + u log u); heap version: O(n + u log k),
+    /// where u is the number of distinct values. Both use O(u) counting space.
     /// </summary>
     public int[] TopKFrequentElements(int[] nums, int k)
     {
@@ -3254,57 +3250,58 @@ public class BatchProcessor
 /// </summary>
 public class BankAccount
 {
+    private static long _nextLockOrder;
     private decimal _balance;
-    private readonly object _lock = new object();
+
+    // Every account operation and transfer must use this same lock.
+    internal object SyncRoot { get; } = new object();
+    internal long LockOrder { get; } = Interlocked.Increment(ref _nextLockOrder);
+    internal decimal BalanceWhileLocked
+    {
+        get => _balance;
+        set => _balance = value;
+    }
 
     public int AccountId { get; }
     public decimal Balance
     {
         get
         {
-            lock (_lock)
-            {
+            lock (SyncRoot)
                 return _balance;
-            }
         }
     }
 
     public BankAccount(int accountId, decimal initialBalance)
     {
+        if (initialBalance < 0)
+            throw new ArgumentOutOfRangeException(nameof(initialBalance));
+
         AccountId = accountId;
         _balance = initialBalance;
     }
 
-    /// <summary>
-    /// Thread-safe deposit
-    /// </summary>
     public void Deposit(decimal amount)
     {
         if (amount <= 0)
-            throw new ArgumentException("Amount must be positive");
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be positive.");
 
-        lock (_lock)
-        {
+        lock (SyncRoot)
             _balance += amount;
-        }
     }
 
-    /// <summary>
-    /// Thread-safe withdrawal
-    /// </summary>
     public bool Withdraw(decimal amount)
     {
         if (amount <= 0)
-            throw new ArgumentException("Amount must be positive");
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be positive.");
 
-        lock (_lock)
+        lock (SyncRoot)
         {
-            if (_balance >= amount)
-            {
-                _balance -= amount;
-                return true;
-            }
-            return false;
+            if (_balance < amount)
+                return false;
+
+            _balance -= amount;
+            return true;
         }
     }
 }
@@ -3312,40 +3309,35 @@ public class BankAccount
 public class BankingService
 {
     /// <summary>
-    /// Transfer money between accounts - thread-safe, deadlock-free
-    /// Key: Always lock accounts in consistent order (by AccountId)
-    /// Time Complexity: O(1)
+    /// Transfers money atomically and avoids deadlocks by acquiring each
+    /// account's private synchronization object in a stable per-instance order.
     /// </summary>
     public bool Transfer(BankAccount from, BankAccount to, decimal amount)
     {
-        if (from == null || to == null)
-            throw new ArgumentNullException();
+        ArgumentNullException.ThrowIfNull(from);
+        ArgumentNullException.ThrowIfNull(to);
 
+        if (ReferenceEquals(from, to))
+            throw new ArgumentException("Cannot transfer to the same account.", nameof(to));
         if (amount <= 0)
-            throw new ArgumentException("Amount must be positive");
+            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be positive.");
 
-        if (from.AccountId == to.AccountId)
-            throw new ArgumentException("Cannot transfer to same account");
+        // Do not lock the account objects themselves: Deposit, Withdraw, and
+        // Balance all synchronize on SyncRoot. The unique LockOrder also avoids
+        // relying on AccountId being unique in this in-memory example.
+        var first = from.LockOrder < to.LockOrder ? from : to;
+        var second = ReferenceEquals(first, from) ? to : from;
 
-        // CRITICAL: Lock in consistent order to prevent deadlock
-        // Always lock lower AccountId first
-        var firstLock = from.AccountId < to.AccountId ? from : to;
-        var secondLock = from.AccountId < to.AccountId ? to : from;
-
-        lock (firstLock)
+        lock (first.SyncRoot)
+        lock (second.SyncRoot)
         {
-            lock (secondLock)
-            {
-                // Check sufficient balance
-                if (from.Balance >= amount)
-                {
-                    // Perform transfer atomically
-                    from.Withdraw(amount);
-                    to.Deposit(amount);
-                    return true;
-                }
+            if (from.BalanceWhileLocked < amount)
                 return false;
-            }
+
+            // Update both balances while both account locks are held.
+            from.BalanceWhileLocked -= amount;
+            to.BalanceWhileLocked += amount;
+            return true;
         }
     }
 
@@ -3464,6 +3456,9 @@ public class ApiOptimization
     /// Total time = slowest call time
     /// Time Complexity: O(1) in terms of sequential operations
     /// </summary>
+    // EF Core warning: never run concurrent operations on the same DbContext.
+    // This parallel pattern is safe only when each operation uses an independent
+    // DbContext/connection (or calls independent external services).
     public async Task<UserDetailsResponse> GetUserDetailsParallel(int userId)
     {
         // Start all calls simultaneously - don't await yet
@@ -3493,11 +3488,17 @@ public class ApiOptimization
         try
         {
             // Parallel execution
-            var (profile, orders, preferences) = await (
-                GetUserProfileAsync(userId),
-                GetUserOrdersAsync(userId),
-                GetUserPreferencesAsync(userId)
-            );
+            // Task.WhenAll is required here; awaiting a tuple of Tasks is not a
+        // built-in C# operation. Keep these calls independent and concurrent.
+        var profileTask = GetUserProfileAsync(userId);
+        var ordersTask = GetUserOrdersAsync(userId);
+        var preferencesTask = GetUserPreferencesAsync(userId);
+
+        await Task.WhenAll(profileTask, ordersTask, preferencesTask);
+
+        var profile = await profileTask;
+        var orders = await ordersTask;
+        var preferences = await preferencesTask;
 
             return new UserDetailsResponse
             {
