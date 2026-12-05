@@ -23,7 +23,7 @@ Use the learning paths below to move from fundamentals to senior-level design di
 | Access modifiers | [Access Modifiers](docs/CSharp/c-sharp-access-modifiers-complete-guide.md) |
 | Records and modern C# | [Records](docs/CSharp/c-sharp-records-complete-guide.md) |
 | Strings and equality | [string vs StringBuilder](docs/CSharp/string-vs-string-builder-interview.md), [== vs Equals](docs/CSharp/operator-vs-equals-interview.md) |
-| Reflection, iterators and extension methods | [Reflection](docs/CSharp/reflection-interview.md), [yield](docs/CSharp/yield-keyword-interview.md), [Extension Methods](docs/CSharp/c-sharp-extension-methods-guide.md) |
+| Reflection, iterators and extension methods | [Reflection](docs/CSharp/reflection-interview.md), [yield](docs/CSharp/yield-keyword-interview.md), [Extension Methods](docs/CSharp/c-sharp-extension-methods-guide.md), [project interview scenario](docs/CSharp/extension-methods-interview.md) |
 
 ### 2. Object-oriented programming, collections and language features
 
