@@ -1310,16 +1310,21 @@ public class TaskCancellation
     /// <summary>
     /// Example with timeout cancellation
     /// </summary>
-    public async Task<string> FetchDataWithTimeout(string url, int timeoutSeconds = 30)
+    public async Task<string> FetchDataWithTimeout(
+        HttpClient httpClient,
+        string url,
+        int timeoutSeconds = 30)
     {
-        // Create CancellationTokenSource with timeout
+        ArgumentNullException.ThrowIfNull(httpClient);
+        if (timeoutSeconds <= 0)
+            throw new ArgumentOutOfRangeException(nameof(timeoutSeconds));
+
+        // Create CancellationTokenSource with timeout.
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeoutSeconds));
-        
+
         try
         {
-            var httpClient = new HttpClient();
-            
-            // Pass cancellation token to async operation
+            // Reuse an injected HttpClient (typically supplied by IHttpClientFactory).
             var response = await httpClient.GetStringAsync(url, cts.Token);
             return response;
         }
@@ -1442,8 +1447,8 @@ public class TaskCancellation
     /// </summary>
     public async Task ManualCancellationExample()
     {
-        var cts = new CancellationTokenSource();
-        
+        using var cts = new CancellationTokenSource();
+
         // Start long-running task
         var task = Task.Run(async () =>
         {
@@ -1738,12 +1743,12 @@ public class FileProcessor
     }
 
     /// <summary>
-    /// Modern async enumerable approach (.NET Core 3.0+)
+    /// Modern async enumerable approach (.NET 7+)
     /// </summary>
     public async Task ProcessFileWithAsyncEnumerable(string filePath)
     {
-        // File.ReadLinesAsync returns IAsyncEnumerable
-        // Streams lines one at a time
+        // File.ReadLinesAsync (.NET 7+) returns IAsyncEnumerable<string>
+        // and streams lines one at a time.
         await foreach (var line in File.ReadLinesAsync(filePath))
         {
             ProcessLine(line, 0);
@@ -1808,6 +1813,8 @@ public class FileProcessor
     /// </summary>
     public async Task<Dictionary<string, decimal>> ProcessLargeCsvFile(string csvPath)
     {
+        // This comma-split example is for simple, unquoted CSV only. Use a
+        // standards-compliant CSV library for quoted commas or multiline fields.
         var results = new Dictionary<string, decimal>();
         
         using var reader = new StreamReader(csvPath);
