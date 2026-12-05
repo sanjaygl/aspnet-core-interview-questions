@@ -874,15 +874,21 @@ public class ParallelismLimiter
     // Real-world example: Processing API calls with rate limiting
     public async Task<List<ApiResponse>> ProcessApiCallsWithLimit(
         List<int> userIds,
-        int maxConcurrent = 5)
+        HttpClient httpClient,
+        int maxConcurrent = 5,
+        CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(userIds);
+        ArgumentNullException.ThrowIfNull(httpClient);
+        if (maxConcurrent < 1)
+            throw new ArgumentOutOfRangeException(nameof(maxConcurrent));
+
         using var semaphore = new SemaphoreSlim(maxConcurrent);
-        var httpClient = new HttpClient();
         
         var tasks = userIds.Select(async userId =>
         {
-            await semaphore.WaitAsync();
-            
+            await semaphore.WaitAsync(cancellationToken);
+
             try
             {
                 Console.WriteLine($"Processing user {userId} at {DateTime.Now:HH:mm:ss.fff}");
@@ -3076,29 +3082,23 @@ public class BatchProcessor
     public async Task ProcessInBatches<T>(
         List<T> records,
         int batchSize,
-        Func<List<T>, Task> processFunc)
+        Func<List<T>, Task> processFunc,
+        CancellationToken cancellationToken = default)
     {
-        // Validate inputs
-        if (records == null || records.Count == 0)
-            return;
+        ArgumentNullException.ThrowIfNull(records);
+        ArgumentNullException.ThrowIfNull(processFunc);
+        if (batchSize < 1)
+            throw new ArgumentOutOfRangeException(nameof(batchSize));
 
-        // Calculate number of batches
-        int totalBatches = (int)Math.Ceiling(records.Count / (double)batchSize);
-
-        for (int i = 0; i < totalBatches; i++)
+        int totalBatches = (records.Count + batchSize - 1) / batchSize;
+        for (int offset = 0, batchNumber = 1; offset < records.Count; offset += batchSize, batchNumber++)
         {
-            // Extract batch using Skip and Take
-            // Skip: skips i * batchSize items
-            // Take: takes next batchSize items
-            var batch = records
-                .Skip(i * batchSize)
-                .Take(batchSize)
-                .ToList();
+            cancellationToken.ThrowIfCancellationRequested();
 
-            // Process batch
+            var batch = records.Skip(offset).Take(batchSize).ToList();
             await processFunc(batch);
 
-            Console.WriteLine($"Processed batch {i + 1}/{totalBatches}");
+            Console.WriteLine($"Processed batch {batchNumber}/{totalBatches}");
         }
     }
 
@@ -3111,6 +3111,11 @@ public class BatchProcessor
         int batchSize,
         Func<List<T>, Task> processFunc)
     {
+        ArgumentNullException.ThrowIfNull(records);
+        ArgumentNullException.ThrowIfNull(processFunc);
+        if (batchSize < 1)
+            throw new ArgumentOutOfRangeException(nameof(batchSize));
+
         // Chunk automatically divides into batches
         var batches = records.Chunk(batchSize);
 
@@ -3173,6 +3178,11 @@ public class BatchProcessor
         Func<List<T>, Task> processFunc,
         IProgress<int> progress = null)
     {
+        ArgumentNullException.ThrowIfNull(records);
+        ArgumentNullException.ThrowIfNull(processFunc);
+        if (batchSize < 1)
+            throw new ArgumentOutOfRangeException(nameof(batchSize));
+
         int totalBatches = (int)Math.Ceiling(records.Count / (double)batchSize);
         int processedBatches = 0;
 
