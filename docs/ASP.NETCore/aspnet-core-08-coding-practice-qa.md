@@ -116,7 +116,21 @@ app.MapPost("/customers/{customerId}/orders", async (
     var validationContext = new ValidationContext(request);
     var errors = new List<ValidationResult>();
     if (!Validator.TryValidateObject(request, validationContext, errors, true))
-        return Results.ValidationProblem(errors.ToDictionary(e => e.MemberNames.First(), e => new[] { e.ErrorMessage! }));
+    {
+        var validationErrors = errors
+            .SelectMany(error => error.MemberNames.DefaultIfEmpty(string.Empty)
+                .Select(member => new
+                {
+                    Member = member,
+                    Message = error.ErrorMessage ?? "The supplied value is invalid."
+                }))
+            .GroupBy(error => error.Member)
+            .ToDictionary(
+                group => group.Key,
+                group => group.Select(error => error.Message).ToArray());
+
+        return Results.ValidationProblem(validationErrors);
+    }
 
     var order = new Order { CustomerId = customerId, CustomerName = request.CustomerName, Quantity = request.Quantity };
     db.Orders.Add(order);
@@ -212,6 +226,10 @@ app.MapPost("/orders/{id}/notify", (int id, IBackgroundTaskQueue queue) =>
     queue.Enqueue(async ct => await SendNotificationAsync(id, ct)); // fire-and-forget, processed in the background
     return Results.Accepted();
 });
+
+// Teaching example only: this queue is in-memory and unbounded. A process restart
+// loses queued work, and sustained producers can grow memory usage. Use a bounded
+// channel with backpressure or a durable broker for production workloads.
 ```
 
 ---
@@ -243,6 +261,8 @@ app.MapGet("/search", SearchHandler).RequireRateLimiting("search-policy");
 ---
 
 ### Q8. Configure `IHttpClientFactory` with a named client and a Polly retry policy attached.
+
+**Version note:** The following uses the Polly v7 `AddPolicyHandler` integration (`Microsoft.Extensions.Http.Polly`). For new applications using Polly v8, prefer the `Microsoft.Extensions.Http.Resilience` integration and its `AddResilienceHandler` API.
 
 **Answer:**
 ```csharp
