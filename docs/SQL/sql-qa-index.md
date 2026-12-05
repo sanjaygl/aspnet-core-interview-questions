@@ -122,3 +122,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 **Scope boundary:** Keep only supplementary questions here (for example, table-valued parameters or provider-specific scenarios) when they add a distinct angle. If a question is a duplicate of a core topic or File 4 exercise, move its unique variation into the canonical file and remove the repeated wording.
 
 Focused practical questions not repeated in the core topic guides, including stored-procedure tuning, table-valued parameters, NULL handling, and applied SQL scenarios.
+
+## Additional scenario practice
+
+- [SQL production troubleshooting and interview scenarios](../sql-interview-questions-guide.md) — 25 applied scenarios covering concurrency, query behavior, production performance, data integrity, and dynamic SQL safety.
