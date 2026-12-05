@@ -1151,9 +1151,11 @@ Use `PostConfigure` for computed values, defaults, or transformations that apply
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
+// WebApplication.CreateBuilder already configures appsettings.json
+// with reload-on-change. Add the flag for additional JSON files:
 builder.Configuration.AddJsonFile(
-    "appsettings.json",
-    optional: false,
+    "feature-settings.json",
+    optional: true,
     reloadOnChange: true);
 
 builder.Services.Configure<FeatureOptions>(
