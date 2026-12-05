@@ -1141,6 +1141,37 @@ Use `PostConfigure` for computed values, defaults, or transformations that apply
 
 - **In interviews**, be ready to explain the three option interfaces, their lifetimes and use cases, why Options Pattern is preferred over IConfiguration, how to validate options, and how to handle environment-specific configuration
 
+
+## How do you reload configuration without restarting an ASP.NET Core application?
+
+**Short answer:** Configure a reload-capable provider and consume changing settings through `IOptionsMonitor<T>` when the consumer needs to observe updates.
+
+**Example:**
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddJsonFile(
+    "appsettings.json",
+    optional: false,
+    reloadOnChange: true);
+
+builder.Services.Configure<FeatureOptions>(
+    builder.Configuration.GetSection("FeatureOptions"));
+
+public sealed class FeatureOptions
+{
+    public bool Enabled { get; set; }
+}
+
+public sealed class FeatureService(IOptionsMonitor<FeatureOptions> options)
+{
+    public bool IsEnabled => options.CurrentValue.Enabled;
+}
+```
+
+For a file provider that supports change notifications, `reloadOnChange: true` reloads values when the file changes. `IOptionsMonitor<T>` exposes the current value and supports change notifications, making it suitable for singleton services. `IOptionsSnapshot<T>` is scoped and is generally used when a request should see a consistent options snapshot. Not every configuration provider supports reload; environment variables and command-line arguments do not automatically become live-updating sources.
+
 ---
 
 **Master Configuration and the Options Pattern to build flexible, maintainable, and production-ready ASP.NET Core applications!** 🚀
