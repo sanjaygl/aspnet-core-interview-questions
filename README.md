@@ -106,7 +106,7 @@ Start with the [ASP.NET Core senior-level Q&A index](docs/ASP.NETCore/aspnet-cor
 The repository also contains useful material outside the main .NET backend learning path. These collections remain intentionally separate:
 
 - [Angular interview guide and Q&A index](docs/Angular/angular-qa-index.md), including [production integration and UI scenarios](docs/Angular/angular-09-production-integration-ui-scenarios-qa.md)
-- [React interview guide](docs/React/README.md) and [React Q&A index](docs/React/README.md)
+- [React interview guide and topic index](docs/React/README.md), including [practical coding and senior scenarios](docs/React/react-08-practical-and-senior-scenarios.md)
 - [GitHub Copilot interview guide](docs/copilot-interview-questions-guide.md)
 - [Angular sample application](src/AngularApp/README.md)
 - [API sample project](src/API/README.md)
@@ -116,7 +116,6 @@ The repository also contains useful material outside the main .NET backend learn
 ```text
 docs/
   ASP.NETCore/       Detailed framework guides
-  AspNetCore/        Senior-level question-and-answer series
   CSharp/            C# topic guides and interview questions
   LINQ/              LINQ and EF Core Q&A series
   SQL/               SQL interview series and practice schema
