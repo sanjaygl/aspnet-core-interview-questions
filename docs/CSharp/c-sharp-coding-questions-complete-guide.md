@@ -1908,38 +1908,21 @@ public class SpanCsvParser
     /// </summary>
     public List<string> ParseCsvLineWithSpan(string csvLine)
     {
+        ArgumentNullException.ThrowIfNull(csvLine);
         var result = new List<string>();
-        
-        // Convert string to Span<char> - no allocation, just a view
         ReadOnlySpan<char> span = csvLine.AsSpan();
-        
+
         int start = 0;
-        
-        // Iterate through span
-        for (int i = 0; i < span.Length; i++)
+        for (int i = 0; i <= span.Length; i++)
         {
-            if (span[i] == ',')
+            // Include the final field even when the input is empty or ends in a comma.
+            if (i == span.Length || span[i] == ',')
             {
-                // Slice: Creates view of substring without allocating new string
-                ReadOnlySpan<char> field = span.Slice(start, i - start);
-                
-                // Trim whitespace using Span (no allocation)
-                field = field.Trim();
-                
-                // Convert to string only when needed
-                result.Add(field.ToString());
-                
+                result.Add(span.Slice(start, i - start).Trim().ToString());
                 start = i + 1;
             }
         }
-        
-        // Add last field
-        if (start < span.Length)
-        {
-            ReadOnlySpan<char> lastField = span.Slice(start);
-            result.Add(lastField.Trim().ToString());
-        }
-        
+
         return result;
     }
 
@@ -1948,27 +1931,19 @@ public class SpanCsvParser
     /// </summary>
     public List<string> ParseCsvLineOptimized(string csvLine)
     {
+        ArgumentNullException.ThrowIfNull(csvLine);
         var result = new List<string>();
         ReadOnlySpan<char> span = csvLine.AsSpan();
-        
+
         int pos;
-        // IndexOf on Span - highly optimized, SIMD-accelerated
         while ((pos = span.IndexOf(',')) >= 0)
         {
-            // Slice extracts field - zero allocation
-            var field = span.Slice(0, pos);
-            result.Add(field.Trim().ToString());
-            
-            // Move to next field
+            result.Add(span.Slice(0, pos).Trim().ToString());
             span = span.Slice(pos + 1);
         }
-        
-        // Add remaining field
-        if (span.Length > 0)
-        {
-            result.Add(span.Trim().ToString());
-        }
-        
+
+        // Always add the final field, including an empty trailing field.
+        result.Add(span.Trim().ToString());
         return result;
     }
 
@@ -2065,21 +2040,21 @@ public class SpanCsvParser
     /// </summary>
     public UserRecord ParseUserCsv(string csvLine)
     {
+        ArgumentNullException.ThrowIfNull(csvLine);
         ReadOnlySpan<char> span = csvLine.AsSpan();
-        
-        // Find first comma - ID field
+
         int comma1 = span.IndexOf(',');
-        int id = int.Parse(span.Slice(0, comma1));
+        if (comma1 < 0 || !int.TryParse(span.Slice(0, comma1).Trim(), out int id))
+            throw new FormatException("Expected a numeric ID followed by name and email.");
+
         span = span.Slice(comma1 + 1);
-        
-        // Find second comma - Name field
         int comma2 = span.IndexOf(',');
+        if (comma2 < 0)
+            throw new FormatException("Expected both name and email fields.");
+
         string name = span.Slice(0, comma2).Trim().ToString();
-        span = span.Slice(comma2 + 1);
-        
-        // Remaining - Email field
-        string email = span.Trim().ToString();
-        
+        string email = span.Slice(comma2 + 1).Trim().ToString();
+
         return new UserRecord { Id = id, Name = name, Email = email };
     }
 
