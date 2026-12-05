@@ -15,9 +15,9 @@ namespace System.Web.Http
     {
         public static HttpResponseMessage ReturnResponse<T>(
             this ApiController apiController,
-            object responseObject)
+            T responseObject)
         {
-            if (responseObject == null)
+            if (responseObject is null)
             {
                 var response = new HttpResponseMessage(HttpStatusCode.BadRequest);
                 throw new HttpResponseException(response);
@@ -32,7 +32,7 @@ namespace System.Web.Http
             return new HttpResponseMessage
             {
                 Content = new ObjectContent<T>(
-                    (T)Convert.ChangeType(responseObject, typeof(T)),
+                    responseObject,
                     result.Formatter,
                     result.MediaType.MediaType)
             };
