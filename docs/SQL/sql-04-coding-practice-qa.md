@@ -73,6 +73,28 @@ GROUP BY Email
 HAVING COUNT(*) > 1;
 ```
 
+This grouped query returns the duplicate key values. If the interviewer asks for the **actual duplicate rows**, use `ROW_NUMBER()` and return every row after the first one in each duplicate group:
+
+```sql
+WITH RankedCustomers AS (
+    SELECT
+        CustomerId,
+        Name,
+        Email,
+        ROW_NUMBER() OVER (
+            PARTITION BY Email
+            ORDER BY CustomerId
+        ) AS RowNum
+    FROM Customers
+)
+SELECT CustomerId, Name, Email
+FROM RankedCustomers
+WHERE RowNum > 1
+ORDER BY Email, CustomerId;
+```
+
+The columns in `PARTITION BY` define what counts as a duplicate. Change them to match the business key (for example, `Name, Email` if both columns define duplicate identity). The `ORDER BY` determines which row is retained as the first occurrence.
+
 ---
 
 ### Q5. Delete duplicate rows, keeping only one copy.
