@@ -1,6 +1,6 @@
 # LINQ + Entity Framework Core — Senior-Level Interview Questions — Index
 
-Focused on what actually gets asked at senior level — less "what is LINQ", more "what breaks in production and why." Cross-references [IEnumerable vs IQueryable](../CSharp/i-enumerable-vs-i-queryable-interview.md), [Equality operators vs Equals](../CSharp/operator-vs-equals-interview.md), and [Application deadlocks](../CSharp/deadlocks-interview.md) / [Database deadlocks](../SQL/database-deadlocks-interview.md) where relevant instead of repeating that content. Grouped into 7 files.
+Focused on what actually gets asked at senior level — less "what is LINQ", more "what breaks in production and why." Cross-references [IEnumerable vs IQueryable](../CSharp/i-enumerable-vs-i-queryable-interview.md), [Equality operators vs Equals](../CSharp/operator-vs-equals-interview.md), and [Application deadlocks](../CSharp/deadlocks-interview.md) / [Database deadlocks](../SQL/database-deadlocks-interview.md) where relevant instead of repeating that content. Grouped into 7 files. The ownership boundaries below are intentional: general LINQ behavior belongs in Files 1–2; EF Core behavior and persistence concerns belong in Files 3–5 and 7; runnable in-memory/query-composition exercises belong in File 6. When a question crosses these boundaries, keep one full explanation in its primary topic and use a short cross-reference rather than copying the same answer.
 
 ---
 
@@ -37,6 +37,8 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
     - *Cross-question:* What happens if you call `.Distinct()` on a list of a custom class that hasn't overridden `Equals`/`GetHashCode`? *(cross-reference: [Equality operators vs Equals](../CSharp/operator-vs-equals-interview.md))*
 
 ## File 3 — `linq-03-ef-core-core-concepts-qa.md`
+
+**Scope boundary:** This file owns EF Core's unit-of-work behavior, tracking, loading, migrations, and `DbContext` lifetime. General `IEnumerable<T>`/`IQueryable<T>`, deferred execution, and LINQ operator semantics remain in Files 1–2 or the linked C# guide.
 **EF Core Core Concepts (senior-level depth)**
 1. What is Change Tracking in EF Core, and how does `SaveChanges()` know what to update?
    - *Cross-question:* What does `AsNoTracking()` actually save you, and when could using it break something?
@@ -51,6 +53,8 @@ Focused on what actually gets asked at senior level — less "what is LINQ", mor
 7. What's a Shadow Property, and why would you use one instead of a real property on the entity class?
 
 ## File 4 — `linq-04-ef-core-performance-production-qa.md`
+
+**Scope boundary:** Keep database execution plans, generated SQL, EF Core query translation, tracking costs, concurrency, and database pagination here. General SQL indexing/transactions are covered by the [SQL interview index](../SQL/sql-qa-index.md); avoid reproducing their full explanations.
 **EF Core Performance & Production Concerns**
 1. How do you diagnose a slow EF Core query in production — what's your actual process?
    - *Cross-question:* How do you get EF Core to log the generated SQL, and why might the generated SQL differ from what you expected?

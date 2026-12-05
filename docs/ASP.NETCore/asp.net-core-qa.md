@@ -1,6 +1,8 @@
 # ASP.NET Core Interview Questions — Legacy Collection
 
-> **Consolidation note:** This legacy question collection overlaps with the maintained [senior-level ASP.NET Core Q&A series](./aspnetcore-qa-index.md) and focused guides in this folder. Use the index as the starting point for current study. This file is retained as an archive so that its distinct scenario questions and explanations remain available while the canonical articles are reviewed and merged.
+> **Consolidation note:** The canonical index filename is `aspnet-core-qa-index.md`; use that spelling when linking to this collection.
+>
+> **Consolidation note:** This legacy question collection overlaps with the maintained [senior-level ASP.NET Core Q&A series](./aspnet-core-qa-index.md) and focused guides in this folder. Use the index as the starting point for current study. This file is retained as an archive so that its distinct scenario questions and explanations remain available while the canonical articles are reviewed and merged.
 
 ## Canonical study paths
 

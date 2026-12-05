@@ -17,6 +17,10 @@ A focused question-and-answer series for mid-level and senior .NET developers. I
 
 For each question, give a concise explanation first, then discuss an implementation, a real production failure mode, and the trade-offs. Use the linked deep-dive guides in the root README when you need a broader walkthrough.
 
+## Topic ownership and overlap
+
+This Q&A series is the interview-oriented entry point for ASP.NET Core request handling and application-host concerns. Use the focused deep dives for full walkthroughs (middleware, DI, authentication, caching, logging, and hosting). The [REST API guide](rest-api-interview-questions-guide.md) owns HTTP/REST resource design, methods, status semantics, idempotency, and API versioning; this series owns ASP.NET Core implementation details such as controllers, Minimal APIs, model binding, filters, and framework integration. Keep one full answer in the owning guide and cross-link from the other collection.
+
 ## Related deep dives
 
 - [Middleware complete guide](../ASP.NETCore/middleware-complete-guide.md)

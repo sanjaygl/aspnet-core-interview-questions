@@ -1,6 +1,6 @@
 # SQL Interview Questions — Index
 
-Revised pass: trimmed a couple of weaker items, added a few higher-value questions that come up often (ON vs WHERE in outer joins, index seek vs scan, NOLOCK, optimistic concurrency in practice), and added **cross-questions** — the follow-up/gotcha questions an interviewer typically asks right after your first answer. Six core topic files plus one supplementary practice set.
+Revised pass: trimmed a couple of weaker items, added a few higher-value questions that come up often (ON vs WHERE in outer joins, index seek vs scan, NOLOCK, optimistic concurrency in practice), and added **cross-questions** — the follow-up/gotcha questions an interviewer typically asks right after your first answer. Six core topic files plus one supplementary practice set. The core files are the canonical explanations for SQL concepts; File 7 is reserved for additional applied questions and variants that are not already answered in Files 1–6. If a practice question tests the same concept, link to the canonical explanation and retain only a genuinely different query or scenario.
 
 ---
 
@@ -53,6 +53,8 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 13. `LAG()` and `LEAD()`. *(coding example)*
 
 ## File 4 — [SQL coding practice](sql-04-coding-practice-qa.md)
+
+**Scope boundary:** This file owns query-writing exercises and their worked SQL. Conceptual explanations of joins, grouping, window functions, indexes, and transactions stay in Files 1–3 and 5; exercises should reference those concepts instead of repeating their definitions.
 **SQL Coding / Query-Writing Questions — classic problems + extra challenge set**
 1. Find the 2nd (or Nth) highest salary without using `TOP`/`LIMIT`.
 2. Second highest salary *per department*.
@@ -116,5 +118,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 ## Supplementary practice
 
 ## File 7 — [Additional SQL interview practice](sql-07-sql-interview-questions-practice.md)
+
+**Scope boundary:** Keep only supplementary questions here (for example, table-valued parameters or provider-specific scenarios) when they add a distinct angle. If a question is a duplicate of a core topic or File 4 exercise, move its unique variation into the canonical file and remove the repeated wording.
 
 Focused practical questions not repeated in the core topic guides, including stored-procedure tuning, table-valued parameters, NULL handling, and applied SQL scenarios.

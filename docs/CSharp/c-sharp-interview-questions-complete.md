@@ -1,5 +1,7 @@
 # C# Interview Questions – Complete Guide
 
+> **Consolidation guide:** This file is the broad C# language interview collection. Use the focused guides as the canonical deep dives for [collections](c-sharp-collections-complete-guide.md), [delegates and events](c-sharp-delegates-complete-guide.md), [threading](c-sharp-threading-complete-guide.md), [extension methods](c-sharp-extension-methods-guide.md), [records](c-sharp-records-complete-guide.md), [boxing and memory layout](c-sharp-boxing-unboxing-stack-heap-guide.md), and [yield/iterators](yield-keyword-interview.md). Keep the short overview here for breadth; add new examples and advanced follow-ups to the focused guide rather than maintaining two full explanations.
+
 ## C# Basics
 
 **Q1.1. What is the default access modifier of a class in C#?**  
