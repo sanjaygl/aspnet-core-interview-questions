@@ -121,19 +121,23 @@ builder.Services.AddSignalR().AddStackExchangeRedis("redis-connection-string");
 
 Both builders configure the Generic Host foundation: dependency injection, configuration, logging, and application lifetime. `WebApplication.CreateBuilder` builds on the web hosting model and provides web-specific defaults and services, including the setup needed for Kestrel and the ASP.NET Core request pipeline. `Host.CreateApplicationBuilder` is appropriate when the application does not need ASP.NET Core's web hosting features.
 
-**Example**
+**Worker or console application**
 
 ```csharp
-// Worker or console application
-var hostBuilder = Host.CreateApplicationBuilder(args);
-hostBuilder.Services.AddHostedService<Worker>();
-using var host = hostBuilder.Build();
-await host.RunAsync();
+var builder = Host.CreateApplicationBuilder(args);
+builder.Services.AddHostedService<Worker>();
 
-// ASP.NET Core web application
-var webBuilder = WebApplication.CreateBuilder(args);
-webBuilder.Services.AddControllers();
-var app = webBuilder.Build();
+using var host = builder.Build();
+await host.RunAsync();
+```
+
+**ASP.NET Core web application**
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+
+var app = builder.Build();
 app.MapControllers();
 app.Run();
 ```
