@@ -131,8 +131,8 @@ WITH Duplicates AS (
 DELETE FROM Duplicates
 WHERE RowNum > 1;
 
--- COMMIT TRANSACTION; -- Commit only after validating the deleted rows.
--- ROLLBACK TRANSACTION; -- Use instead if the result is not as expected.
+COMMIT TRANSACTION;
+-- If validation fails before committing, run ROLLBACK TRANSACTION instead.
 ```
 
 **Where this comes up:** this exact pattern — CTE + `ROW_NUMBER()` + `DELETE`/`SELECT` on the CTE — is one of the most reused idioms in practical SQL work, not just interviews.
