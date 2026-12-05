@@ -83,6 +83,23 @@ SELECT * FROM Orders WHERE OrderDate > '2026-01-01';
 
 ---
 
+### PostgreSQL: How do you use `EXPLAIN ANALYZE` to troubleshoot a slow query?
+
+For PostgreSQL, use `EXPLAIN ANALYZE` to execute a query and inspect its actual plan and runtime statistics. Add `BUFFERS` to understand buffer reads and cache activity:
+
+```sql
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT *
+FROM public.employees
+WHERE salary > 100000;
+```
+
+Compare estimated rows with actual rows, inspect sequential and index scans, joins, sorts, and buffer activity. An index on a frequently filtered column may help, but verify the change by comparing plans and timings rather than assuming an index is always beneficial.
+
+> `EXPLAIN` shows the planned execution; `EXPLAIN ANALYZE` actually runs the statement and reports observed execution details. Use care with statements that modify data, because `EXPLAIN ANALYZE` executes them.
+
+---
+
 ### Q7. What is SARGability, and why does wrapping a column in a function break it?
 
 **Answer:**
@@ -171,4 +188,4 @@ WHERE OrderId = 42 AND RowVersion = @OriginalRowVersion;
 ### Q13. What is a Deadlock, and how does SQL Server resolve one automatically?
 
 **Answer:**
-"Two transactions each hold a lock the other needs, so both wait on each other forever. SQL Server runs a background deadlock monitor that detects the cycle and automatically kills one transaction (the 'victim,' usually the cheaper one to roll back), raising error 1205 back to that caller and letting the other proceed. The full mechanics, victim selection (`DEADLOCK_PRIORITY`), and how to diagnose/prevent deadlocks are covered in [[database-deadlock-qa]]."
+"Two transactions each hold a lock the other needs, so both wait on each other forever. SQL Server runs a background deadlock monitor that detects the cycle and automatically kills one transaction (the 'victim,' usually the cheaper one to roll back), raising error 1205 back to that caller and letting the other proceed. The full mechanics, victim selection (`DEADLOCK_PRIORITY`), and how to diagnose/prevent deadlocks are covered in [database deadlocks](database-deadlocks-interview.md)."

@@ -1644,10 +1644,10 @@ Master `yield` to write more efficient, elegant, and scalable C# code!
 ---
 
 **Related Topics:**
-- [LINQ Complete Guide](./LINQ-Complete-Guide.md)
-- [IEnumerable vs IQueryable](./IEnumerable-vs-IQueryable.md)
-- [Memory Management & Performance](./Memory-Management-Guide.md)
-- [Async Streams (IAsyncEnumerable)](./Async-Streams-Guide.md)
+- [LINQ Complete Guide](../LINQ/linq-ef-core-qa-index.md)
+- [IEnumerable vs IQueryable](i-enumerable-vs-i-queryable-interview.md)
+- [Memory Management & Performance](c-sharp-boxing-unboxing-stack-heap-guide.md)
+- [Async Streams (IAsyncEnumerable)](https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/generate-consume-asynchronous-stream)
 
 ---
 

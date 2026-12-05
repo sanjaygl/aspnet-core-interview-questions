@@ -1,6 +1,6 @@
 # Angular — Senior-Level Interview Questions — Index
 
-Same approach as the LINQ/EF Core series — skips "what is a component" trivia, focuses on what actually gets probed at senior level (change detection internals, RxJS operator differences, DI edge cases, and hands-on coding asks). Grouped into 8 files.
+Same approach as the LINQ/EF Core series — skips "what is a component" trivia, focuses on what actually gets probed at senior level (change detection internals, RxJS operator differences, DI edge cases, and hands-on coding asks). Grouped into 9 files.
 
 ---
 
@@ -106,3 +106,24 @@ Same approach as the LINQ/EF Core series — skips "what is a component" trivia,
    - *Cross-question:* What happens to an Observable's multiple-values-over-time nature when it's converted to a signal — does anything get lost?
 7. What is `linkedSignal()`, and what problem does it solve that a plain `computed()` can't (hint: resettable derived state)?
 8. Are Signals meant to replace RxJS in Angular entirely, or do they solve a different problem — how would you decide which one to reach for in a new feature?
+
+
+## File 9 — `angular-09-production-integration-ui-scenarios-qa.md`
+**Production Integration & UI Scenarios**
+1. Server-side pagination, sorting, and filtering for large datasets.
+2. Mapping backend validation errors to Reactive Forms.
+3. WebSocket integration, reconnection, and subscription lifecycle.
+4. Safe optimistic UI updates with rollback and concurrency handling.
+5. Permission-driven navigation menus (with server-side authorization).
+6. Keyboard accessibility and focus management for custom components.
+7. Bundle-size diagnosis and performance budgets.
+8. Polling with explicit overlap and cleanup behavior.
+9. Runtime localization and locale-aware rendering.
+10. Breadcrumb generation from route metadata.
+11. Drag-and-drop with persistence and accessible alternatives.
+12. Reconciling optimistic commands with concurrent real-time updates.
+
+
+## Supplementary quick reference
+
+- [Angular state management comparison](angular-09-state-management-interview-questions.md) — a concise decision guide comparing Signals, RxJS/BehaviorSubject, and NgRx. Use the focused guides above for full interview answers.

@@ -1,10 +1,10 @@
 # SQL Interview Questions — Index
 
-Revised pass: trimmed a couple of weaker items, added a few higher-value questions that come up often (ON vs WHERE in outer joins, index seek vs scan, NOLOCK, optimistic concurrency in practice), and added **cross-questions** — the follow-up/gotcha questions an interviewer typically asks right after your first answer. Still 6 files.
+Revised pass: trimmed a couple of weaker items, added a few higher-value questions that come up often (ON vs WHERE in outer joins, index seek vs scan, NOLOCK, optimistic concurrency in practice), and added **cross-questions** — the follow-up/gotcha questions an interviewer typically asks right after your first answer. Six core topic files plus one supplementary practice set. The core files are the canonical explanations for SQL concepts; File 7 is reserved for additional applied questions and variants that are not already answered in Files 1–6. If a practice question tests the same concept, link to the canonical explanation and retain only a genuinely different query or scenario.
 
 ---
 
-## File 1 — `sql-01-fundamentals-keys-qa.md`
+## File 1 — [SQL fundamentals and keys](sql-01-fundamentals-keys-qa.md)
 **SQL Fundamentals + Keys & Constraints**
 1. `DELETE` vs `TRUNCATE` vs `DROP`.
    - *Cross-question:* Can you `ROLLBACK` a `TRUNCATE` inside a transaction?
@@ -19,7 +19,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 8. `ON DELETE CASCADE` / `RESTRICT` / `SET NULL`.
 9. `COALESCE` vs `ISNULL` — what's actually different? *(new)*
 
-## File 2 — `sql-02-joins-database-design-qa.md`
+## File 2 — [Joins and database design](sql-02-joins-database-design-qa.md)
 **Joins + Normalization & Database Design**
 1. Types of JOINs (INNER, LEFT, RIGHT, FULL, CROSS, SELF) and INNER vs OUTER.
 2. SELF JOIN — when would you use one? *(coding example)*
@@ -33,7 +33,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
    - *Cross-question:* What update anomalies does denormalization risk introducing?
 9. Surrogate Key vs Natural Key.
 
-## File 3 — `sql-03-aggregates-subqueries-window-functions-qa.md`
+## File 3 — [Aggregates, subqueries, and window functions](sql-03-aggregates-subqueries-window-functions-qa.md)
 **Aggregate Functions & Grouping + Subqueries & CTEs + Window Functions**
 1. `COUNT(*)` vs `COUNT(1)` vs `COUNT(column)`.
    - *Cross-question:* Does `COUNT(column)` count `NULL` values?
@@ -52,7 +52,9 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 12. `PARTITION BY` inside a window function.
 13. `LAG()` and `LEAD()`. *(coding example)*
 
-## File 4 — `sql-04-coding-practice-qa.md`
+## File 4 — [SQL coding practice](sql-04-coding-practice-qa.md)
+
+**Scope boundary:** This file owns query-writing exercises and their worked SQL. Conceptual explanations of joins, grouping, window functions, indexes, and transactions stay in Files 1–3 and 5; exercises should reference those concepts instead of repeating their definitions.
 **SQL Coding / Query-Writing Questions — classic problems + extra challenge set**
 1. Find the 2nd (or Nth) highest salary without using `TOP`/`LIMIT`.
 2. Second highest salary *per department*.
@@ -73,7 +75,7 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 17. Median salary in a table (no built-in `MEDIAN` function in SQL Server).
 18. `EXISTS` vs `IN` — and the performance difference.
 
-## File 5 — `sql-05-indexes-optimization-transactions-qa.md`
+## File 5 — [Indexes, optimization, and transactions](sql-05-indexes-optimization-transactions-qa.md)
 **Indexes & Query Optimization + Transactions & Concurrency**
 1. Clustered Index vs Non-Clustered Index.
    - *Cross-question:* How many clustered vs non-clustered indexes can one table have?
@@ -91,9 +93,9 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 11. Dirty Read vs Non-Repeatable Read vs Phantom Read.
 12. Optimistic vs Pessimistic Locking.
     - *Cross-question:* How would you actually implement optimistic concurrency in application code (e.g., a `rowversion`/`timestamp` column)?
-13. Deadlock, and how SQL Server resolves one automatically. *(cross-reference: [[database-deadlock-qa]])*
+13. Deadlock, and how SQL Server resolves one automatically. *(cross-reference: [database deadlocks](database-deadlocks-interview.md))*
 
-## File 6 — `sql-06-db-objects-scenarios-qa.md`
+## File 6 — [Database objects and scenarios](sql-06-db-objects-scenarios-qa.md)
 **Views, Stored Procedures, Functions & Triggers + Advanced/Scenario-Based**
 1. View — pros/cons vs querying tables directly.
    - *Cross-question:* Can you update data through a View, and what restrictions apply?
@@ -111,3 +113,16 @@ Revised pass: trimmed a couple of weaker items, added a few higher-value questio
 12. Horizontal vs Vertical Partitioning of a table.
 13. How would you migrate a schema change on a large production table with zero downtime?
 14. How do you prevent SQL Injection, and why do parameterized queries fix it?
+
+
+## Supplementary practice
+
+## File 7 — [Additional SQL interview practice](sql-07-sql-interview-questions-practice.md)
+
+**Scope boundary:** Keep only supplementary questions here (for example, table-valued parameters or provider-specific scenarios) when they add a distinct angle. If a question is a duplicate of a core topic or File 4 exercise, move its unique variation into the canonical file and remove the repeated wording.
+
+Focused practical questions not repeated in the core topic guides, including stored-procedure tuning, table-valued parameters, NULL handling, and applied SQL scenarios.
+
+## Additional scenario practice
+
+- [SQL production troubleshooting and interview scenarios](../sql-interview-questions-guide.md) — 25 applied scenarios covering concurrency, query behavior, production performance, data integrity, and dynamic SQL safety.

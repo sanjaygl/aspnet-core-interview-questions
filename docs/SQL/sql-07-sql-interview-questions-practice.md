@@ -1,5 +1,16 @@
 # SQL Interview Questions Practice
 
+**SQL dialect:** SQL Server is the primary dialect for this collection. Examples that use PostgreSQL-specific syntax or tooling are labeled explicitly; adapt schema names and diagnostics when using another database engine.
+
+This supplementary collection keeps practical questions that add value beyond the canonical SQL topic series. Repeated explanations have been moved to their primary articles:
+
+- [UNION vs UNION ALL](sql-01-fundamentals-keys-qa.md)
+- [COUNT variants](sql-03-aggregates-subqueries-window-functions-qa.md)
+- [LEFT JOIN filtering in ON vs WHERE](sql-02-joins-database-design-qa.md)
+- [Finding the second-highest distinct salary](sql-04-coding-practice-qa.md)
+
+---
+
 ## 1. What is the output of `SELECT 5` without a `FROM` and `WHERE` clause?
 
 **Answer:**
@@ -17,6 +28,7 @@ SELECT 5;
 SQL Server allows `SELECT` statements without a `FROM` clause when selecting a constant or expression.
 
 ---
+
 
 ## 2. What is the output of `SELECT 'R'` without a `FROM` and `WHERE` clause?
 
@@ -36,6 +48,7 @@ SQL Server can return a literal value without requiring a table.
 
 ---
 
+
 ## 3. What is the output of `SELECT 1/0` without a `FROM` and `WHERE` clause?
 
 **Answer:**
@@ -53,58 +66,8 @@ Divide by zero error encountered.
 
 ---
 
-## 4. What is the difference between `UNION` and `UNION ALL`?
 
-Suppose the `Orders` table contains:
-
-```text
-5
-5
-3
-4
-2
-2
-1
-```
-
-### `UNION ALL`
-
-```sql
-SELECT * FROM Orders
-UNION ALL
-SELECT * FROM Orders;
-```
-
-`UNION ALL` keeps duplicates. Each query returns 7 rows, so the total is **14 rows**.
-
-### `UNION`
-
-```sql
-SELECT * FROM Orders
-UNION
-SELECT * FROM Orders;
-```
-
-`UNION` removes duplicate rows. The distinct values are:
-
-```text
-1
-2
-3
-4
-5
-```
-
-So the total is **5 rows**.
-
-| Operator | Duplicate Rows | Output Count |
-|---|---|---:|
-| `UNION ALL` | Keeps duplicates | 14 |
-| `UNION` | Removes duplicates | 5 |
-
----
-
-## 5. How do you check an expensive query in a Stored Procedure?
+## 4. How do you check an expensive query in a Stored Procedure?
 
 **Answer:**
 
@@ -130,7 +93,8 @@ SET STATISTICS TIME OFF;
 
 ---
 
-## 6. What steps would you take to optimize a Stored Procedure to return results within milliseconds?
+
+## 5. What steps would you take to optimize a Stored Procedure to return results within milliseconds?
 
 **Answer:**
 
@@ -149,7 +113,8 @@ SET STATISTICS TIME OFF;
 
 ---
 
-## 7. How can we pass a list of parameters to a Stored Procedure?
+
+## 6. How can we pass a list of parameters to a Stored Procedure?
 
 **Answer:**
 
@@ -194,7 +159,8 @@ Other approaches include JSON, XML, or comma-separated strings, but TVPs are gen
 
 ---
 
-## 8. What happens with `WHERE salary = NULL`?
+
+## 7. What happens with `WHERE salary = NULL`?
 
 **Question:**
 
@@ -202,7 +168,7 @@ What will the following query return?
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE salary = NULL;
 ```
 
@@ -226,7 +192,7 @@ To find rows where `salary` is `NULL`, use:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE salary IS NULL;
 ```
 
@@ -234,7 +200,7 @@ To find rows where `salary` is not `NULL`, use:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE salary IS NOT NULL;
 ```
 
@@ -244,161 +210,8 @@ WHERE salary IS NOT NULL;
 
 ---
 
-## 10. What will `COUNT(*)`, `COUNT(1)`, `COUNT(salary)`, and `COUNT(DISTINCT salary)` return?
 
-Given that the `employees` table contains **19 employees**, **1 employee has `salary = NULL`**, and there are **9 distinct non-NULL salary values**:
-
-```sql
-SELECT
-    COUNT(*) AS total_rows,
-    COUNT(1) AS count_one,
-    COUNT(salary) AS count_salary,
-    COUNT(DISTINCT salary) AS count_distinct_salary
-FROM public.employees;
-```
-
-**Answer:**
-
-| Expression | Result | Reason |
-|---|---:|---|
-| `COUNT(*)` | 19 | Counts every row |
-| `COUNT(1)` | 19 | Counts every row because `1` is non-NULL |
-| `COUNT(salary)` | 18 | Ignores the one `NULL` salary |
-| `COUNT(DISTINCT salary)` | 9 | Ignores `NULL` and removes duplicate salary values |
-
-### Interview Point
-
-> `COUNT(*)` and `COUNT(1)` count rows, `COUNT(column)` counts non-NULL values, and `COUNT(DISTINCT column)` counts unique non-NULL values.
-
----
-
-## 17. What happens when a `WHERE` condition is applied to the right table of a `LEFT JOIN`?
-
-### Scenario
-
-We have two tables:
-
-**`departments`**
-
-| department_id | department_name |
-|---:|---|
-| 1 | IT |
-| 2 | HR |
-| 3 | Finance |
-| 4 | Sales |
-| 5 | Marketing |
-| 6 | Operations |
-| 7 | Legal |
-
-**`employees`**
-
-The `employees` table contains employees for IT, HR, Finance, Sales, and Marketing, but **Operations and Legal do not have any employees**.
-
-We want to display:
-
-- Every department
-- The names of its employees
-- Only employees whose `status = 'Active'`
-- Departments with no employees should still appear
-
-Consider the following query:
-
-```sql
-SELECT
-    d.department_name,
-    e.employee_name
-FROM public.departments AS d
-LEFT JOIN public.employees AS e
-    ON e.department_id = d.department_id
-WHERE e.status = 'Active';
-```
-
-## 20. What is the difference between filtering a `LEFT JOIN` condition in `WHERE` versus `ON`?
-
-### Scenario
-
-We have two tables:
-
-**`departments`**
-
-| department_id | department_name |
-|---:|---|
-| 1 | IT |
-| 2 | HR |
-| 3 | Finance |
-| 4 | Sales |
-| 5 | Marketing |
-| 6 | Operations |
-| 7 | Legal |
-
-**`employees`**
-
-Employees exist in departments 1–5, while **Operations** and **Legal** have no employees.
-
-We want to:
-
-- Display **every department**
-- Display only employees whose salary is **greater than 80,000**
-- Keep departments even when they have **no employee earning more than 80,000**
-
-### Query A
-
-```sql
-SELECT
-    d.department_name,
-    e.employee_name,
-    e.salary
-FROM public.departments AS d
-LEFT JOIN public.employees AS e
-    ON e.department_id = d.department_id
-WHERE e.salary > 80000;
-```
-
-### Query B
-
-```sql
-SELECT
-    d.department_name,
-    e.employee_name,
-    e.salary
-FROM public.departments AS d
-LEFT JOIN public.employees AS e
-    ON e.department_id = d.department_id
-   AND e.salary > 80000;
-```
-
-### Question
-
-Which query correctly satisfies the requirement?
-
-**Answer: Query B**
-
-Query A removes departments that do not have an employee with a salary greater than 80,000 because the `WHERE` condition is applied after the `LEFT JOIN`.
-
-For an unmatched department:
-
-```text
-Operations | NULL | NULL
-Legal      | NULL | NULL
-```
-
-Then:
-
-```text
-NULL > 80000 → UNKNOWN
-```
-
-The `WHERE` clause removes those rows.
-
-Query B puts the salary condition in the `ON` clause. The condition filters which employees are matched, while the `LEFT JOIN` still preserves every department.
-
-Therefore, departments without an employee earning more than 80,000 remain in the result with `NULL` employee values.
-
-### Interview Point
-
-> **When using a `LEFT JOIN`, put a condition in the `ON` clause when you want to filter the matching rows while still preserving unmatched rows from the left table. Putting the condition in `WHERE` can remove those unmatched rows.**
-
-## 21. What happens when `NULL` is present in a `NOT IN` list?
+## 8. What happens when `NULL` is present in a `NOT IN` list?
 
 ### Scenario
 
@@ -420,7 +233,7 @@ Suppose we want to find employees whose department is **not IT or HR**:
 SELECT
     employee_name,
     department_id
-FROM public.employees
+FROM dbo.Employees
 WHERE department_id NOT IN (1, 2);
 ```
 
@@ -432,7 +245,7 @@ Now consider:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE department_id NOT IN (1, 2, NULL);
 ```
 
@@ -464,11 +277,11 @@ This can cause unexpected results when `NOT IN` uses a subquery:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE department_id NOT IN
 (
     SELECT department_id
-    FROM public.departments
+    FROM dbo.Departments
 );
 ```
 
@@ -480,136 +293,23 @@ When `NULL` values are possible, `NOT EXISTS` is generally safer:
 
 ```sql
 SELECT e.*
-FROM public.employees AS e
+FROM dbo.Employees AS e
 WHERE NOT EXISTS
 (
     SELECT 1
-    FROM public.departments AS d
+    FROM dbo.Departments AS d
     WHERE d.department_id = e.department_id
 );
 ```
 
-### Interview Point
-
-> **If a `NOT IN` list or subquery contains `NULL`, comparisons can evaluate to `UNKNOWN`, causing `NOT IN` to return no expected matches. `NOT EXISTS` is generally safer when `NULL` values are possible.**
-
-## 22. How do you find the second-highest distinct salary?
-
-### Scenario
-
-We have an `employees` table with an employee salary column:
-
-```text
-salary
-------
-120000
-120000
-110000
-100000
-90000
-90000
-85000
-```
-
-There are duplicate salary values.
-
-We need to find the **second-highest distinct salary**.
-
-### Question
-
-Write a SQL query to return the second-highest salary.
-
-The expected result is:
-
-```text
-second_highest_salary
----------------------
-110000
-```
-
-### Solution Using `DENSE_RANK()`
-
-```sql
-WITH employeecte AS (
-    SELECT
-        salary,
-        DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_order
-    FROM public.employees
-)
-SELECT *
-FROM employeecte
-WHERE salary_order = 2;
-```
-
-### Why use `DENSE_RANK()`?
-
-`DENSE_RANK()` gives the same rank to duplicate salary values and does not skip the next rank.
-
-For example:
-
-```text
-salary | salary_order
--------+-------------
-120000 | 1
-120000 | 1
-110000 | 2
-100000 | 3
-90000  | 4
-90000  | 4
-85000  | 5
-```
-
-Therefore, filtering with:
-
-```sql
-WHERE salary_order = 2
-```
-
-returns:
-
-```text
-110000
-```
+**NULL-semantics note:** The `NOT EXISTS` alternative does not automatically exclude an outer row whose `department_id` is `NULL`. Since `NULL = NULL` is not true, no matching department is found and that employee passes `NOT EXISTS`. Add `AND e.department_id IS NOT NULL` if unknown department IDs must be excluded.
 
 ### Interview Point
 
-> **`DENSE_RANK()` is useful for nth-highest salary questions because duplicate salaries receive the same rank and the next distinct salary gets the next consecutive rank.**
+> **If a `NOT IN` list or subquery contains `NULL`, comparisons can evaluate to `UNKNOWN`, causing `NOT IN` to filter out otherwise nonmatching values. `NOT EXISTS` avoids that subquery-`NULL` trap, but outer `NULL` values need an explicit business-rule decision.**
 
-### Important Cross-Question
 
-What is the difference between `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()`?
-
-```text
-ROW_NUMBER()
-→ Gives every row a unique number.
-
-RANK()
-→ Gives duplicate values the same rank but skips ranks after duplicates.
-
-DENSE_RANK()
-→ Gives duplicate values the same rank without skipping ranks.
-```
-
-### NULL Consideration
-
-If `salary` can contain `NULL`, explicitly exclude it when finding the highest or nth-highest salary:
-
-```sql
-WITH employeecte AS (
-    SELECT
-        salary,
-        DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_order
-    FROM public.employees
-    WHERE salary IS NOT NULL
-)
-SELECT *
-FROM employeecte
-WHERE salary_order = 2;
-```
-
-This ensures that only employees with a salary value participate in the ranking.
-
-## 23. How do you find employees earning more than their department average?
+## 9. How do you find employees earning more than their department average?
 
 ### Scenario
 
@@ -659,7 +359,7 @@ WITH empCTE AS (
         salary,
         department_id,
         AVG(salary) OVER (PARTITION BY department_id) AS department_average
-    FROM public.employees
+    FROM dbo.Employees
 )
 SELECT *
 FROM empCTE
@@ -714,7 +414,8 @@ Window Function
 ```
 
 
-## 24. How do you find employees who have the same salary?
+
+## 10. How do you find employees who have the same salary?
 
 ### Scenario
 
@@ -766,25 +467,25 @@ SELECT
     employee_id,
     employee_name,
     salary
-FROM public.employees
+FROM dbo.Employees
 WHERE salary IN (
     SELECT salary
-    FROM public.employees
+    FROM dbo.Employees
     GROUP BY salary
-    HAVING COUNT(employee_name) > 1
+    HAVING COUNT(*) > 1
 )
 ORDER BY salary ASC;
 ```
 
 ### How It Works
 
-The inner query first finds the salary values that occur more than once:
+The inner query first finds the salary values that occur on more than one row. Use `COUNT(*)` so rows are counted even if an employee name is `NULL`:
 
 ```sql
 SELECT salary
-FROM public.employees
+FROM dbo.Employees
 GROUP BY salary
-HAVING COUNT(employee_name) > 1;
+HAVING COUNT(*) > 1;
 ```
 
 This returns the duplicate salary values.
@@ -810,7 +511,7 @@ FROM (
         employee_name,
         salary,
         COUNT(*) OVER (PARTITION BY salary) AS salary_count
-    FROM public.employees
+    FROM dbo.Employees
 ) AS e
 WHERE salary_count > 1;
 ```
@@ -827,7 +528,8 @@ counts how many employees have each salary while keeping every employee row.
 
 > **A `GROUP BY` query can identify duplicate salary values, while a subquery or window function can be used to return the actual employee records having those duplicate values.**
 
-## 25. How do you use `CASE WHEN` to categorize data and handle `NULL` values?
+
+## 11. How do you use `CASE WHEN` to categorize data and handle `NULL` values?
 
 ### Scenario
 
@@ -874,7 +576,7 @@ SELECT
         WHEN salary >= 80000 THEN 'Medium'
         ELSE 'Low'
     END AS salary_category
-FROM public.employees;
+FROM dbo.Employees;
 ```
 
 ### Why is the order important?

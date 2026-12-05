@@ -1,20 +1,20 @@
 <Solution>
   <Folder Name="/docs/">
-    <File Path="docs/Angular-Interview-Questions-Guide.md" />
-    <File Path="docs/Copilot-Interview-Questions-Guide.md" />
-    <File Path="docs/CSharp-100-Senior-Interview-Questions.md" />
-    <File Path="docs/CSharp-Boxing-Unboxing-Stack-Heap-Guide.md" />
-    <File Path="docs/CSharp-Collections-Complete-Guide.md" />
-    <File Path="docs/CSharp-Extension-Methods-Guide.md" />
-    <File Path="docs/CSharp-Interface-vs-AbstractClass-Guide.md" />
-    <File Path="docs/CSharp-Ref-Out-Keywords-Guide.md" />
-    <File Path="docs/SQL-Interview-Questions-Guide.md" />
+    <File Path="docs/angular-interview-questions-guide.md" />
+    <File Path="docs/copilot-interview-questions-guide.md" />
+    <File Path="docs/c-sharp-50-senior-interview-questions.md" />
+    <File Path="docs/CSharp/c-sharp-boxing-unboxing-stack-heap-guide.md" />
+    <File Path="docs/CSharp/c-sharp-collections-complete-guide.md" />
+    <File Path="docs/CSharp/c-sharp-extension-methods-guide.md" />
+    <File Path="docs/CSharp/c-sharp-interface-vs-abstract-class-guide.md" />
+    <File Path="docs/CSharp/ref-vs-out-interview.md" />
+    <File Path="docs/sql-interview-questions-guide.md" />
   </Folder>
   <Folder Name="/docs/clean-architecture/">
-    <File Path="docs/clean-architecture/Implementing-Clean-Architecture-ASPNET-Core.md" />
+    <File Path="docs/clean-architecture/implementing-clean-architecture-aspnet-core.md" />
   </Folder>
   <Folder Name="/docs/design-patterns/">
-    <File Path="docs/design-patterns/CSharp-Design-Patterns-Complete-Guide.md" />
+    <File Path="docs/design-patterns/c-sharp-design-patterns-complete-guide.md" />
     <File Path="docs/design-patterns/index.md" />
   </Folder>
   <Folder Name="/docs/solid-principles/">
@@ -23,7 +23,7 @@
     <File Path="docs/solid-principles/liskov-substitution-principle.md" />
     <File Path="docs/solid-principles/open-closed-principle.md" />
     <File Path="docs/solid-principles/single-responsibility-principle.md" />
-    <File Path="docs/solid-principles/SOLID-Design-Principles-Introduction.md" />
+    <File Path="docs/solid-principles/solid-design-principles-introduction.md" />
   </Folder>
   <Folder Name="/src/">
     <File Path="README.md" />
