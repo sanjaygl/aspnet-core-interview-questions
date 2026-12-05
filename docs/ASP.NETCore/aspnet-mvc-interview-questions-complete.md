@@ -1,4 +1,7 @@
-# ASP.NET MVC Interview Questions – Complete Guide (100 Questions: Basic to Advanced)
+# ASP.NET Core MVC Interview Questions — Complete Guide (100 Questions: Basic to Advanced)
+
+> **Scope:** This guide covers MVC-specific concepts in ASP.NET Core, including controllers, routing, model binding, Razor, views, filters, forms, and session-related features. For framework-wide topics such as middleware, dependency injection, authentication, hosting, and API design, use the focused ASP.NET Core guides linked from the repository index. This keeps this collection useful as an MVC reference without making it a second source of truth for those broader topics.
+
 
 ## MVC Architecture & Fundamentals
 
