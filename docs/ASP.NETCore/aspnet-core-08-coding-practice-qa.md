@@ -328,6 +328,8 @@ public class PaymentService(IHttpClientFactory factory)
 }
 ```
 
+**Important:** This example attaches retries to a payment `POST`, which is unsafe unless the payment provider supports idempotency and the same idempotency key is sent on every attempt. In production, do not retry non-idempotent operations merely because the response is a 5xx or the connection failed; the provider may have completed the charge before the response was lost. Prefer provider-supported idempotency keys and retry only failures known to be transient and safe to retry.
+
 ---
 
 ### Q9. Create an Order API controller with dependency injection and asynchronous actions.
