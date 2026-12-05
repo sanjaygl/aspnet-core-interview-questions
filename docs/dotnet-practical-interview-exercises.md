@@ -133,10 +133,11 @@ Use LINQ `OrderByDescending().Skip(1).First()` for simplicity or a single-pass a
 ```csharp
 // Method 1: Using LINQ (Simple but O(n log n))
 int[] salaries = { 50000, 80000, 60000, 80000, 90000 };
-int secondHighest = salaries.Distinct()
-                            .OrderByDescending(x => x)
-                            .Skip(1)
-                            .First(); // Returns 80000
+int? secondHighest = salaries.Distinct()
+                             .OrderByDescending(x => x)
+                             .Skip(1)
+                             .Cast<int?>()
+                             .FirstOrDefault(); // 80000; null if fewer than 2 distinct values
 
 // Method 2: Optimal O(n) - Single pass without LINQ
 public int FindSecondHighestOptimal(int[] nums) {
@@ -145,20 +146,28 @@ public int FindSecondHighestOptimal(int[] nums) {
     
     int highest = int.MinValue;
     int secondHighest = int.MinValue;
-    
+    bool hasHighest = false;
+    bool hasSecondHighest = false;
+
     foreach (var num in nums) {
-        if (num > highest) {
-            secondHighest = highest;
+        if (!hasHighest || num > highest) {
+            if (hasHighest) {
+                secondHighest = highest;
+                hasSecondHighest = true;
+            }
+
             highest = num;
+            hasHighest = true;
         }
-        else if (num > secondHighest && num != highest) {
+        else if (num < highest && (!hasSecondHighest || num > secondHighest)) {
             secondHighest = num;
+            hasSecondHighest = true;
         }
     }
-    
-    if (secondHighest == int.MinValue)
-        throw new InvalidOperationException("No second highest found");
-    
+
+    if (!hasSecondHighest)
+        throw new InvalidOperationException("At least two distinct values are required.");
+
     return secondHighest;
 }
 
@@ -740,10 +749,13 @@ Given array of n-1 numbers from 1 to n, find missing number. Use sum formula: `n
 
 ```csharp
 // Finding missing transaction ID in sequence
-public int FindMissingNumber(int[] nums) {
-    int n = nums.Length + 1;
-    int expectedSum = n * (n + 1) / 2;
-    int actualSum = nums.Sum();
+public long FindMissingNumber(int[] nums) {
+    ArgumentNullException.ThrowIfNull(nums);
+
+    // Assumes nums contains n-1 distinct values from 1 through n.
+    long n = (long)nums.Length + 1;
+    long expectedSum = n * (n + 1) / 2;
+    long actualSum = nums.Sum(value => (long)value);
     return expectedSum - actualSum;
 }
 
@@ -784,9 +796,13 @@ public bool IsValid(string s) {
         if (c == '(' || c == '[' || c == '{') {
             stack.Push(c);
         }
-        else {
-            if (stack.Count == 0 || stack.Pop() != pairs[c])
+        else if (pairs.TryGetValue(c, out char openingBracket)) {
+            if (stack.Count == 0 || stack.Pop() != openingBracket)
                 return false;
+        }
+        else {
+            // Reject characters that are not brackets.
+            return false;
         }
     }
     
@@ -3084,7 +3100,11 @@ public class UrlShortenerService {
         
         return shortCode;
     }
-    
+
+    // Requires: using System.Security.Cryptography;
+    // Add a unique database index on UrlMapping.ShortCode and retry on
+    // unique-key collisions; random generation alone cannot guarantee uniqueness.
+
     public async Task<string> GetLongUrl(string shortCode) {
         // Check cache first
         var cached = await _cache.GetStringAsync(shortCode);
@@ -3098,17 +3118,16 @@ public class UrlShortenerService {
         if (mapping == null || mapping.ExpiresAt < DateTime.UtcNow)
             return null;
         
-        // Update analytics
-        mapping.ClickCount++;
-        await _context.SaveChangesAsync();
-        
+        // Track redirects through a separate analytics store/event so cache hits
+        // and database misses are counted consistently.
         return mapping.LongUrl;
     }
     
-    private string GenerateShortCode() {
-        var random = new Random();
+    private static string GenerateShortCode() {
+        // Cryptographically strong random values reduce predictability.
+        // A unique database index is still required; retry on a collision.
         return new string(Enumerable.Range(0, 7)
-            .Select(_ => Alphabet[random.Next(Alphabet.Length)])
+            .Select(_ => Alphabet[RandomNumberGenerator.GetInt32(Alphabet.Length)])
             .ToArray());
     }
 }
@@ -3157,7 +3176,8 @@ public class OrderStateMachine {
             (OrderStatus.PaymentProcessing, OrderStatus.PaymentConfirmed) => true,
             (OrderStatus.PaymentConfirmed, OrderStatus.Shipped) => true,
             (OrderStatus.Shipped, OrderStatus.Delivered) => true,
-            (_, OrderStatus.Cancelled) => current != OrderStatus.Delivered,
+            (_, OrderStatus.Cancelled) =>
+                current != OrderStatus.Delivered && current != OrderStatus.Cancelled,
             _ => false
         };
     }
@@ -3191,16 +3211,21 @@ public class OrderService {
             CustomerId = order.CustomerId,
             Total = order.Total
         });
-        
+
+        // In production, persist the event in a transactional outbox in the
+        // same database transaction as the order to avoid a lost publish.
         return order;
     }
     
     public async Task<bool> UpdateOrderStatusAsync(int orderId, OrderStatus newStatus) {
         var order = await _context.Orders.FindAsync(orderId);
-        
-        if (!_stateMachine.CanTransition(order.Status, newStatus))
+        if (order is null)
             return false;
-        
+
+        var oldStatus = order.Status;
+        if (!_stateMachine.CanTransition(oldStatus, newStatus))
+            return false;
+
         order.Status = newStatus;
         order.UpdatedAt = DateTime.UtcNow;
         
@@ -3209,7 +3234,7 @@ public class OrderService {
         // Publish status change event
         await _eventBus.PublishAsync(new OrderStatusChangedEvent {
             OrderId = orderId,
-            OldStatus = order.Status,
+            OldStatus = oldStatus,
             NewStatus = newStatus
         });
         
