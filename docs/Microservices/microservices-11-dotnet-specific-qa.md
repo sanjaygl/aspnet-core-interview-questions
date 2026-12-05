@@ -110,3 +110,36 @@ builder.Services.AddHttpClient<InventoryClient>()
 ```
 
 **Where to use:** wrap every outbound `HttpClient` call to another microservice with at least a retry + timeout policy by default; add a circuit breaker for dependencies known to have occasional extended outages.
+
+---
+
+### Q7. How do you implement Event-Driven Architecture in .NET using Kafka?
+
+**Answer:**
+A .NET service publishes an integration event to a Kafka topic when an important business operation occurs. Other services consume that topic independently and react to the event. For example, an Order service can publish `OrderCreated`; Inventory and Notification services can consume it without the Order service calling each one directly.
+
+**Example using a Kafka producer (Confluent.Kafka):**
+
+```csharp
+using Confluent.Kafka;
+
+var config = new ProducerConfig { BootstrapServers = "localhost:9092" };
+using var producer = new ProducerBuilder<string, string>(config).Build();
+
+await producer.ProduceAsync(
+    "orders",
+    new Message<string, string>
+    {
+        Key = order.Id.ToString(),
+        Value = JsonSerializer.Serialize(new OrderCreated(order.Id, order.CustomerId))
+    });
+```
+
+A consumer group can process events from the topic and scale across multiple instances. Production implementations should also plan for idempotent consumers, retries and dead-letter handling, schema evolution, observability, and reliable event publication (for example, the transactional outbox pattern when database changes and event publication must stay consistent).
+
+### Q8. Why use Event-Driven Architecture instead of direct API-to-API communication?
+
+**Answer:**
+Use events when a service needs to announce that something happened and multiple consumers may react independently. The producer does not need to know every consumer, and consumers can process work asynchronously. This reduces runtime coupling and can improve resilience when a downstream consumer is temporarily unavailable.
+
+Direct synchronous APIs are still appropriate when the caller needs an immediate response or must validate a command before continuing. Event-driven communication introduces its own trade-offs: eventual consistency, duplicate delivery, ordering considerations, observability across asynchronous flows, and more complex failure handling. Choose based on the interaction's consistency and response requirements rather than treating events as a universal replacement for APIs.
