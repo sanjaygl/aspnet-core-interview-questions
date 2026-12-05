@@ -549,6 +549,8 @@ public void SendNotification(string message) {
 }
 ```
 
+**ASP.NET Core production note:** Catching exceptions inside `Task.Run` does not make fire-and-forget work reliable. The request can end, the process can recycle, and request-scoped services may be disposed before the work completes. Queue work to a hosted background service (or a durable broker when work must survive restarts), and create a DI scope for each queued item.
+
 ---
 
 ## 5. Thread Safety
