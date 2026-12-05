@@ -34,7 +34,7 @@ app.UseAuthorization();
 ### Q2. What's the difference between `Use`, `Run`, and `Map`?
 
 **Answer:**
-"`Use` adds a middleware that can call `next()` to continue the pipeline — the normal building block for a chain. `Run` adds a terminal middleware that never calls `next()` at all — it's meant to be the last thing in a branch, since anything registered after a `Run` would never execute. `Map` (and `MapWhen`) branches the pipeline based on the request path (or an arbitrary condition) — requests matching the branch condition go down a completely separate sub-pipeline, then rejoin (or terminate) independently of the main pipeline."
+"`Use` adds a middleware that can call `next()` to continue the pipeline — the normal building block for a chain. `Run` adds a terminal middleware that never calls `next()` at all — it's meant to be the last thing in a branch, since anything registered after a `Run` would never execute. `Map` (and `MapWhen`) creates a branch based on the request path (or an arbitrary condition). A request that matches the branch runs through that branch pipeline; it does not continue through the main pipeline's subsequent middleware after the branch completes."
 
 ```csharp
 app.Use(async (context, next) => { /* can call next() */ await next(); });
@@ -64,8 +64,18 @@ public class RequestTimingMiddleware
     public async Task InvokeAsync(HttpContext context)
     {
         var sw = Stopwatch.StartNew();
-        await _next(context);
-        _logger.LogInformation("{Path} took {Ms}ms", context.Request.Path, sw.ElapsedMilliseconds);
+        try
+        {
+            await _next(context);
+        }
+        finally
+        {
+            _logger.LogInformation(
+                "{Path} returned {StatusCode} in {Ms}ms",
+                context.Request.Path,
+                context.Response.StatusCode,
+                sw.ElapsedMilliseconds);
+        }
     }
 }
 
@@ -120,7 +130,7 @@ app.MapControllers(); // endpoint execution happens here, only for requests that
 ### Q7. What is short-circuiting in the middleware pipeline?
 
 **Answer:**
-"A middleware short-circuits by choosing not to call `next()` at all — it writes a response directly and returns, meaning nothing registered later in the pipeline ever runs for that request. A rate limiter is a clean real example: if a client has exceeded its allowed request rate, the rate-limiting middleware writes a `429 Too Many Requests` response immediately and returns, without ever calling `next()` — so routing, authentication, and the actual endpoint never execute for that throttled request at all, which is exactly the point: reject cheaply, before doing any real work."
+"A middleware short-circuits by choosing not to call `next()` at all — it writes a response directly and returns, meaning later middleware in that branch does not run for that request. A rate limiter is one example: when a request is rejected, it returns `429 Too Many Requests` without invoking the endpoint. The built-in rate limiter's position is policy-dependent: endpoint-specific policies require routing to have run first, and policies partitioned by authenticated user must run after authentication."
 
 ```csharp
 app.Use(async (context, next) =>
