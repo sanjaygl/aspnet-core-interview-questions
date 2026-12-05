@@ -5,7 +5,7 @@
 ### Q1. What's the actual difference between Authentication and Authorization?
 
 **Answer:**
-"Authentication answers 'who are you' — verifying identity, handled by `UseAuthentication()`, which populates `HttpContext.User` with a `ClaimsPrincipal` if the request carries valid credentials (a cookie, a JWT, etc.). Authorization answers 'are you allowed to do this' — handled by `UseAuthorization()` and `[Authorize]` attributes/policies, which check the already-established identity's claims/roles against what a specific endpoint requires. Authentication has to succeed (or at least run) before authorization can make any meaningful decision, which is exactly why the middleware order matters (see [[aspnetcore-01-middleware-pipeline-qa]])."
+"Authentication answers 'who are you' — verifying identity, handled by `UseAuthentication()`, which populates `HttpContext.User` with a `ClaimsPrincipal` if the request carries valid credentials (a cookie, a JWT, etc.). Authorization answers 'are you allowed to do this' — handled by `UseAuthorization()` and `[Authorize]` attributes/policies, which check the already-established identity's claims/roles against what a specific endpoint requires. Authentication has to succeed (or at least run) before authorization can make any meaningful decision, which is exactly why the middleware order matters (see [middleware pipeline guide](aspnet-core-01-middleware-pipeline-qa.md))."
 
 ---
 
