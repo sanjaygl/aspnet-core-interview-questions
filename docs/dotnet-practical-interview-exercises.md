@@ -2403,6 +2403,8 @@ public class OrderService {
 }
 ```
 
+**Production correctness note:** The cache-only check-then-process-then-set sequence is not atomic. Two concurrent requests can both miss the cache and execute the payment. Use a durable idempotency record with a unique constraint scoped to the customer/operation, store a request hash and processing/result state, and handle concurrent inserts. The payment provider should receive the same idempotency key when it supports one. Treat the cache as an optimization, not the source of truth.
+
 ---
 
 ## 14. SQL Advanced
