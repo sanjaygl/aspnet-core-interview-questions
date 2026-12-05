@@ -20,10 +20,20 @@ public class RequestTimingMiddleware
     public async Task InvokeAsync(HttpContext context)
     {
         var stopwatch = Stopwatch.StartNew();
-        await _next(context);
-        stopwatch.Stop();
-        _logger.LogInformation("{Method} {Path} responded {StatusCode} in {ElapsedMs}ms",
-            context.Request.Method, context.Request.Path, context.Response.StatusCode, stopwatch.ElapsedMilliseconds);
+        try
+        {
+            await _next(context);
+        }
+        finally
+        {
+            stopwatch.Stop();
+            _logger.LogInformation(
+                "{Method} {Path} responded {StatusCode} in {ElapsedMs}ms",
+                context.Request.Method,
+                context.Request.Path,
+                context.Response.StatusCode,
+                stopwatch.ElapsedMilliseconds);
+        }
     }
 }
 
@@ -61,6 +71,8 @@ public class RequireApiKeyAttribute : ActionFilterAttribute
 [HttpGet("reports")]
 public IActionResult GetReports() => Ok();
 ```
+
+**Production note:** This is a small MVC-filter exercise, not a complete API-key authentication design. For production, prefer an authentication handler or another centralized authentication mechanism, store keys securely, compare secrets safely, support rotation, and avoid exposing key values in logs.
 
 ---
 
@@ -152,20 +164,39 @@ public class CommaSeparatedIntsBinder : IModelBinder
 {
     public Task BindModelAsync(ModelBindingContext bindingContext)
     {
-        var value = bindingContext.ValueProvider.GetValue(bindingContext.ModelName).FirstValue;
-        if (string.IsNullOrEmpty(value))
+        var valueResult = bindingContext.ValueProvider.GetValue(bindingContext.ModelName);
+        if (valueResult == ValueProviderResult.None)
         {
             bindingContext.Result = ModelBindingResult.Success(new List<int>());
             return Task.CompletedTask;
         }
 
-        var ids = value.Split(',', StringSplitOptions.TrimEntries)
-            .Select(s => int.TryParse(s, out var n) ? n : (int?)null)
-            .Where(n => n.HasValue)
-            .Select(n => n!.Value)
-            .ToList();
+        bindingContext.ModelState.SetModelValue(bindingContext.ModelName, valueResult);
+        var value = valueResult.FirstValue;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            bindingContext.Result = ModelBindingResult.Success(new List<int>());
+            return Task.CompletedTask;
+        }
 
-        bindingContext.Result = ModelBindingResult.Success(ids);
+        var ids = new List<int>();
+        foreach (var part in value.Split(',', StringSplitOptions.TrimEntries))
+        {
+            if (int.TryParse(part, out var id))
+            {
+                ids.Add(id);
+            }
+            else
+            {
+                bindingContext.ModelState.TryAddModelError(
+                    bindingContext.ModelName,
+                    $"'{part}' is not a valid integer.");
+            }
+        }
+
+        bindingContext.Result = bindingContext.ModelState.IsValid
+            ? ModelBindingResult.Success(ids)
+            : ModelBindingResult.Failed();
         return Task.CompletedTask;
     }
 }
@@ -254,6 +285,7 @@ builder.Services.AddRateLimiter(options =>
     };
 });
 
+app.UseRouting(); // Endpoint metadata must be available to endpoint-specific policies.
 app.UseRateLimiter();
 app.MapGet("/search", SearchHandler).RequireRateLimiting("search-policy");
 ```
