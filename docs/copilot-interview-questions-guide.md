@@ -1,4 +1,4 @@
-﻿# Generative AI & GitHub Copilot – Advanced Interview Questions (100+)
+# Generative AI & GitHub Copilot — Interview Questions and Practical Guidance
 
 ## 1. What is Generative AI (GenAI)?
 
@@ -152,7 +152,7 @@ The available models and selection options change over time and can differ by pl
 
 Choose a model based on the task, supported context window, reasoning options, latency, and usage cost shown in the current Copilot client. Use a faster option for routine completions and a stronger reasoning option for complex analysis when it is available and justified.
 
-See [choosing a model in Copilot](https://docs.github.com/en/copilot/how-tos/copilot-chat/asking-github-copilot-questions-in-your-ide).
+See [choosing a model in Copilot](https://docs.github.com/en/copilot/reference/ai-models/supported-models).
 
 ---
 
