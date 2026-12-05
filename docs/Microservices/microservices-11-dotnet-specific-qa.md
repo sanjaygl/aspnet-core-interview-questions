@@ -143,3 +143,17 @@ A consumer group can process events from the topic and scale across multiple ins
 Use events when a service needs to announce that something happened and multiple consumers may react independently. The producer does not need to know every consumer, and consumers can process work asynchronously. This reduces runtime coupling and can improve resilience when a downstream consumer is temporarily unavailable.
 
 Direct synchronous APIs are still appropriate when the caller needs an immediate response or must validate a command before continuing. Event-driven communication introduces its own trade-offs: eventual consistency, duplicate delivery, ordering considerations, observability across asynchronous flows, and more complex failure handling. Choose based on the interaction's consistency and response requirements rather than treating events as a universal replacement for APIs.
+
+---
+
+### Q9. How do you optimize Kafka? Explain partitions, offsets, and consumer groups.
+
+**Answer:**
+
+- **Partitions:** A topic is divided into partitions so messages can be stored and processed in parallel. Choose a partition key that keeps related events ordered within the same partition, such as `OrderId`. Kafka guarantees ordering within a partition, not across the entire topic.
+- **Consumer groups:** Consumers in the same group share the work. A partition is assigned to at most one consumer in a group at a time. Adding consumers can increase parallelism only up to the number of partitions assigned to that group.
+- **Offsets:** An offset identifies a consumer's position in a partition. Commit offsets only after the corresponding work has been processed successfully when using at-least-once processing; otherwise a failure can cause data loss or duplicate processing.
+- **Batching and compression:** Tune producer batching and compression to improve throughput, while measuring the effect on latency and resource use.
+- **Reliability:** Make consumers idempotent because messages may be delivered again. Handle retries and poison messages deliberately, monitor consumer lag, and plan for rebalances and schema evolution.
+
+**Interview trade-off:** More partitions can increase parallelism, but they also add operational overhead and affect ordering and rebalancing. Select partition count and keys based on expected throughput, ordering requirements, and growth—not simply by maximizing the number of partitions.
