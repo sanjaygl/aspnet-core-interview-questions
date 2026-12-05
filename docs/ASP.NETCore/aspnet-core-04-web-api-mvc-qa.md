@@ -152,6 +152,8 @@ builder.Services.AddControllers()
 **Example: outbound handler**
 
 ```csharp
+using System.Diagnostics;
+
 public sealed class CorrelationIdHandler : DelegatingHandler
 {
     protected override Task<HttpResponseMessage> SendAsync(
