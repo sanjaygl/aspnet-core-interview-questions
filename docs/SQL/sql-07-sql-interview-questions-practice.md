@@ -1,5 +1,7 @@
 # SQL Interview Questions Practice
 
+**SQL dialect:** SQL Server is the primary dialect for this collection. Examples that use PostgreSQL-specific syntax or tooling are labeled explicitly; adapt schema names and diagnostics when using another database engine.
+
 This supplementary collection keeps practical questions that add value beyond the canonical SQL topic series. Repeated explanations have been moved to their primary articles:
 
 - [UNION vs UNION ALL](sql-01-fundamentals-keys-qa.md)
@@ -166,7 +168,7 @@ What will the following query return?
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE salary = NULL;
 ```
 
@@ -190,7 +192,7 @@ To find rows where `salary` is `NULL`, use:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE salary IS NULL;
 ```
 
@@ -198,7 +200,7 @@ To find rows where `salary` is not `NULL`, use:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE salary IS NOT NULL;
 ```
 
@@ -231,7 +233,7 @@ Suppose we want to find employees whose department is **not IT or HR**:
 SELECT
     employee_name,
     department_id
-FROM public.employees
+FROM dbo.Employees
 WHERE department_id NOT IN (1, 2);
 ```
 
@@ -243,7 +245,7 @@ Now consider:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE department_id NOT IN (1, 2, NULL);
 ```
 
@@ -275,11 +277,11 @@ This can cause unexpected results when `NOT IN` uses a subquery:
 
 ```sql
 SELECT *
-FROM public.employees
+FROM dbo.Employees
 WHERE department_id NOT IN
 (
     SELECT department_id
-    FROM public.departments
+    FROM dbo.Departments
 );
 ```
 
@@ -291,11 +293,11 @@ When `NULL` values are possible, `NOT EXISTS` is generally safer:
 
 ```sql
 SELECT e.*
-FROM public.employees AS e
+FROM dbo.Employees AS e
 WHERE NOT EXISTS
 (
     SELECT 1
-    FROM public.departments AS d
+    FROM dbo.Departments AS d
     WHERE d.department_id = e.department_id
 );
 ```
@@ -355,7 +357,7 @@ WITH empCTE AS (
         salary,
         department_id,
         AVG(salary) OVER (PARTITION BY department_id) AS department_average
-    FROM public.employees
+    FROM dbo.Employees
 )
 SELECT *
 FROM empCTE
@@ -463,23 +465,23 @@ SELECT
     employee_id,
     employee_name,
     salary
-FROM public.employees
+FROM dbo.Employees
 WHERE salary IN (
     SELECT salary
-    FROM public.employees
+    FROM dbo.Employees
     GROUP BY salary
-    HAVING COUNT(employee_name) > 1
+    HAVING COUNT(*) > 1
 )
 ORDER BY salary ASC;
 ```
 
 ### How It Works
 
-The inner query first finds the salary values that occur more than once:
+The inner query first finds the salary values that occur on more than one row. Use `COUNT(*)` so rows are counted even if an employee name is `NULL`:
 
 ```sql
 SELECT salary
-FROM public.employees
+FROM dbo.Employees
 GROUP BY salary
 HAVING COUNT(employee_name) > 1;
 ```
@@ -507,7 +509,7 @@ FROM (
         employee_name,
         salary,
         COUNT(*) OVER (PARTITION BY salary) AS salary_count
-    FROM public.employees
+    FROM dbo.Employees
 ) AS e
 WHERE salary_count > 1;
 ```
@@ -572,7 +574,7 @@ SELECT
         WHEN salary >= 80000 THEN 'Medium'
         ELSE 'Low'
     END AS salary_category
-FROM public.employees;
+FROM dbo.Employees;
 ```
 
 ### Why is the order important?
