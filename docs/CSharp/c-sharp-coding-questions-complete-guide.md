@@ -2755,136 +2755,119 @@ public class PalindromeChecker
 /// <summary>
 /// Thread-safe in-memory cache with expiration
 /// </summary>
-public class InMemoryCache<TKey, TValue>
+public sealed class InMemoryCache<TKey, TValue> : IDisposable
+    where TKey : notnull
 {
-    // Cache entry with expiration metadata
-    private class CacheEntry
+    private sealed class CacheEntry
     {
-        public TValue Value { get; set; }
-        public DateTime ExpiresAt { get; set; }
-        public bool IsExpired => DateTime.UtcNow > ExpiresAt;
+        public TValue Value { get; }
+        public DateTimeOffset ExpiresAt { get; }
+        public bool IsExpired => DateTimeOffset.UtcNow >= ExpiresAt;
+
+        public CacheEntry(TValue value, DateTimeOffset expiresAt)
+        {
+            Value = value;
+            ExpiresAt = expiresAt;
+        }
     }
 
-    // Thread-safe dictionary for cache storage
-    private readonly ConcurrentDictionary<TKey, CacheEntry> _cache;
+    private readonly ConcurrentDictionary<TKey, CacheEntry> _cache = new();
     private readonly Timer _cleanupTimer;
+    private int _disposed;
 
     public InMemoryCache()
     {
-        _cache = new ConcurrentDictionary<TKey, CacheEntry>();
-
-        // Background cleanup: removes expired entries every minute
         _cleanupTimer = new Timer(
             callback: _ => RemoveExpiredEntries(),
             state: null,
             dueTime: TimeSpan.FromMinutes(1),
-            period: TimeSpan.FromMinutes(1)
-        );
+            period: TimeSpan.FromMinutes(1));
     }
 
-    /// <summary>
-    /// Adds or updates cache entry with expiration
-    /// Time Complexity: O(1) - dictionary operation
-    /// </summary>
     public void Set(TKey key, TValue value, TimeSpan expiry)
     {
-        if (key == null)
-            throw new ArgumentNullException(nameof(key));
+        ThrowIfDisposed();
+        ArgumentNullException.ThrowIfNull(key);
+        if (expiry <= TimeSpan.Zero)
+            throw new ArgumentOutOfRangeException(nameof(expiry), "Expiry must be positive.");
 
-        var entry = new CacheEntry
-        {
-            Value = value,
-            ExpiresAt = DateTime.UtcNow.Add(expiry)
-        };
-
-        // AddOrUpdate is atomic and thread-safe
-        _cache.AddOrUpdate(key, entry, (k, oldEntry) => entry);
+        var entry = new CacheEntry(value, DateTimeOffset.UtcNow.Add(expiry));
+        _cache[key] = entry;
     }
 
-    /// <summary>
-    /// Gets value from cache, returns null if expired/not found
-    /// Time Complexity: O(1) - dictionary lookup
-    /// </summary>
-    public TValue Get(TKey key)
-    {
-        if (key == null)
-            throw new ArgumentNullException(nameof(key));
-
-        // Try get entry
-        if (_cache.TryGetValue(key, out var entry))
-        {
-            // Check expiration
-            if (entry.IsExpired)
-            {
-                // Remove expired entry
-                _cache.TryRemove(key, out _);
-                return default;
-            }
-
-            return entry.Value;
-        }
-
-        return default;
-    }
-
-    /// <summary>
-    /// Tries to get value, returns success status
-    /// </summary>
+    // TryGet distinguishes a cached default value (for example, 0 or false)
+    // from a cache miss. Get remains a convenience API with default-on-miss semantics.
     public bool TryGet(TKey key, out TValue value)
     {
-        value = Get(key);
-        return value != null;
+        ThrowIfDisposed();
+        ArgumentNullException.ThrowIfNull(key);
+
+        if (_cache.TryGetValue(key, out var entry))
+        {
+            if (!entry.IsExpired)
+            {
+                value = entry.Value;
+                return true;
+            }
+
+            // Conditional removal prevents an expired read from deleting a
+            // newer value that another thread has just stored for this key.
+            ((ICollection<KeyValuePair<TKey, CacheEntry>>)_cache)
+                .Remove(new KeyValuePair<TKey, CacheEntry>(key, entry));
+        }
+
+        value = default!;
+        return false;
     }
 
-    /// <summary>
-    /// Removes entry from cache
-    /// </summary>
+    public TValue Get(TKey key) =>
+        TryGet(key, out var value) ? value : default!;
+
     public bool Remove(TKey key)
     {
+        ThrowIfDisposed();
+        ArgumentNullException.ThrowIfNull(key);
         return _cache.TryRemove(key, out _);
     }
 
-    /// <summary>
-    /// Clears all cache entries
-    /// </summary>
     public void Clear()
     {
+        ThrowIfDisposed();
         _cache.Clear();
     }
 
-    /// <summary>
-    /// Gets current cache size
-    /// </summary>
     public int Count => _cache.Count;
 
-    /// <summary>
-    /// Background cleanup of expired entries
-    /// </summary>
     private void RemoveExpiredEntries()
     {
-        var expiredKeys = _cache
-            .Where(kvp => kvp.Value.IsExpired)
-            .Select(kvp => kvp.Key)
-            .ToList();
+        if (Volatile.Read(ref _disposed) != 0)
+            return;
 
-        foreach (var key in expiredKeys)
+        foreach (var pair in _cache)
         {
-            _cache.TryRemove(key, out _);
+            if (pair.Value.IsExpired)
+            {
+                // Remove only the exact entry observed by this cleanup pass.
+                ((ICollection<KeyValuePair<TKey, CacheEntry>>)_cache).Remove(pair);
+            }
         }
+    }
 
-        if (expiredKeys.Count > 0)
-        {
-            Console.WriteLine($"Removed {expiredKeys.Count} expired entries");
-        }
+    private void ThrowIfDisposed()
+    {
+        if (Volatile.Read(ref _disposed) != 0)
+            throw new ObjectDisposedException(nameof(InMemoryCache<TKey, TValue>));
     }
 
     public void Dispose()
     {
-        _cleanupTimer?.Dispose();
-        _cache?.Clear();
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
+            return;
+
+        _cleanupTimer.Dispose();
+        _cache.Clear();
     }
 }
-
 /// <summary>
 /// Usage example
 /// </summary>
@@ -2892,7 +2875,7 @@ public class CacheUsageExample
 {
     public void Example()
     {
-        var cache = new InMemoryCache<string, UserData>();
+        using var cache = new InMemoryCache<string, UserData>();
 
         // Store with 5-minute expiration
         cache.Set("user:123", new UserData { Name = "John" }, TimeSpan.FromMinutes(5));
