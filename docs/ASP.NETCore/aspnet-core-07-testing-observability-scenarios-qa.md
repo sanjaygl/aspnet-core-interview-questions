@@ -104,7 +104,9 @@ app.UseCors("AllowFrontend");
 ```csharp
 builder.Services.AddAuthentication()
     .AddCookie("Frontend")
-    .AddApiKeySupport("PartnerApiKey", options => { /* validate against a partner-specific store, narrower scope */ });
+    // AddApiKeySupport is an application-defined extension in this example,
+    // backed by a custom authentication handler and partner-specific key store.
+    .AddApiKeySupport("PartnerApiKey", options => { /* validate partner key and scopes */ });
 
 [Authorize(AuthenticationSchemes = "Frontend")]
 public IActionResult InternalOnlyEndpoint() { /* ... */ }
