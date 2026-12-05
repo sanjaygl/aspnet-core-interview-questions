@@ -122,3 +122,8 @@ Same approach as the LINQ/EF Core series — skips "what is a component" trivia,
 10. Breadcrumb generation from route metadata.
 11. Drag-and-drop with persistence and accessible alternatives.
 12. Reconciling optimistic commands with concurrent real-time updates.
+
+
+## Supplementary quick reference
+
+- [Angular state management comparison](angular-09-state-management-interview-questions.md) — a concise decision guide comparing Signals, RxJS/BehaviorSubject, and NgRx. Use the focused guides above for full interview answers.
