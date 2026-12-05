@@ -110,3 +110,32 @@ builder.Services.AddSignalR().AddStackExchangeRedis("redis-connection-string");
 
 **Answer:**
 "A raw `BackgroundService` with a `while` loop and `Task.Delay` is simple and has zero extra dependencies, but it has no persistence (a scheduled job is forgotten if the app restarts mid-cycle), no built-in retry/failure handling, no dashboard/visibility into job history, and no support for complex scheduling (cron expressions, dependent job chains) beyond a fixed delay. Hangfire/Quartz.NET add persistence (jobs survive app restarts, stored in a database), proper retry policies, a monitoring dashboard, and cron-based scheduling. A raw `BackgroundService` stops being enough once you need any of: guaranteed job execution even across restarts, visibility into what ran and when/why it failed, or non-trivial scheduling — at that point, reach for a real scheduler library instead of hand-rolling that infrastructure."
+
+---
+
+### Q8. What is the difference between `Host.CreateApplicationBuilder` and `WebApplication.CreateBuilder`?
+
+**Short answer:** Use `Host.CreateApplicationBuilder` when building a generic .NET host, such as a worker or console application. Use `WebApplication.CreateBuilder` for an ASP.NET Core web application because it adds web-host defaults and prepares the HTTP application pipeline.
+
+**Detailed explanation**
+
+Both builders configure the Generic Host foundation: dependency injection, configuration, logging, and application lifetime. `WebApplication.CreateBuilder` builds on the web hosting model and provides web-specific defaults and services, including the setup needed for Kestrel and the ASP.NET Core request pipeline. `Host.CreateApplicationBuilder` is appropriate when the application does not need ASP.NET Core's web hosting features.
+
+**Example**
+
+```csharp
+// Worker or console application
+var hostBuilder = Host.CreateApplicationBuilder(args);
+hostBuilder.Services.AddHostedService<Worker>();
+using var host = hostBuilder.Build();
+await host.RunAsync();
+
+// ASP.NET Core web application
+var webBuilder = WebApplication.CreateBuilder(args);
+webBuilder.Services.AddControllers();
+var app = webBuilder.Build();
+app.MapControllers();
+app.Run();
+```
+
+**Interview tip:** Do not describe these as unrelated hosting systems. The web builder uses the Generic Host foundation and adds web-specific behavior.
